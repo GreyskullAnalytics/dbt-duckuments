@@ -5,6 +5,8 @@
 Moving between versions.
 
 
+To pick up a new version in CI, change the tag in `packages.yml` (or `package-revision`) and in the workflow's `uses:` line, or run `setup_ci` again with `overwrite: true`. Re-running the pipeline updates the Dive.
+
 Adding a column in a future release is non-breaking. The package adds missing columns on the next publish.
 
 ---

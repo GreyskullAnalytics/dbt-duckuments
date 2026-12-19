@@ -10,7 +10,7 @@ On MotherDuck only the account that **owns** a database can write to it, and sha
 1. An admin creates a **service account**. Its first publish creates the `duckuments` database and the read-only share, so nobody has to run setup SQL by hand (ownership cannot be transferred later, which is why the service account must be the one to create it).
 2. Every project publishes from **CI** with that account's token, not from laptops.
 3. Everyone else reads through a **share** granted to the organisation (`duckuments_share` and `duckuments_share_role` create and grant it).
-4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) and granted to the organisation, next to that database's share.
+4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) marked ready, and granted to the organisation. It reads the share, not the database, because only the owner can open the database itself.
 5. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
 
 ## Set it up
@@ -28,7 +28,7 @@ You need a MotherDuck service account and a GitHub repository with your dbt proj
    ```
 
    It writes `.github/workflows/duckuments-publish.yml`, a short file that calls the reusable workflow in this repository. It never overwrites an existing file unless you pass `overwrite: true`.
-5. **Commit and push to `main`.** From then on every push installs dbt, publishes, creates the database and share on the first run, and creates or updates the Dive.
+5. **Commit and push to `main`.** From then on every push installs dbt, publishes, creates the database and share on the first run, and creates or updates the Dive. With `trigger: release` it runs when you publish a GitHub release instead. You can always start it from the Actions tab.
 
 Options for `setup_ci`:
 
@@ -47,7 +47,7 @@ Each further dbt project in your organisation repeats steps 3 to 5 with the same
 
 `templates/team-setup/` holds the admin SQL, a profile snippet and a workflow you can copy, and `scripts/scaffold.sh [dbt-project]` copies them into a project. Read `templates/team-setup/README.md` first.
 
-This pipeline has not yet been run against a real MotherDuck organisation.
+The pipeline has been run end to end once, on one MotherDuck organisation. It is still a beta, so tell us what you find.
 
 ---
 Previous: [Configuration](05-configuration.md) | Next: [The Dive](07-dive.md)
