@@ -28,7 +28,7 @@ on-run-end:
 
 ### In CI
 
-A typical production job publishes after the build:
+For a team, the quickest route is `dbt run-operation duckuments.setup_ci`, which writes a ready-made workflow (see [Using dbt-duckuments across a team](06-teams.md)). If you would rather add the step to a job you already have, publish after the build:
 
 ```yaml
 # .github/workflows/dbt.yml (excerpt)

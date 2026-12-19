@@ -18,13 +18,13 @@ dbt-duckuments turns the documentation into tables, so all of that becomes ordin
 
 ```
 dbt project A ─┐
-dbt project B ─┼─ dbt run-operation duckuments.publish ─▶ ┌─────────────────────────────────────┐    ┌───────────────┐
-dbt project C ─┘   reads dbt's own `graph`                │ duckuments.dbtdocs.*                │ ─▶ │ dbt-duckuments    │
-                   no manifest.json to load              │ nodes · columns · edges · tests     │    │ Dive          │
-                                                         │ project · run_results               │    │ (project and  │
-                                                         └─────────────────────────────────────┘    │ environment   │
-                                                                                                    │ dropdowns)    │
-                                                                                                    └───────────────┘
+dbt project B ─┼─ dbt run-operation duckuments.publish ─▶ ┌─────────────────────────────────┐    ┌─────────────────┐
+dbt project C ─┘   reads dbt's own `graph`                │ duckuments.dbtdocs.*            │ ─▶ │ dbt-duckuments  │
+                   no manifest.json to load              │ nodes · columns · edges · tests │    │ Dive            │
+                                                         │ project · history · run_results │    │ (project and    │
+                                                         └─────────────────────────────────┘    │ environment     │
+                                                                                                │ dropdowns)      │
+                                                                                                └─────────────────┘
 ```
 
 The macro reads the `graph` variable that dbt already has in memory while it runs. There is no `manifest.json` or `catalog.json` to find, upload or parse. Column types come from DuckDB's own catalog (`duckdb_columns()`), so columns you never documented still appear, flagged as undocumented.
