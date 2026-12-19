@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta.9
+
+Package
+- The reusable workflow takes `target-database` and `dbt-vars`, and `setup_ci` takes `target_database` and `dbt_vars`, so the pipeline documents the production database rather than the service account's default one and the project's default vars.
+
 ## 0.2.0-beta.8
 
 Package

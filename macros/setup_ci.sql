@@ -8,9 +8,11 @@
     owner         username of the MotherDuck account that owns it, normally a service account
     repo_root     the repository root, relative to where dbt runs   (default ".")
     project_dir   the dbt project folder, relative to the repository root   (default ".")
-    ref           the dbt-duckuments version the workflow calls: a tag such as v0.2.0-beta.8, or a branch   (default "main")
+    ref           the dbt-duckuments version the workflow calls: a tag such as v0.2.0-beta.9, or a branch   (default "main")
     trigger       when it runs: "push" (every push to main) or "release" (when a GitHub release is published). You can always start it by hand   (default "push")
     add_package   add dbt-duckuments to the project in CI only (at the version in ref), for a project that cannot list it in its own packages.yml, for example one whose packages.yml is bundled elsewhere   (default false)
+    target_database  the database your models are built in, for example prod_300_oriel, so published models and column types come from it   (default none: the account's default database)
+    dbt_vars      project vars that point at production, as the inside of a YAML mapping, for example 'cleansed_database: prod_200_cleansed'   (default none)
     github_environment  the GitHub environment that holds MOTHERDUCK_TOKEN, if the secret is not a repository secret   (default none)
     overwrite     replace the file if it already exists   (default false)
     package_path  where this package is installed   (default dbt_packages/duckuments)
@@ -18,7 +20,7 @@
   It writes <repo_root>/.github/workflows/duckuments-publish.yml. The folder .github/workflows must exist.
   Then add a MOTHERDUCK_TOKEN secret (repository or environment): a read/write token for the account named as owner. It never runs by itself.
 #}
-{% macro setup_ci(database, owner, repo_root='.', project_dir='.', ref='main', trigger='push', add_package=false, github_environment='', overwrite=false, package_path='dbt_packages/duckuments') %}
+{% macro setup_ci(database, owner, repo_root='.', project_dir='.', ref='main', trigger='push', add_package=false, target_database='', dbt_vars='', github_environment='', overwrite=false, package_path='dbt_packages/duckuments') %}
   {% if not execute %}{{ return('') }}{% endif %}
   {% if not database or not owner %}
     {% do exceptions.raise_compiler_error("duckuments.setup_ci needs a database and an owner, for example --args '{database: duckuments, owner: duckuments_svc}'.") %}
@@ -39,7 +41,7 @@
   {% if src.rows | length == 0 %}
     {% do exceptions.raise_compiler_error("duckuments: could not read " ~ tpl_path ~ ". Run it from the dbt project folder after dbt deps, or set package_path.") %}
   {% endif %}
-  {% set text = src.columns[0].values()[0] | replace('\r\n', '\n') | replace('__DB__', database) | replace('__OWNER__', owner) | replace('__REF__', ref) | replace('__PROJECT_DIR__', project_dir) | replace('__PKG_REV__', ref if add_package else '') | replace('__GH_ENV__', github_environment) %}
+  {% set text = src.columns[0].values()[0] | replace('\r\n', '\n') | replace('__DB__', database) | replace('__OWNER__', owner) | replace('__REF__', ref) | replace('__PROJECT_DIR__', project_dir) | replace('__TARGET_DB__', target_database) | replace('__DBT_VARS__', dbt_vars) | replace('__PKG_REV__', ref if add_package else '') | replace('__GH_ENV__', github_environment) %}
   {% if trigger == 'release' %}
     {% set text = text | replace('  push:\n    branches: [main]', '  release:\n    types: [published]') | replace('On every push to main it publishes', 'When a release is published (or run by hand) it publishes') %}
   {% endif %}
