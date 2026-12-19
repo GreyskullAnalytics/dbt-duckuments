@@ -10,7 +10,7 @@
 
 Many dbt projects and many environments can publish into **one** shared database, so a single Dive documents all of them. And because the documentation is just tables, you can query it with SQL.
 
-> **Beta.** Duckuments is in beta (`0.2.0-beta.1`). It is tested against dbt 1.6 to 1.12 and the dbt 2.0 release candidate on DuckDB, but it has not yet been run end to end against MotherDuck in production, and the table layout may still change before 1.0. Pin a tag, read the [CHANGELOG](CHANGELOG.md) before upgrading, and please [open an issue](../../issues) with anything that breaks.
+> **Beta.** Duckuments is still in development, so names, table layouts and settings may change between versions. Check the [CHANGELOG](CHANGELOG.md) before you update.
 
 <p align="center"><a href="docs/07-dive.md"><img src="assets/screenshot-lineage.png" width="760" alt="The Duckuments Dive showing a lineage graph"/></a></p>
 

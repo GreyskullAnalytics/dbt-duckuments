@@ -28,6 +28,19 @@ A dbt package cannot declare a Python dependency, so the dbt-duckdb requirement 
 
 (Latest patch release of each minor version, as of December 2026. The same matrix is in `.github/workflows/ci.yml`; the results above come from running that procedure locally, not from a CI run.)
 
+### Semantic layer and unit tests
+
+What dbt puts in its `graph` for a package to read differs by version, so Duckuments publishes what it is given:
+
+| dbt | Semantic models, metrics, saved queries | Unit tests |
+|---|---|---|
+| 1.6, 1.7 | not published (the integration project does not test them) | no |
+| 1.8 to 1.11 | published | not in the graph |
+| 1.12 | published | published |
+| 2.0 | only the new YAML format; the legacy format is ignored by dbt | published |
+
+CI checks each row on a small semantic model, metric, saved query and unit test (`integration_tests/semantic/`).
+
 ### dbt 2.0
 
 dbt 2.0 is a rewritten engine and is still a release candidate, so it is tested but reported separately: its CI job does not block merging. `dbt-duckdb` has no 2.0 line yet, so the 1.12 adapter is used. The package needed no changes.

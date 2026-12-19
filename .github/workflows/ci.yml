@@ -16,13 +16,13 @@ jobs:
         include:
           - { dbt: "1.6", python: "3.11" }
           - { dbt: "1.7", python: "3.11" }
-          - { dbt: "1.8", python: "3.11" }
-          - { dbt: "1.9", python: "3.12" }
-          - { dbt: "1.10", python: "3.12" }
-          - { dbt: "1.11", python: "3.12" }
-          - { dbt: "1.12", python: "3.12" }
+          - { dbt: "1.8", python: "3.11", layer: "semantic_model,metric,saved_query" }
+          - { dbt: "1.9", python: "3.12", layer: "semantic_model,metric,saved_query" }
+          - { dbt: "1.10", python: "3.12", layer: "semantic_model,metric,saved_query" }
+          - { dbt: "1.11", python: "3.12", layer: "semantic_model,metric,saved_query" }
+          - { dbt: "1.12", python: "3.12", layer: "semantic_model,metric,saved_query,unit_test" }
           # release candidate: reported, but does not block merging
-          - { dbt: "2.0", python: "3.12", experimental: true }
+          - { dbt: "2.0", python: "3.12", experimental: true, layer: "unit_test" }
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
       DUCKUMENTS_DB: ${{ github.workspace }}/ci.duckdb
@@ -46,6 +46,10 @@ jobs:
       - name: dbt 2.0 wants test arguments and source freshness in new places
         if: matrix.dbt == '2.0'
         run: python scripts/dbt2_yaml.py integration_tests/models/schema.yml
+      - name: Add the semantic layer and unit test files (dbt 1.8 and later)
+        if: matrix.layer != ''
+        working-directory: integration_tests
+        run: cp semantic/* models/
       - name: Build the integration project and publish
         working-directory: integration_tests
         run: |
@@ -56,7 +60,12 @@ jobs:
           dbt run-operation duckuments.publish
           dbt run-operation duckuments.publish --args '{database: shared}'
       - name: Check what was published
-        run: python scripts/check_published.py ci.duckdb ci_shared.duckdb
+        run: python scripts/check_published.py ci.duckdb ci_shared.duckdb ${{ matrix.layer != '' && format('--layer={0}', matrix.layer) || '' }}
+      - name: Dive smoke test (render the Dive against what was published)
+        if: matrix.dbt == '1.12'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/smoke" --silent react react-dom jsdom d3 esbuild @duckdb/node-api
+          node scripts/dive_smoke.mjs ci.duckdb "$RUNNER_TEMP/smoke"
 
   dive:
     name: Dive compiles

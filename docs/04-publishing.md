@@ -32,7 +32,7 @@ A typical production job publishes after the build:
 
 ```yaml
 # .github/workflows/dbt.yml (excerpt)
-- run: pip install dbt-core dbt-duckdb
+- run: pip install "dbt-duckdb>=1.9,<2"   # brings a matching dbt-core; raise the cap once you have tried dbt 2.0
 - run: dbt deps
 - run: dbt build --target prod
 - run: dbt run-operation duckuments.publish --target prod --args '{database: duckuments, environment: prod}'

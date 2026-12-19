@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install dbt-core dbt-duckdb
+      # pinned below 2.0 on purpose: dbt 2.0 is still a release candidate. Raise it when you have tried 2.0 on your project.
+      - run: pip install "dbt-duckdb>=1.9,<2"   # brings a matching dbt-core
       - run: dbt deps
       - name: Publish this project to the shared Duckuments database
         run: >
