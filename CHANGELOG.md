@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-beta.10
+
+Housekeeping
+- Neutral example names (`analytics_prod`, `source_database`) in the workflow, `setup_ci` and templates.
+- Removed the superseded manual team route (`scripts/scaffold.sh` and the team-setup admin files). `setup_ci`, `deploy_dive` and the reusable workflow replace it.
+- Docs refreshed: teams, configuration, publishing, privacy, FAQ and limitations. The owner-check error points at the teams page.
+
 ## 0.2.0-beta.9
 
 Package
