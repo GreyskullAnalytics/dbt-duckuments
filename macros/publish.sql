@@ -120,6 +120,33 @@
     {% endfor %}
   {% endfor %}
 
+  {# metrics, semantic models, saved queries and unit tests: stored as nodes, with their own fields in details_json #}
+  {% set extra = [['unit_tests', 'unit_test'], ['metrics', 'metric'], ['semantic_models', 'semantic_model'], ['saved_queries', 'saved_query']] %}
+  {% for pair in extra %}
+    {% for uid, n in (graph.get(pair[0]) or {}).items() %}
+      {% if pair[1] == 'unit_test' %}
+        {% set details = {'model': n.get('model'), 'given': n.get('given'), 'expect': n.get('expect'), 'versions': n.get('versions'), 'overrides': n.get('overrides')} %}
+      {% elif pair[1] == 'metric' %}
+        {% set details = {'label': n.get('label'), 'metric_type': n.get('metric_type') or n.get('type'), 'type_params': n.get('type_params'), 'filter': n.get('filter'), 'expression': n.get('expression')} %}
+      {% elif pair[1] == 'semantic_model' %}
+        {% set details = {'model': n.get('model'), 'label': n.get('label'), 'defaults': n.get('defaults'), 'entities': n.get('entities'), 'dimensions': n.get('dimensions'), 'measures': n.get('measures'), 'primary_entity': n.get('primary_entity')} %}
+      {% else %}
+        {% set details = {'label': n.get('label'), 'query_params': n.get('query_params'), 'exports': n.get('exports')} %}
+      {% endif %}
+      {% set dep = n.get('depends_on') or {} %}
+      {% do node_rows.append(duckuments.duckuments__row(T['nodes'], {
+        'project_name': pname, 'environment': env, 'unique_id': uid, 'resource_type': pair[1], 'name': n.get('name'),
+        'package_name': n.get('package_name'), 'description': n.get('description') or '',
+        'file_path': n.get('original_file_path') or ((n.get('defined_at') or {}).get('file')),
+        'tags_json': tojson(n.get('tags') or []), 'meta_json': tojson(n.get('meta') or {}), 'config_json': tojson(n.get('config') or {}),
+        'details_json': tojson(details)
+      }) | trim) %}
+      {% for p in (dep.get('nodes') or []) %}
+        {% do edge_rows.append('(' ~ q(pname) ~ ', ' ~ q(env) ~ ', ' ~ q(p) ~ ', ' ~ q(uid) ~ ')') %}
+      {% endfor %}
+    {% endfor %}
+  {% endfor %}
+
   {# ---- make sure the shared tables exist, then replace this project's slice ---- #}
   {% set fq = duckuments.duckuments__ensure_tables(db, schema_name) %}
   {% set prev = fq ~ '._prev_' ~ sfx %}
@@ -181,6 +208,10 @@
       '(' ~ [q(pname), q(env), q(dbt_version), q(target.name), q(target.type), q(invocation_id), q(flags.WHICH),
              'cast(' ~ q(run_started_at.strftime('%Y-%m-%d %H:%M:%S')) ~ ' as timestamp)', duckuments.duckuments__b(with_sql),
              q('0.2.0-beta.1'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
+
+  {% if var('duckuments_keep_history', true) %}
+    {% do duckuments.duckuments__record_history(fq, pname, env) %}
+  {% endif %}
 
   {% do adapter.commit() %}
   {{ log('duckuments: published ' ~ pname ~ ' (' ~ env ~ '): ' ~ (node_rows | length) ~ ' nodes, ' ~ (edge_rows | length) ~ ' edges, ' ~ (test_rows | length) ~ ' tests to ' ~ fq, info=true) }}

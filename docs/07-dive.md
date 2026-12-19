@@ -44,6 +44,20 @@ The screenshots below show dbt Labs' [jaffle-shop](https://github.com/dbt-labs/j
 
 ![The Coverage tab](../assets/screenshot-coverage.png)
 
+**History**
+
+![The History tab](../assets/screenshot-history.png)
+
+**Metrics and unit tests**
+
+![A metric page](../assets/screenshot-metric.png)
+
+![A unit test page](../assets/screenshot-unit-test.png)
+
+**Dark mode**
+
+![The Lineage tab in dark mode](../assets/screenshot-lineage-dark.png)
+
 | Tab | What it gives you |
 |---|---|
 | **Overview** | Your project overview (Markdown from `duckuments_overview`), counts by resource type, packages, schemas, dbt version, when it was published |
@@ -51,7 +65,8 @@ The screenshots below show dbt Labs' [jaffle-shop](https://github.com/dbt-labs/j
 | **Tree** | The project tree (package, folder, node) or the database tree (database, schema, relation) |
 | **Lineage** | A layered graph driven by [dbt selectors](#selector-syntax), with exclusions and resource type filters. Click to focus, double-click to open |
 | **Coverage** | Share of columns described, models without tests or descriptions, sources without freshness, and the biggest documentation gaps |
-| **Node page** | Description (rendered Markdown), details, freshness, depends on and referenced by, columns with types and tests, test configuration, meta and config, source and compiled SQL |
+| **History** | Documentation coverage over time, one point per publish, and (if you store run results) recent dbt runs with pass, fail and timing, plus the slowest nodes of the latest run |
+| **Node page** | Description (rendered Markdown), details, freshness, depends on and referenced by, columns with types and tests, test configuration, meta and config, source and compiled SQL. Semantic models, metrics, saved queries and unit tests have pages too, showing their definition (a unit test shows its given and expected rows). They are hidden from the lineage graph, the Tree and the Explore "all" list until you switch them on. A **Back** button on a node page returns you to where you came from |
 
 The header has a **project** dropdown, an **environment** dropdown (when a project has more than one) and a light and dark switch.
 

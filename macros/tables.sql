@@ -16,7 +16,7 @@
       ['group_name', 'varchar'], ['access', 'varchar'], ['contract_enforced', 'boolean'], ['language', 'varchar'],
       ['version', 'varchar'], ['latest_version', 'varchar'], ['deprecation_date', 'varchar'],
       ['owner_name', 'varchar'], ['owner_email', 'varchar'], ['maturity', 'varchar'], ['url', 'varchar'], ['exposure_type', 'varchar'],
-      ['estimated_rows', 'bigint']
+      ['estimated_rows', 'bigint'], ['details_json', 'varchar']
     ],
     'columns': key + [
       ['unique_id', 'varchar'], ['column_name', 'varchar'], ['ordinal', 'bigint'], ['description', 'varchar'], ['data_type', 'varchar'],
@@ -32,6 +32,12 @@
     'project': key + [
       ['dbt_version', 'varchar'], ['target_name', 'varchar'], ['adapter', 'varchar'], ['invocation_id', 'varchar'], ['command', 'varchar'],
       ['published_at', 'timestamp'], ['includes_sql', 'boolean'], ['duckuments_version', 'varchar'], ['overview', 'varchar']
+    ],
+    'history': key + [
+      ['invocation_id', 'varchar'], ['published_at', 'timestamp'], ['nodes_total', 'bigint'], ['models', 'bigint'], ['sources', 'bigint'],
+      ['seeds', 'bigint'], ['snapshots', 'bigint'], ['tests', 'bigint'], ['unit_tests', 'bigint'], ['metrics', 'bigint'], ['semantic_models', 'bigint'],
+      ['columns_total', 'bigint'], ['columns_described', 'bigint'], ['models_without_tests', 'bigint'], ['models_without_description', 'bigint'],
+      ['sources_without_freshness', 'bigint']
     ],
     'run_results': key + [
       ['invocation_id', 'varchar'], ['run_at', 'timestamp'], ['unique_id', 'varchar'], ['status', 'varchar'],

@@ -1,0 +1,52 @@
+# Copied into models/ by scripts/matrix.sh and CI for dbt 1.8 and later (unit tests need 1.8).
+# It exists so the semantic model, metric, saved query and unit test code in publish.sql runs in CI.
+version: 2
+semantic_models:
+  - name: orders
+    description: Orders, one row each.
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: ordered_at
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+    dimensions:
+      - name: ordered_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: country
+        type: categorical
+    measures:
+      - name: order_total
+        agg: sum
+        expr: amount
+metrics:
+  - name: revenue
+    label: Revenue
+    description: Total order value.
+    type: simple
+    type_params:
+      measure: order_total
+saved_queries:
+  - name: revenue_by_country
+    description: Revenue split by country.
+    query_params:
+      metrics: [revenue]
+      group_by:
+        - Dimension('order__country')
+unit_tests:
+  - name: test_fct_orders_country
+    description: Orders pick up the country of their customer.
+    model: fct_orders
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: 1, customer_id: 10, amount: 5, ordered_at: "2026-01-01"}
+      - input: ref('stg_customers')
+        rows:
+          - {customer_id: 10, customer_name: Ann, country: GB}
+    expect:
+      rows:
+        - {order_id: 1, customer_id: 10, country: GB, amount: 5, ordered_at: "2026-01-01"}

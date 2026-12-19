@@ -1,0 +1,24 @@
+# Deploys the Duckuments Dive. Pull requests plan against a preview target, pushes to main deploy production.
+# Needs a repository secret called MOTHERDUCK_TOKEN: a read/write token for the account that should own the Dive.
+name: Deploy Blueprints
+
+permissions:
+  contents: read
+  pull-requests: write
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["motherduck.yml", "dives/**", ".github/workflows/deploy_blueprints.yaml"]
+  pull_request:
+    branches: [main]
+    paths: ["motherduck.yml", "dives/**", ".github/workflows/deploy_blueprints.yaml"]
+
+jobs:
+  deploy:
+    uses: motherduckdb/motherduck-blueprints/.github/workflows/reusable_deploy_blueprints.yaml@v0.11.2
+    secrets:
+      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+    with:
+      target: prod

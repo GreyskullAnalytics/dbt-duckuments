@@ -9,7 +9,7 @@ All tables live in `<database>.<schema>` (default schema `dbtdocs`). The first t
 
 ### `nodes`
 
-One row per model, seed, snapshot, analysis, source and exposure.
+One row per model, seed, snapshot, analysis, source, exposure, semantic model, metric, saved query and unit test. Semantic models, metrics, saved queries and unit tests have no relation, columns or SQL of their own; their definition is in `details_json`.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -29,6 +29,7 @@ One row per model, seed, snapshot, analysis, source and exposure.
 | `version`, `latest_version`, `deprecation_date` | varchar | Model versions |
 | `owner_name`, `owner_email`, `maturity`, `url`, `exposure_type` | varchar | Exposures |
 | `estimated_rows` | bigint | From DuckDB's catalog, or exact when `duckuments_row_counts: exact`. Null when unknown |
+| `details_json` | varchar | JSON, for semantic models, metrics, saved queries and unit tests only. A unit test holds `model`, `given` and `expect`; a metric its `metric_type`, `type_params` and `filter`; a semantic model its `entities`, `dimensions` and `measures`; a saved query its `query_params` and `exports` |
 
 ### `columns`
 
@@ -68,6 +69,10 @@ One row per data test.
 
 One row per publish: `dbt_version`, `target_name`, `adapter`, `invocation_id`, `command`, `published_at`, `includes_sql`, `duckuments_version` and `overview`.
 
+### `history`
+
+One row per publish, appended and never replaced: `invocation_id`, `published_at`, and counts: `nodes_total`, `models`, `sources`, `seeds`, `snapshots`, `tests`, `unit_tests`, `metrics`, `semantic_models`, `columns_total`, `columns_described`, `models_without_tests`, `models_without_description`, `sources_without_freshness`. The Dive's History tab draws documentation coverage from it. Set the var `duckuments_keep_history: false` to stop writing it.
+
 ### `run_results` (optional)
 
 Appended, never replaced: `invocation_id`, `run_at`, `unique_id`, `status`, `execution_seconds`, `rows_affected`, `message`. Only written when you call `duckuments.store_run_results(results)` from your own `on-run-end`.
@@ -75,6 +80,12 @@ Appended, never replaced: `invocation_id`, `run_at`, `unique_id`, `status`, `exe
 ### Handy queries
 
 ```sql
+-- How documentation coverage has moved, publish by publish
+select published_at, round(100.0 * columns_described / nullif(columns_total, 0)) as pct_columns_described
+from duckuments.dbtdocs.history
+where project_name = 'my_project' and environment = 'prod'
+order by published_at;
+
 -- Models with no tests
 select n.project_name, n.name
 from duckuments.dbtdocs.nodes n

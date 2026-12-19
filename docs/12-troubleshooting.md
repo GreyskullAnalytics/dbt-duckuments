@@ -6,7 +6,7 @@ Fix common problems.
 
 
 **`duckuments writes to DuckDB or MotherDuck ... target is type ...`**
-Your target is another warehouse. See [Warehouses other than DuckDB](10-other-warehouses.md).
+Your target is another warehouse. Duckuments only writes to DuckDB and MotherDuck. Add a `duckdb` output to `profiles.yml` and run with `--target <that output>`.
 
 **The Dive says it could not read the Duckuments tables.**
 Check that `path` in `REQUIRED_DATABASES` is the database you published to, that `SCHEMA` matches `duckuments_schema`, and that you have run `publish` at least once.
@@ -27,6 +27,6 @@ DuckDB files allow one writer. Close the other process that has the file open, o
 Installed packages are included. Use the package filter on the Explore tab, or `package:my_project` in the lineage selector.
 
 ---
-Previous: [Upgrading](12-upgrading.md) | Next: [FAQ](14-faq.md)
+Previous: [Upgrading](11-upgrading.md) | Next: [FAQ](13-faq.md)
 
 <sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

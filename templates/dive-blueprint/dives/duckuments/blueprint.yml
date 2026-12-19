@@ -1,0 +1,35 @@
+# Deploys the Duckuments Dive with MotherDuck Blueprints.
+# Copy this folder into a Blueprints repository (see ../../README.md), set the variables below, and deploy.
+# The Dive source is dive/duckuments.tsx from the Duckuments repository, saved here as src/dive.tsx.
+
+schemaVersion: 1
+name: duckuments
+title: Duckuments
+description: dbt docs, with a quack. Search models, columns, tests and lineage for dbt projects published with the Duckuments package.
+
+variables:
+  # The database your dbt projects publish into: the one set as duckuments_database in dbt, or the personal
+  # duckuments_<account> database. The Dive reads it through the alias dbt_docs.
+  duckuments_database:
+    description: MotherDuck database that holds the Duckuments tables.
+    default: duckuments
+
+resources:
+  dives:
+    duckuments:
+      title: Duckuments
+      source: src/dive.tsx
+      description: dbt docs, with a quack.
+      status: ready
+      requiredResources:
+        - url: md:${var.duckuments_database}
+          alias: dbt_docs
+      grants:
+        organization: true
+      targets:
+        preview:
+          title: Duckuments:${target.branch} (Preview)
+          deploy: false
+          status: draft
+          grants:
+            organization: false

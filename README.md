@@ -6,11 +6,11 @@
 **Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and gives you a MotherDuck Dive to browse them.** It is two things that work together:
 
 1. **A dbt package.** One command writes your project's models, sources, seeds, snapshots, exposures, columns, tests and lineage into plain tables.
-2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, and a documentation coverage page.
+2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, a documentation coverage page, and a history of both coverage and your dbt runs.
 
 Many dbt projects and many environments can publish into **one** shared database, so a single Dive documents all of them. And because the documentation is just tables, you can query it with SQL.
 
-> **Beta.** Duckuments is in beta (`0.2.0-beta.1`). It is tested against dbt 1.6 to 1.12 and the dbt 2.0 release candidate on DuckDB, but it has not yet been run end to end against MotherDuck in production, and the table layout may still change before 1.0. Pin a tag, read the [CHANGELOG](CHANGELOG.md) before upgrading, and please [open an issue](../../issues) with anything that breaks.
+> **Beta.** Duckuments is still in development, so names, table layouts and settings may change between versions. Check the [CHANGELOG](CHANGELOG.md) before you update.
 
 <p align="center"><a href="docs/07-dive.md"><img src="assets/screenshot-lineage.png" width="760" alt="The Duckuments Dive showing a lineage graph"/></a></p>
 
@@ -52,12 +52,12 @@ More detail in [Getting started](docs/01-getting-started.md).
 | [The Dive](docs/07-dive.md) | Setup, tour, selector syntax, sharing |
 | [Table reference](docs/08-table-reference.md) | Every table and column, plus handy queries |
 | [How it compares with dbt docs](docs/09-compared-with-dbt-docs.md) | Feature by feature |
-| [Other warehouses](docs/10-other-warehouses.md) | Snowflake, BigQuery and friends |
-| [Privacy and security](docs/11-privacy-and-security.md) | What is stored and who sees it |
-| [Upgrading](docs/12-upgrading.md) | Moving between versions |
-| [Troubleshooting](docs/13-troubleshooting.md) | Fix common problems |
-| [FAQ](docs/14-faq.md) | Short answers |
-| [Limitations and roadmap](docs/15-limitations-and-roadmap.md) | What is missing, what might come |
+| [Privacy and security](docs/10-privacy-and-security.md) | What is stored and who sees it |
+| [Upgrading](docs/11-upgrading.md) | Moving between versions |
+| [Troubleshooting](docs/12-troubleshooting.md) | Fix common problems |
+| [FAQ](docs/13-faq.md) | Short answers |
+| [Limitations and roadmap](docs/14-limitations-and-roadmap.md) | What is missing, what might come |
+| [Deploying the Dive with Blueprints](docs/15-blueprints.md) | Optional: deploy the Dive from Git |
 
 ## Contributing
 
