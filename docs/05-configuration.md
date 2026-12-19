@@ -44,7 +44,7 @@ vars:
 
 - `project_name` separates projects, `environment` separates dev from prod. The Dive shows a dropdown for each.
 - Publishing project A never touches project B's rows.
-- Writing to a database that is not your target works because the macro uses fully qualified names. With a file-based DuckDB target, attach the shared database in `profiles.yml` (tested with a DuckDB file; an `md:` path uses the same mechanism but has not been tested here):
+- Writing to a database that is not your target works because the macro uses fully qualified names. With a file-based DuckDB target, attach the shared database in `profiles.yml` (tested with a DuckDB file, and with an `md:` target publishing into a second MotherDuck database. On MotherDuck a connection to `md:project_db` can only see that database, so attach the other one, for example `- path: "md:docs_hub"` with `alias: docs_hub`, or publish fails with `Catalog "docs_hub" does not exist`):
 
   ```yaml
   my_project:
