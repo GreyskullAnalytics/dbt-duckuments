@@ -22,6 +22,28 @@ The Dive only ever reads. It does not write to your database.
 
 ![A model page](../assets/screenshot-model.png)
 
+The screenshots below show dbt Labs' [jaffle-shop](https://github.com/dbt-labs/jaffle-shop), published with Duckuments.
+
+**Overview**
+
+![The Overview tab](../assets/screenshot-overview.png)
+
+**Explore**
+
+![The Explore tab](../assets/screenshot-explore.png)
+
+**Tree**
+
+![The Tree tab](../assets/screenshot-tree.png)
+
+**Lineage**
+
+![The Lineage tab](../assets/screenshot-lineage.png)
+
+**Coverage**
+
+![The Coverage tab](../assets/screenshot-coverage.png)
+
 | Tab | What it gives you |
 |---|---|
 | **Overview** | Your project overview (Markdown from `duckuments_overview`), counts by resource type, packages, schemas, dbt version, when it was published |

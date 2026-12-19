@@ -153,7 +153,7 @@ function inline(text: string): React.ReactNode[] {
 		if (m.index > last) out.push(text.slice(last, m.index));
 		const t = m[0];
 		if (m[1]) out.push(<code key={k++} style={{ fontFamily: MONO, fontSize: '0.92em', background: CODE, padding: '0 4px' }}>{t.slice(1, -1)}</code>);
-		else if (m[2]) out.push(<strong key={k++}>{t.slice(2, -2)}</strong>);
+		else if (m[2]) out.push(<strong key={k++}>{inline(t.slice(2, -2))}</strong>);
 		else if (m[3]) {
 			const mm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(t);
 			if (mm && /^(https?:|mailto:)/i.test(mm[2])) out.push(<a key={k++} href={mm[2]} target="_blank" rel="noreferrer noopener" style={{ color: INK, textDecorationColor: ACCENT, textDecorationThickness: 2 }}>{mm[1]}</a>);
@@ -192,13 +192,13 @@ function Md({ text, size = 14 }: { text: string; size?: number }) {
 		if (/^\s*[-*]\s+/.test(ln)) {
 			const items: string[] = [];
 			while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*]\s+/, ''));
-			blocks.push(<ul key={k++} style={{ margin: '0 0 10px', paddingLeft: 22 }}>{items.map((x, j) => <li key={j} style={{ margin: '2px 0' }}>{inline(x)}</li>)}</ul>);
+			blocks.push(<ul key={k++} style={{ margin: '0 0 10px', paddingLeft: 22, listStyle: 'disc' }}>{items.map((x, j) => <li key={j} style={{ margin: '2px 0' }}>{inline(x)}</li>)}</ul>);
 			continue;
 		}
 		if (/^\s*\d+[.)]\s+/.test(ln)) {
 			const items: string[] = [];
 			while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+[.)]\s+/, ''));
-			blocks.push(<ol key={k++} style={{ margin: '0 0 10px', paddingLeft: 24 }}>{items.map((x, j) => <li key={j} style={{ margin: '2px 0' }}>{inline(x)}</li>)}</ol>);
+			blocks.push(<ol key={k++} style={{ margin: '0 0 10px', paddingLeft: 24, listStyle: 'decimal' }}>{items.map((x, j) => <li key={j} style={{ margin: '2px 0' }}>{inline(x)}</li>)}</ol>);
 			continue;
 		}
 		if (/^\s*\|.*\|\s*$/.test(ln) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) && lines[i + 1].includes('-')) {
@@ -817,6 +817,8 @@ export default function Duckuments() {
 	const [project, setProject] = useDiveState<string>('project', '');
 	const [env, setEnv] = useDiveState<string>('env', '');
 	const [theme, setTheme] = useDiveState<string>('theme', typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+	// paint the page behind the Dive in the same colour, so there is no white strip under short pages
+	useEffect(() => { const r = document.querySelector('[data-duckuments-root]'); if (r) document.body.style.background = getComputedStyle(r).backgroundColor; }, [theme]);
 
 	const pq = useSQLQuery(`SELECT project_name, environment, strftime(published_at, '%Y-%m-%d %H:%M') AS published, dbt_version, adapter, target_name, command, includes_sql, duckuments_version, overview FROM ${T('project')} ORDER BY published_at DESC`);
 	const pes: PE[] = rowsOf(pq).map((r) => ({ project: S(r.project_name), env: S(r.environment), published: S(r.published), dbt: S(r.dbt_version), adapter: S(r.adapter), target: S(r.target_name), command: S(r.command), sql: r.includes_sql !== false, overview: S(r.overview), version: S(r.duckuments_version) }));
@@ -831,7 +833,7 @@ export default function Duckuments() {
 	const activeTab = view === 'detail' ? 'models' : view;
 
 	return (
-		<div style={{ ...(THEMES[theme] ?? THEMES.light), background: PAPER, color: INK, minHeight: 600, boxSizing: 'border-box' } as React.CSSProperties}>
+		<div style={{ ...(THEMES[theme] ?? THEMES.light), background: PAPER, color: INK, minHeight: '100vh', boxSizing: 'border-box' } as React.CSSProperties} data-duckuments-root>
 			<style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid ${TEAL};outline-offset:1px} select option{color:#383838;background:#F4EFEA}`}</style>
 			<header style={{ position: 'sticky', top: 0, zIndex: 20, background: PAPER, borderBottom: `2px solid ${INK}`, padding: `10px ${PAD} 0` }}>
 				<div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}>
