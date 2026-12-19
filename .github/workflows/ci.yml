@@ -105,3 +105,4 @@ jobs:
           python-version: "3.12"
       - run: python scripts/check_links.py
       - run: python scripts/check_version.py
+      - run: python scripts/check_guide.py

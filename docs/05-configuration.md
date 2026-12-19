@@ -23,6 +23,10 @@ Every setting is a dbt var, and every macro argument overrides its var.
 | `duckuments_dive_grant` | `grant` | `none` | For `deploy_dive`: `organization`, `none`, or a MotherDuck role that may open the Dive |
 | `duckuments_dive_status` | `status` | `ready` | For `deploy_dive`: `ready`, `draft`, `endorsed` (needs an admin) or `archived` |
 | `duckuments_dive_path` | `path` | `dbt_packages/duckuments/dive/duckuments.tsx` | For `deploy_dive`: where the Dive source is, if you changed `packages-install-path` |
+| `duckuments_guide_access` | `access` | `user` | For `deploy_guide`: `user` (only you) or `organization` |
+| `duckuments_guide_title` | `title` | `dbt-duckuments: the tables` | For `deploy_guide`: the Guide's title, also how it is found again to update it |
+| `duckuments_guide_topic` | `topic` | `dbt-duckuments/tables` | For `deploy_guide`: the topic path, used when the Guide is first created |
+| `duckuments_guide_path` | `path` | `dbt_packages/duckuments/guides/duckuments.md` | For `deploy_guide`: where the Guide source is, if you change `packages-install-path` |
 | `duckuments_row_counts` | `row_counts` | `estimate` | `none`, `estimate` (from DuckDB's catalog, cheap) or `exact` (runs `count(*)` per table) |
 | `duckuments_overview` | | none | Markdown for the Dive's Overview page |
 | `duckuments_keep_history` | | `true` | Append a row to `history` on every publish, for the Dive's History tab. `false` stops it |
@@ -38,6 +42,8 @@ vars:
     Owned by the data team. Start with `fct_orders`.
   duckuments_row_counts: none
 ```
+
+In the CI pipeline, pass the same Markdown as the workflow input `overview` instead (it is sent to `publish` as `duckuments_overview`), so the project's own files stay untouched.
 
 ## Many projects, many environments
 

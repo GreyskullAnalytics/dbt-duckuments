@@ -1,5 +1,5 @@
 """Checks that the version is the same everywhere it is written.
-usage: python scripts/check_version.py [tag, for example v0.2.0-beta.10]"""
+usage: python scripts/check_version.py [tag, for example v0.2.0-beta.11]"""
 import re, sys
 
 def grab(path, pattern):

@@ -79,6 +79,17 @@ One row per publish, appended and never replaced: `invocation_id`, `published_at
 
 Appended, never replaced: `invocation_id`, `run_at`, `unique_id`, `status`, `execution_seconds`, `rows_affected`, `message`. Only written when you call `duckuments.store_run_results(results)` from your own `on-run-end`.
 
+### Guide for AI agents
+
+[`guides/duckuments.md`](../guides/duckuments.md) is a short MotherDuck Guide that explains these tables to an AI agent (how they join, what to filter on, the traps), with queries that have been run. It is optional. To publish it to your account:
+
+```bash
+dbt run-operation duckuments.deploy_guide                                  # private to you
+dbt run-operation duckuments.deploy_guide --args '{access: organization}'  # readable by your organisation
+```
+
+It names your database and schema in its examples, so give it the same vars as `publish`. Run it again to update it. CI can do it for you: see [Using it across a team](06-teams.md).
+
 ### Handy queries
 
 ```sql

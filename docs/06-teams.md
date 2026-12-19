@@ -11,7 +11,8 @@ On MotherDuck only the account that **owns** a database can write to it, and sha
 2. Every project publishes from **CI** with that account's token, not from laptops.
 3. Everyone else reads through a **share** granted to the organisation (`duckuments_share` and `duckuments_share_role` create and grant it).
 4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) marked ready, and granted to the organisation. It reads the share, not the database, because only the owner can open the database itself.
-5. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
+5. Optional: the pipeline can also publish a MotherDuck **Guide** that teaches AI agents what the tables mean (`deploy-guide: true` in the workflow, or `deploy_guide: true` in `setup_ci`). Guides are readable by the organisation by default (`guide-access`), and an agent still needs the share attached to query it. See the [table reference](08-table-reference.md#guide-for-ai-agents).
+6. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
 
 A share updates automatically, but not instantly: what colleagues see can trail a publish by a few minutes. If the Dive looks out of date straight after a run, reload it a little later.
 
