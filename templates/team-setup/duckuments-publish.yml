@@ -1,4 +1,4 @@
-# Copy to .github/workflows/duckuments-publish.yml in your dbt repository. That is the whole setup.
+# This file is written for you by `dbt run-operation duckuments.setup_ci` (or copy it to .github/workflows/ yourself). That is the whole setup.
 # On every push to main it publishes the project to Duckuments on MotherDuck and deploys the Dive. The first run creates the
 # database and its read-only share as the service account, so there is no separate setup step.
 #
@@ -17,5 +17,6 @@ jobs:
     with:
       database: __DB__
       owner: __OWNER__
+      project-dir: __PROJECT_DIR__
     secrets:
       MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}

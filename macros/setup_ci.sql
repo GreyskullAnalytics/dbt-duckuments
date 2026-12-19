@@ -1,0 +1,42 @@
+{#
+  Writes the GitHub Actions workflow that publishes this project and deploys the Dive into the repository, so you do not copy it by hand.
+
+    dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
+
+  Arguments:
+    database      the shared MotherDuck database the Duckuments tables live in (created on the first run)
+    owner         username of the MotherDuck account that owns it, normally a service account
+    repo_root     the repository root, relative to where dbt runs   (default ".")
+    project_dir   the dbt project folder, relative to the repository root   (default ".")
+    ref           the Duckuments version the workflow calls: a tag such as v0.2.0-beta.2, or a branch   (default "main")
+    overwrite     replace the file if it already exists   (default false)
+    package_path  where this package is installed   (default dbt_packages/duckuments)
+
+  It writes <repo_root>/.github/workflows/duckuments-publish.yml. The folder .github/workflows must exist.
+  Then add a repository secret MOTHERDUCK_TOKEN: a read/write token for the account named as owner. It never runs by itself.
+#}
+{% macro setup_ci(database, owner, repo_root='.', project_dir='.', ref='main', overwrite=false, package_path='dbt_packages/duckuments') %}
+  {% if not execute %}{{ return('') }}{% endif %}
+  {% if not database or not owner %}
+    {% do exceptions.raise_compiler_error("duckuments.setup_ci needs a database and an owner, for example --args '{database: duckuments, owner: duckuments_svc}'.") %}
+  {% endif %}
+  {% set q = duckuments.duckuments__q %}
+  {% set dest = repo_root ~ '/.github/workflows/duckuments-publish.yml' %}
+  {% set tpl_path = package_path ~ '/templates/team-setup/duckuments-publish.yml' %}
+
+  {% set existing = run_query('select count(*) from glob(' ~ q(dest) ~ ')') %}
+  {% if existing.columns[0].values()[0] | int > 0 and not overwrite %}
+    {% do exceptions.raise_compiler_error("duckuments: " ~ dest ~ " already exists. Run again with overwrite: true to replace it.") %}
+  {% endif %}
+
+  {% set src = run_query('select content from read_text(' ~ q(tpl_path) ~ ')') %}
+  {% if src.rows | length == 0 %}
+    {% do exceptions.raise_compiler_error("duckuments: could not read " ~ tpl_path ~ ". Run it from the dbt project folder after dbt deps, or set package_path.") %}
+  {% endif %}
+  {% set text = src.columns[0].values()[0] | replace('__DB__', database) | replace('__OWNER__', owner) | replace('__REF__', ref) | replace('__PROJECT_DIR__', project_dir) %}
+
+  {# DuckDB writes the text as it is: no quoting, and the one newline it adds ends the file #}
+  {% do run_query("copy (select rtrim(" ~ q(text) ~ ", chr(10)) as c) to " ~ q(dest) ~ " (format csv, header false, quote '', escape '', delimiter '\x01')") %}
+  {% do log('duckuments: wrote ' ~ dest, info=true) %}
+  {% do log('duckuments: next, add a repository secret MOTHERDUCK_TOKEN (a read/write token for ' ~ owner ~ '), commit the file, and push.', info=true) %}
+{% endmacro %}

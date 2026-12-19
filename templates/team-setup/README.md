@@ -4,6 +4,8 @@ On MotherDuck only the account that **owns** a database can write to it, and sha
 organisation. If two colleagues each publish with their own token, each ends up with a separate `duckuments`
 database. Duckuments cannot prevent that by itself, so a team needs one owner.
 
+`dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'` writes `duckuments-publish.yml` into your repository for you.
+
 ## The pattern
 
 1. **One service account owns the database.** An admin creates the account. The first publish from CI creates the database and the share as that account (`duckuments_create_database`, `duckuments_share`). `admin_setup.sql` does the same by hand, if you would rather run it yourself.
