@@ -131,7 +131,7 @@
   {% endif %}
 
   {% for tname in ['nodes', 'columns', 'edges', 'tests', 'project'] %}
-    {% do run_query('delete from ' ~ fq ~ '.' ~ tname ~ ' where (' ~ key ~ ') or project_name is null or environment is null') %}
+    {% do run_query('delete from ' ~ fq ~ '.' ~ tname ~ ' where (' ~ key ~ ')') %}
   {% endfor %}
 
   {% do duckuments.duckuments__insert(fq ~ '.nodes', n_cols, node_rows) %}
