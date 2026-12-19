@@ -12,6 +12,6 @@ What is stored, and who can see it.
 - The Dive builds its queries from the project and environment dropdown values and escapes quotes in them.
 
 ---
-Previous: [Warehouses other than DuckDB](10-other-warehouses.md) | Next: [Upgrading](12-upgrading.md)
+Previous: [How it compares with dbt docs](09-compared-with-dbt-docs.md) | Next: [Upgrading](11-upgrading.md)
 
 <sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

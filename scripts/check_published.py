@@ -31,6 +31,9 @@ def check(path):
         problems.append("source freshness missing")
     if one(con, "select count(*) from dbtdocs.nodes where resource_type = 'model' and raw_sql is null") != 0:
         problems.append("a model has no source SQL")
+    h = con.execute("select models, tests, columns_total, columns_described from dbtdocs.history order by published_at desc limit 1").fetchall()
+    if not h or h[0][0] != 5 or h[0][1] != 6 or not h[0][2]:
+        problems.append(f"history row missing or wrong: {h}")
     return problems
 
 

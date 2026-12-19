@@ -17,12 +17,12 @@ Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and giv
 | [The Dive](07-dive.md) | Set it up, take a tour, use selectors, share it. |
 | [Table reference](08-table-reference.md) | Every table and column Duckuments writes, and handy queries. |
 | [How it compares with dbt docs](09-compared-with-dbt-docs.md) | Feature by feature, including what is missing. |
-| [Warehouses other than DuckDB](10-other-warehouses.md) | Publishing a Snowflake or BigQuery project. |
-| [Privacy and security](11-privacy-and-security.md) | What is stored, and who can see it. |
-| [Upgrading](12-upgrading.md) | Moving between versions. |
-| [Troubleshooting](13-troubleshooting.md) | Fix common problems. |
-| [FAQ](14-faq.md) | Short answers. |
-| [Limitations and roadmap](15-limitations-and-roadmap.md) | What it cannot do yet, and what might come. |
+| [Privacy and security](10-privacy-and-security.md) | What is stored, and who can see it. |
+| [Upgrading](11-upgrading.md) | Moving between versions. |
+| [Troubleshooting](12-troubleshooting.md) | Fix common problems. |
+| [FAQ](13-faq.md) | Short answers. |
+| [Limitations and roadmap](14-limitations-and-roadmap.md) | What it cannot do yet, and what might come. |
+| [Deploying the Dive with Blueprints](15-blueprints.md) | An optional way to deploy the Dive from Git. |
 
 ---
 Next: [Getting started](01-getting-started.md)

@@ -7,22 +7,19 @@ What it cannot do yet, and what might come.
 
 Known limits:
 
-- Dives can only read MotherDuck, so the documentation has to be there.
-- No macros, metrics, semantic models, saved queries or unit tests yet.
+- Dives can only read MotherDuck, so the documentation has to be there. Duckuments writes to DuckDB and MotherDuck only.
+- No macros page, because dbt does not expose macros to a package.
 - Large projects: the lineage graph draws up to 150 nodes at a time. Use a selector.
-- Compiled SQL needs the advanced `on-run-end` setup.
+- Compiled SQL and run history need an `on-run-end` of your own. Duckuments installs no hook.
 - Selector support is a subset of dbt's.
-- Only tested against the dbt and dbt-duckdb versions listed above.
+- Only tested against the dbt and dbt-duckdb versions listed in [Requirements and compatibility](03-compatibility.md).
 
 Ideas for later:
 
-- Show `run_results` in the Dive (pass and fail history, timings).
-- Metrics, semantic models and saved queries.
-- A loader for `manifest.json` and `catalog.json`, so projects on other warehouses can publish without a DuckDB target.
-- Documentation history across publishes.
 - A Python wrapper CLI, if people want a single command.
+- Comparing two publishes of a project, to show what changed in the docs.
 
 ---
-Previous: [FAQ](14-faq.md)
+Previous: [FAQ](13-faq.md) | Next: [Deploying the Dive with Blueprints](15-blueprints.md)
 
 <sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

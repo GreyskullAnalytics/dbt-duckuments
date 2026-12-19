@@ -8,6 +8,6 @@ Moving between versions.
 Adding a column in a future release is non-breaking. The package adds missing columns on the next publish.
 
 ---
-Previous: [Privacy and security](11-privacy-and-security.md) | Next: [Troubleshooting](13-troubleshooting.md)
+Previous: [Privacy and security](10-privacy-and-security.md) | Next: [Troubleshooting](12-troubleshooting.md)
 
 <sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

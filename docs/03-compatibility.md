@@ -11,7 +11,7 @@ What you need, and which versions are tested.
 | Adapter | [`dbt-duckdb`](https://github.com/duckdb/dbt-duckdb), for DuckDB files, `md:` MotherDuck databases and DuckLake |
 | Dive | A MotherDuck account. Dives read MotherDuck databases only |
 
-A dbt package cannot declare a Python dependency, so the dbt-duckdb requirement is enforced when you run it: `publish` stops with a clear message if the target is not a DuckDB or MotherDuck target. See [Warehouses other than DuckDB](10-other-warehouses.md) if your project lives elsewhere.
+A dbt package cannot declare a Python dependency, so the dbt-duckdb requirement is enforced when you run it: `publish` stops with a clear message if the target is not a DuckDB or MotherDuck target. If your project builds in another warehouse, add a `duckdb` output to `profiles.yml` and publish with `--target`.
 
 **Tested versions.** CI runs the integration project (build, partial run, `docs generate`, `run-operation`) on each of these pairs:
 
@@ -39,7 +39,7 @@ dbt 2.0 is stricter about *your project's* YAML, and that is a change you make i
 
 Besides the integration project, the package has been run (build, `docs generate`, `publish`) against the 2.0 build of dbt Labs' `jaffle-shop`, which needs dbt 2.0.
 
-Versions outside the table may work but are not tested. dbt Fusion, as a separate product, is not tested.
+Versions outside the table may work but are not tested. dbt Fusion, as a separate product, is not tested. Duckuments is a MotherDuck tool: it writes to DuckDB and MotherDuck only, and other warehouses are out of scope.
 
 ---
 Previous: [How it works](02-how-it-works.md) | Next: [Publishing](04-publishing.md)

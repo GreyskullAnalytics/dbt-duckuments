@@ -45,9 +45,11 @@ const YELLOW = '#FFD84D';
 const MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
 const PAD = 'clamp(12px, 4vw, 24px)';
 
-const TYPE_COLOR: Record<string, string> = { model: SKY, source: YELLOW, seed: LILAC, snapshot: '#9fd0a6', analysis: '#e6a8c8', exposure: TEAL };
+const TYPE_COLOR: Record<string, string> = { model: SKY, source: YELLOW, seed: LILAC, snapshot: '#9fd0a6', analysis: '#e6a8c8', exposure: TEAL, semantic_model: '#bfe3c0', metric: '#ffc2b3', saved_query: '#f5d98e', unit_test: '#d4c5f9' };
 const typeColor = (t: string) => TYPE_COLOR[t] ?? LINE;
-const TYPE_ORDER = ['source', 'seed', 'snapshot', 'model', 'analysis', 'exposure'];
+const TYPE_ORDER = ['source', 'seed', 'snapshot', 'model', 'analysis', 'exposure', 'semantic_model', 'metric', 'saved_query', 'unit_test'];
+const EXTRA_TYPES = ['semantic_model', 'metric', 'saved_query', 'unit_test']; // no columns, tests or code of their own
+const DEFAULT_HIDE = EXTRA_TYPES.join(','); // kept out of the lineage graph until switched on
 
 const label = { fontFamily: MONO, textTransform: 'uppercase' as const, letterSpacing: '0.04em', fontWeight: 400, color: INK };
 const th = { ...label, textAlign: 'left' as const, fontSize: 11, color: MUTED, padding: '6px 12px', whiteSpace: 'nowrap' as const, borderBottom: `2px solid ${INK}` };
@@ -55,13 +57,14 @@ const td = { padding: '8px 12px', fontSize: 13, color: INK, verticalAlign: 'top'
 const btn = { ...label, fontSize: 12, border: `2px solid ${INK}`, background: PAPER, padding: '7px 10px', borderRadius: 0, cursor: 'pointer' };
 const field = { ...label, fontSize: 12, textTransform: 'none' as const, border: `2px solid ${INK}`, background: PAPER, padding: '7px 10px', borderRadius: 0 };
 
-type View = 'overview' | 'models' | 'tree' | 'lineage' | 'coverage' | 'detail';
+type View = 'overview' | 'models' | 'tree' | 'lineage' | 'coverage' | 'history' | 'detail';
 const NAV: { v: View; text: string }[] = [
 	{ v: 'overview', text: 'Overview' },
 	{ v: 'models', text: 'Explore' },
 	{ v: 'tree', text: 'Tree' },
 	{ v: 'lineage', text: 'Lineage' },
 	{ v: 'coverage', text: 'Coverage' },
+	{ v: 'history', text: 'History' },
 ];
 
 type PE = { project: string; env: string; published: string; dbt: string; adapter: string; target: string; command: string; sql: boolean; overview: string; version: string };
@@ -469,6 +472,8 @@ function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql }: { pe:
 	const fresh = J(n.freshness_json, null);
 	const per = (x: any) => (x && x.count ? `${x.count} ${x.period}${x.count > 1 ? 's' : ''}` : '');
 	const relation = [S(n.database_name), S(n.schema_name), S(n.relation_name)].filter(Boolean).join('.');
+	const det = J(n.details_json, {});
+	const extra = EXTRA_TYPES.includes(r.type);
 	const hasCode = !!n.raw_sql;
 	const compiled = S(n.compiled_sql);
 	const tab = codeTab === 'compiled' && compiled ? 'compiled' : 'source';
@@ -514,6 +519,8 @@ function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql }: { pe:
 				</Section>
 			)}
 
+			{extra && <Definition type={r.type} det={det} byId={byId} open={open} />}
+
 			<Section title="Depends on / referenced by">
 				<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
 					<div><p style={{ ...label, fontSize: 11, color: MUTED, marginBottom: 6 }}>Depends on ({parents.length})</p>{parents.length ? parents.map((p) => <NodeLink key={p} id={p} byId={byId} open={open} />) : <span style={{ fontSize: 12, color: MUTED }}>Nothing upstream.</span>}</div>
@@ -521,7 +528,7 @@ function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql }: { pe:
 				</div>
 			</Section>
 
-			{r.type !== 'exposure' && r.type !== 'analysis' && (
+			{r.type !== 'exposure' && r.type !== 'analysis' && !extra && (
 				<Section title={`Columns (${cols.length})`}>
 					{colQ.isPending ? <Skel h={120} /> : cols.length === 0 ? <p style={{ fontSize: 13, color: MUTED }}>No columns documented or found in the database.</p> : (
 						<Table head={['#', 'Column', 'Type', 'Description', 'Tests']}>
@@ -571,7 +578,7 @@ function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql }: { pe:
 				</Section>
 			)}
 
-			{r.type !== 'exposure' && r.type !== 'source' && (
+			{r.type !== 'exposure' && r.type !== 'source' && !extra && (
 				<Section title="Code" right={hasCode ? (
 					<span style={{ display: 'flex', gap: 6 }}>
 						{(['source', 'compiled'] as const).map((t) => <button key={t} onClick={() => setCodeTab(t)} style={{ ...btn, padding: '3px 8px', fontSize: 11, background: tab === t ? ACCENT : PAPER, color: tab === t ? ON_ACCENT : INK }}>{t}</button>)}
@@ -617,7 +624,7 @@ function Lineage({ rows, edges, ui }: { rows: Row[]; edges: Edge[]; ui: UI }) {
 			<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
 				<input value={ui.sel} onChange={(e) => ui.setSel(e.target.value)} placeholder="Select, e.g. +fct_orders  2+stg_orders+  tag:finance  resource_type:source" aria-label="Select nodes" style={{ ...field, flex: '2 1 280px' }} />
 				<input value={ui.excl} onChange={(e) => ui.setExcl(e.target.value)} placeholder="Exclude" aria-label="Exclude nodes" style={{ ...field, flex: '1 1 140px' }} />
-				<button onClick={() => { ui.setSel(''); ui.setExcl(''); ui.setHide(''); ui.setNode(''); }} style={btn}>Reset</button>
+				<button onClick={() => { ui.setSel(''); ui.setExcl(''); ui.setHide(DEFAULT_HIDE); ui.setNode(''); }} style={btn}>Reset</button>
 			</div>
 			<div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
 				{types.map((t) => (
@@ -771,6 +778,196 @@ function Coverage({ rows, loading, open }: { rows: Row[]; loading: boolean; open
 	);
 }
 
+// ------------------------------------------------------------------------------------ semantic layer and unit tests
+
+function RowsTable({ items, keys }: { items: any; keys?: string[] }) {
+	const list: any[] = (Array.isArray(items) ? items : []).filter((x) => x && typeof x === 'object');
+	if (!list.length) return <p style={{ fontSize: 12, color: MUTED }}>None.</p>;
+	const ks = keys ?? Array.from(new Set(list.flatMap((x) => Object.keys(x))));
+	return (
+		<Table head={ks}>
+			{list.map((x, i) => (
+				<tr key={i} style={{ background: i % 2 ? STRIPE : 'transparent' }}>
+					{ks.map((k) => <td key={k} style={{ ...td, fontFamily: MONO, fontSize: 12, overflowWrap: 'anywhere' }}>{x[k] == null ? '' : show(x[k])}</td>)}
+				</tr>
+			))}
+		</Table>
+	);
+}
+
+function Definition({ type, det, byId, open }: { type: string; det: any; byId: Record<string, Row>; open: (id: string) => void }) {
+	const model = Object.values(byId).find((r) => r.type === 'model' && r.name === S(det.model));
+	const link = model ? <NodeLink id={model.id} byId={byId} open={open} /> : S(det.model);
+	const mono = (v: any) => <span style={{ fontFamily: MONO, fontSize: 12 }}>{show(v)}</span>;
+	if (type === 'unit_test') {
+		const given: any[] = Array.isArray(det.given) ? det.given : [];
+		return (
+			<>
+				<Section title="Tests model">{link}</Section>
+				<Section title={`Given (${given.length})`}>
+					{given.map((g, i) => (
+						<div key={i} style={{ marginBottom: 12 }}>
+							<p style={{ fontFamily: MONO, fontSize: 12, marginBottom: 4 }}>{S(g.input)}{g.fixture ? ` (fixture ${S(g.fixture)})` : ''}</p>
+							<RowsTable items={g.rows} />
+						</div>
+					))}
+				</Section>
+				<Section title="Expect"><RowsTable items={det.expect ? det.expect.rows : []} /></Section>
+			</>
+		);
+	}
+	if (type === 'metric') {
+		const tp = det.type_params || {};
+		const skip = ['expr', 'input_measures', 'is_private', 'join_to_timespine'];
+		const items: [string, any][] = [['Label', det.label], ['Type', det.metric_type], ['Expression', det.expression || tp.expr], ['Filter', det.filter], ...Object.entries(tp).filter(([k]) => !skip.includes(k))] as [string, any][];
+		return <Section title="Definition"><KV items={items.filter(([, v]) => meaningful(v)).map(([k, v]) => [k, mono(v)])} /></Section>;
+	}
+	if (type === 'semantic_model') {
+		return (
+			<>
+				<Section title="Definition">
+					<KV items={[['Model', link], ['Label', S(det.label)], ['Primary entity', S(det.primary_entity)], ['Defaults', meaningful(det.defaults) ? mono(det.defaults) : '']]} />
+				</Section>
+				<Section title={`Entities (${(det.entities || []).length})`}><RowsTable items={det.entities} keys={['name', 'type', 'expr', 'description']} /></Section>
+				<Section title={`Dimensions (${(det.dimensions || []).length})`}><RowsTable items={det.dimensions} keys={['name', 'type', 'expr', 'description']} /></Section>
+				<Section title={`Measures (${(det.measures || []).length})`}><RowsTable items={det.measures} keys={['name', 'agg', 'expr', 'description']} /></Section>
+			</>
+		);
+	}
+	const qp = det.query_params || {};
+	const exports = (Array.isArray(det.exports) ? det.exports : []).map((x: any) => ({ name: x.name, export_as: x.config ? x.config.export_as : '', schema: x.config ? x.config.schema_name : '' }));
+	return (
+		<>
+			<Section title="Query">
+				<KV items={[['Label', S(det.label)], ['Metrics', mono(qp.metrics)], ['Group by', mono(qp.group_by)], ['Where', mono(qp.where)], ['Order by', mono(qp.order_by)], ['Limit', S(qp.limit)]].filter(([, v]) => meaningful(v) || typeof v === 'object') as [string, React.ReactNode][]} />
+			</Section>
+			{exports.length > 0 && <Section title="Exports"><RowsTable items={exports} /></Section>}
+		</>
+	);
+}
+
+// ------------------------------------------------------------------------------------ history
+
+const asDate = (v: any): Date => (v instanceof Date ? v : new Date(S(v).replace(' ', 'T') + (/Z$|[+-]\d\d:?\d\d$/.test(S(v)) ? '' : 'Z')));
+const day = (d: Date) => (isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 16).replace('T', ' '));
+
+function Trend({ series }: { series: { name: string; color: string; points: { t: Date; v: number }[] }[] }) {
+	const W = 760, H = 190, m = { l: 40, r: 14, t: 10, b: 24 };
+	const all = series.flatMap((s) => s.points);
+	const t0 = Math.min(...all.map((p) => p.t.getTime())), t1 = Math.max(...all.map((p) => p.t.getTime()));
+	const x = (t: Date) => m.l + (t1 === t0 ? (W - m.l - m.r) / 2 : ((t.getTime() - t0) / (t1 - t0)) * (W - m.l - m.r));
+	const y = (v: number) => m.t + (1 - v / 100) * (H - m.t - m.b);
+	return (
+		<>
+			<svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Documentation coverage over time">
+				{[0, 25, 50, 75, 100].map((g) => (
+					<g key={g}>
+						<line x1={m.l} x2={W - m.r} y1={y(g)} y2={y(g)} stroke={LINE} strokeWidth={1} />
+						<text x={m.l - 6} y={y(g) + 4} textAnchor="end" fontSize={10} fill={MUTED} fontFamily={MONO}>{g}%</text>
+					</g>
+				))}
+				{series.map((s) => (
+					<g key={s.name}>
+						{s.points.length > 1 && <polyline fill="none" stroke={s.color} strokeWidth={2.5} points={s.points.map((p) => `${x(p.t)},${y(p.v)}`).join(' ')} />}
+						{s.points.map((p, i) => <circle key={i} cx={x(p.t)} cy={y(p.v)} r={3.5} fill={s.color} stroke={INK} strokeWidth={1.5} />)}
+					</g>
+				))}
+				<text x={m.l} y={H - 6} fontSize={10} fill={MUTED} fontFamily={MONO}>{day(new Date(t0))}</text>
+				<text x={W - m.r} y={H - 6} textAnchor="end" fontSize={10} fill={MUTED} fontFamily={MONO}>{day(new Date(t1))}</text>
+			</svg>
+			<div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 6 }}>
+				{series.map((s) => <span key={s.name} style={{ ...label, fontSize: 11, color: MUTED, display: 'inline-flex', gap: 6, alignItems: 'center' }}><span style={{ width: 10, height: 10, background: s.color, border: `1.5px solid ${INK}`, display: 'inline-block' }} />{s.name}</span>)}
+			</div>
+		</>
+	);
+}
+
+function History({ pe }: { pe: PE }) {
+	const hq = useSQLQuery(`SELECT published_at, models, nodes_total, tests, columns_total, columns_described, models_without_tests, models_without_description FROM ${T('history')} WHERE ${W(pe)} ORDER BY published_at`);
+	const rq = useSQLQuery(`SELECT invocation_id, min(run_at) AS run_at, count(*) AS n,
+		count(*) FILTER (WHERE status IN ('success', 'pass')) AS ok, count(*) FILTER (WHERE status IN ('error', 'fail')) AS bad,
+		count(*) FILTER (WHERE status = 'warn') AS warned, count(*) FILTER (WHERE status IN ('skipped', 'skip')) AS skipped, sum(execution_seconds) AS secs
+		FROM ${T('run_results')} WHERE ${W(pe)} GROUP BY 1 ORDER BY 2 DESC LIMIT 15`);
+	const hist = rowsOf(hq);
+	const runs = rowsOf(rq);
+	const latest = runs[0];
+	const slowQ = useSQLQuery(latest
+		? `SELECT coalesce(n.name, r.unique_id) AS name, r.status, r.execution_seconds FROM ${T('run_results')} r
+		   LEFT JOIN ${T('nodes')} n ON n.unique_id = r.unique_id AND n.project_name = r.project_name AND n.environment = r.environment
+		   WHERE ${W(pe, 'r.')} AND r.invocation_id = '${esc(S(latest.invocation_id))}' ORDER BY r.execution_seconds DESC LIMIT 8`
+		: `SELECT NULL::VARCHAR AS name, NULL::VARCHAR AS status, NULL::DOUBLE AS execution_seconds WHERE false`);
+	const slow = rowsOf(slowQ);
+	const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
+	const series = [
+		{ name: 'Columns described', color: ACCENT, points: hist.map((h) => ({ t: asDate(h.published_at), v: pct(N(h.columns_described), N(h.columns_total)) })) },
+		{ name: 'Models with a test', color: TEAL, points: hist.map((h) => ({ t: asDate(h.published_at), v: pct(N(h.models) - N(h.models_without_tests), N(h.models)) })) },
+		{ name: 'Models described', color: SKY, points: hist.map((h) => ({ t: asDate(h.published_at), v: pct(N(h.models) - N(h.models_without_description), N(h.models)) })) },
+	];
+	const slowest = Math.max(1, ...slow.map((r) => N(r.execution_seconds)));
+	return (
+		<>
+			<Section title="Documentation coverage over time">
+				{hq.isPending ? <Skel h={190} /> : hq.isError ? <p style={{ fontSize: 13, color: WARN }}>Could not read the history table. Publish once with this version of the package.</p> : hist.length === 0 ? (
+					<p style={{ fontSize: 13, color: MUTED }}>No history yet. Every publish adds a point, so publish again to start the line.</p>
+				) : (
+					<>
+						<Trend series={series} />
+						{hist.length === 1 && <p style={{ fontSize: 12, color: MUTED, marginTop: 6 }}>One publish so far. Publish again to draw a line.</p>}
+						<div style={{ marginTop: 14 }}>
+							<Table head={['Published (UTC)', 'Models', 'Tests', 'Columns described', 'Models without tests']}>
+								{hist.slice().reverse().slice(0, 10).map((h, i) => (
+									<tr key={i} style={{ background: i % 2 ? STRIPE : 'transparent' }}>
+										<td style={td}>{day(asDate(h.published_at))}</td>
+										<td style={td}>{N(h.models)}</td>
+										<td style={td}>{N(h.tests)}</td>
+										<td style={td}><Bar value={N(h.columns_described)} max={Math.max(1, N(h.columns_total))} color={OK} text={`${pct(N(h.columns_described), N(h.columns_total))}%`} w={100} /></td>
+										<td style={td}>{N(h.models_without_tests)}</td>
+									</tr>
+								))}
+							</Table>
+						</div>
+					</>
+				)}
+			</Section>
+			<Section title="Run history">
+				{rq.isPending ? <Skel h={120} /> : rq.isError || runs.length === 0 ? (
+					<p style={{ fontSize: 13, color: MUTED }}>No run history is stored. Add <code>{'{{ duckuments.store_run_results(results) }}'}</code> to your own <code>on-run-end</code> and each dbt run adds a row here.</p>
+				) : (
+					<>
+						<Table head={['Run (UTC)', 'Nodes', 'Passed', 'Failed', 'Warned', 'Skipped', 'Seconds']}>
+							{runs.map((r, i) => (
+								<tr key={S(r.invocation_id)} style={{ background: i % 2 ? STRIPE : 'transparent' }}>
+									<td style={td}>{day(asDate(r.run_at))}</td>
+									<td style={td}>{N(r.n)}</td>
+									<td style={{ ...td, color: OK }}>{N(r.ok)}</td>
+									<td style={{ ...td, color: N(r.bad) ? ACCENT : MUTED, fontWeight: N(r.bad) ? 700 : 400 }}>{N(r.bad)}</td>
+									<td style={{ ...td, color: N(r.warned) ? WARN : MUTED }}>{N(r.warned)}</td>
+									<td style={{ ...td, color: MUTED }}>{N(r.skipped)}</td>
+									<td style={td}>{N(r.secs).toFixed(1)}</td>
+								</tr>
+							))}
+						</Table>
+						{slow.length > 0 && (
+							<div style={{ marginTop: 18 }}>
+								<p style={{ ...label, fontSize: 11, color: MUTED, marginBottom: 6 }}>Slowest nodes in the latest run</p>
+								<Table head={['Node', 'Status', 'Seconds']}>
+									{slow.map((r, i) => (
+										<tr key={i} style={{ background: i % 2 ? STRIPE : 'transparent' }}>
+											<td style={{ ...td, fontFamily: MONO, fontWeight: 600 }}>{S(r.name)}</td>
+											<td style={td}>{S(r.status)}</td>
+											<td style={td}><Bar value={N(r.execution_seconds)} max={slowest} color={SKY} text={N(r.execution_seconds).toFixed(2)} w={120} /></td>
+										</tr>
+									))}
+								</Table>
+							</div>
+						)}
+					</>
+				)}
+			</Section>
+		</>
+	);
+}
+
 // ------------------------------------------------------------------------------------ workspace
 
 function Workspace({ pe, ui }: { pe: PE; ui: UI }) {
@@ -794,12 +991,17 @@ function Workspace({ pe, ui }: { pe: PE; ui: UI }) {
 	rows.forEach((r) => (byId[r.id] = r));
 	const loading = list.isPending;
 	const open = (id: string) => { ui.setNode(id); ui.setView('detail'); };
-	const showLineage = () => { const r = byId[ui.node]; if (r) ui.setSel(`${ui.depth}+${r.name}+${ui.depth}`); ui.setView('lineage'); };
+	const showLineage = () => {
+		const r = byId[ui.node];
+		if (r) { ui.setSel(`${ui.depth}+${r.name}+${ui.depth}`); if (ui.hide.split(',').includes(r.type)) ui.setHide(ui.hide.split(',').filter((x) => x !== r.type).join(',')); }
+		ui.setView('lineage');
+	};
 
 	if (list.isError) return <p role="alert" style={{ color: WARN, fontSize: 13 }}>Could not read the Duckuments tables. Check the database path in REQUIRED_DATABASES at the top of this Dive, and run <code>dbt run-operation duckuments.publish</code> in your dbt project. {String(list.error)}</p>;
 	if (ui.view === 'detail' && ui.node) return <Detail pe={pe} id={ui.node} byId={byId} edges={edges} open={open} showLineage={showLineage} projectHasSql={pe.sql} />;
 	if (ui.view === 'lineage') return loading || edgeQ.isPending ? <Skel h={240} /> : <Lineage rows={rows} edges={edges} ui={ui} />;
 	if (ui.view === 'coverage') return <Coverage rows={rows} loading={loading} open={open} />;
+	if (ui.view === 'history') return <History pe={pe} />;
 	if (ui.view === 'tree') return <Tree rows={rows} loading={loading} open={open} />;
 	if (ui.view === 'models') return <Explore pe={pe} rows={rows} loading={loading} open={open} />;
 	return <Overview pe={pe} rows={rows} loading={loading} />;
@@ -813,7 +1015,7 @@ export default function Duckuments() {
 	const [depth, setDepth] = useDiveState<number>('depth', 2);
 	const [sel, setSel] = useDiveState<string>('sel', '');
 	const [excl, setExcl] = useDiveState<string>('excl', '');
-	const [hide, setHide] = useDiveState<string>('hide', '');
+	const [hide, setHide] = useDiveState<string>('hide', DEFAULT_HIDE);
 	const [project, setProject] = useDiveState<string>('project', '');
 	const [env, setEnv] = useDiveState<string>('env', '');
 	const [theme, setTheme] = useDiveState<string>('theme', typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

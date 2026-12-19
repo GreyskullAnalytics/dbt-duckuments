@@ -21,12 +21,12 @@ Not tested yet. The tables it writes are plain DuckDB tables, so a DuckLake data
 The next publish of that project and environment removes it. Nothing else changes.
 
 **Can I keep history of what the docs looked like?**
-Not yet. Only `run_results` keeps history. Each publish replaces the previous slice.
+Only the numbers. Each publish appends one row to `history` (counts and documentation coverage), and the History tab draws it as a trend. The docs themselves are replaced on each publish.
 
 **Why is the package called `duckuments`?**
 It is a duck, and it is documentation. We did not try very hard.
 
 ---
-Previous: [Troubleshooting](13-troubleshooting.md) | Next: [Limitations and roadmap](15-limitations-and-roadmap.md)
+Previous: [Troubleshooting](12-troubleshooting.md) | Next: [Limitations and roadmap](14-limitations-and-roadmap.md)
 
 <sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

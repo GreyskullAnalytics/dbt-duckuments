@@ -25,15 +25,16 @@ The aim is to give you what `dbt docs serve` gives you. Where it cannot, this ta
 | Catalog stats (row counts) | Partly | Estimated or exact rows. No size on disk or last modified |
 | Contracts, access, groups, model versions | Partly | Shown as details. Constraints are not shown |
 | Macros pages | No | dbt does not expose macros to Jinja in a package |
-| Metrics, semantic models, saved queries | No | Planned |
-| Unit tests | No | Planned |
+| Metrics, semantic models, saved queries | Yes | Pages with their definition. Hidden from the lineage graph by default |
+| Unit tests | Yes | Pages with the given and expected rows |
 | Works without a database | No | The Dive reads MotherDuck |
 | **Several projects in one place** | **Yes** | Not possible with dbt docs |
 | **Several environments** | **Yes** | |
 | **Documentation coverage page** | **Yes** | |
+| **Coverage and run history over time** | **Yes** | History tab |
 | **Query your docs with SQL** | **Yes** | They are plain tables |
 
 ---
-Previous: [Table reference](08-table-reference.md) | Next: [Warehouses other than DuckDB](10-other-warehouses.md)
+Previous: [Table reference](08-table-reference.md) | Next: [Privacy and security](10-privacy-and-security.md)
 
 <sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

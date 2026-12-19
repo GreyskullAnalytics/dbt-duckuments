@@ -13,6 +13,7 @@ macro-paths: ["macros"]
 #     duckuments_row_counts: estimate      # none | estimate | exact
 #     duckuments_owner: duckuments_svc      # MotherDuck account that must be connected when publishing
 #     duckuments_overview: "Markdown shown on the Overview page"
+#     duckuments_keep_history: true        # false stops the per-publish coverage history
 vars:
   duckuments_schema: dbtdocs
   duckuments_include_sql: true

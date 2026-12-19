@@ -10,7 +10,7 @@
   {% set q = duckuments.duckuments__q %}
   {% set pname = var('duckuments_project_name', project_name) %}
   {% set env = var('duckuments_environment', target.name) %}
-  {% set db = var('duckuments_database', target.database) %}
+  {% set db = duckuments.duckuments__resolve(none)['database'] %}
   {% set T = duckuments.duckuments__tables() %}
   {% set fq = duckuments.duckuments__ensure_tables(db, var('duckuments_schema', 'dbtdocs')) %}
   {% set rows = [] %}

@@ -19,6 +19,7 @@ Every setting is a dbt var, and every macro argument overrides its var.
 | `duckuments_owner` | | none | MotherDuck account that must be connected when publishing (see [teams](06-teams.md)) |
 | `duckuments_row_counts` | `row_counts` | `estimate` | `none`, `estimate` (from DuckDB's catalog, cheap) or `exact` (runs `count(*)` per table) |
 | `duckuments_overview` | | none | Markdown for the Dive's Overview page |
+| `duckuments_keep_history` | | `true` | Append a row to `history` on every publish, for the Dive's History tab. `false` stops it |
 
 Example, in `dbt_project.yml`:
 

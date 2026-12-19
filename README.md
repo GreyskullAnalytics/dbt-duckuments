@@ -6,7 +6,7 @@
 **Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and gives you a MotherDuck Dive to browse them.** It is two things that work together:
 
 1. **A dbt package.** One command writes your project's models, sources, seeds, snapshots, exposures, columns, tests and lineage into plain tables.
-2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, and a documentation coverage page.
+2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, metrics, semantic models and unit tests, a documentation coverage page, and a history of both coverage and your dbt runs.
 
 Many dbt projects and many environments can publish into **one** shared database, so a single Dive documents all of them. And because the documentation is just tables, you can query it with SQL.
 
@@ -52,12 +52,12 @@ More detail in [Getting started](docs/01-getting-started.md).
 | [The Dive](docs/07-dive.md) | Setup, tour, selector syntax, sharing |
 | [Table reference](docs/08-table-reference.md) | Every table and column, plus handy queries |
 | [How it compares with dbt docs](docs/09-compared-with-dbt-docs.md) | Feature by feature |
-| [Other warehouses](docs/10-other-warehouses.md) | Snowflake, BigQuery and friends |
-| [Privacy and security](docs/11-privacy-and-security.md) | What is stored and who sees it |
-| [Upgrading](docs/12-upgrading.md) | Moving between versions |
-| [Troubleshooting](docs/13-troubleshooting.md) | Fix common problems |
-| [FAQ](docs/14-faq.md) | Short answers |
-| [Limitations and roadmap](docs/15-limitations-and-roadmap.md) | What is missing, what might come |
+| [Privacy and security](docs/10-privacy-and-security.md) | What is stored and who sees it |
+| [Upgrading](docs/11-upgrading.md) | Moving between versions |
+| [Troubleshooting](docs/12-troubleshooting.md) | Fix common problems |
+| [FAQ](docs/13-faq.md) | Short answers |
+| [Limitations and roadmap](docs/14-limitations-and-roadmap.md) | What is missing, what might come |
+| [Deploying the Dive with Blueprints](docs/15-blueprints.md) | Optional: deploy the Dive from Git |
 
 ## Contributing
 
