@@ -17,10 +17,11 @@ Every setting is a dbt var, and every macro argument overrides its var.
 | `duckuments_include_sql` | `include_sql` | `true` | `false` stores no raw or compiled SQL |
 | `duckuments_create_database` | | `true` | Create the database if it is missing: in personal mode, or in team mode when `duckuments_owner` is set (the owner check runs first). `false` stops it |
 | `duckuments_owner` | | none | MotherDuck account that must be connected when publishing (see [teams](06-teams.md)) |
-| `duckuments_share` | | none | Team mode only (needs `duckuments_owner`): create a read-only share of the database with this name, if it does not exist. Safe to repeat |
+| `duckuments_share` | | none | Team mode only (needs `duckuments_owner`): create a read-only share of the database with this name, if it does not exist. Safe to repeat. `deploy_dive` also makes the Dive read this share, which is what lets other people open it |
 | `duckuments_share_role` | | none | With `duckuments_share`: grant read on the share to this MotherDuck role, for example `explorer` |
 | `duckuments_dive_title` | `title` | `dbt-duckuments` | For `deploy_dive`: the Dive's title, also how it is found again to update it |
 | `duckuments_dive_grant` | `grant` | `none` | For `deploy_dive`: `organization`, `none`, or a MotherDuck role that may open the Dive |
+| `duckuments_dive_status` | `status` | `ready` | For `deploy_dive`: `ready`, `draft`, `endorsed` (needs an admin) or `archived` |
 | `duckuments_dive_path` | `path` | `dbt_packages/duckuments/dive/duckuments.tsx` | For `deploy_dive`: where the Dive source is, if you changed `packages-install-path` |
 | `duckuments_row_counts` | `row_counts` | `estimate` | `none`, `estimate` (from DuckDB's catalog, cheap) or `exact` (runs `count(*)` per table) |
 | `duckuments_overview` | | none | Markdown for the Dive's Overview page |

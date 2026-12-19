@@ -115,4 +115,4 @@ jobs:
         if: inputs.deploy-dive
         run: >
           dbt run-operation duckuments.deploy_dive --profiles-dir "$RUNNER_TEMP/duckuments-profile"
-          --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_dive_grant: $DIVE_GRANT}"
+          --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_dive_grant: $DIVE_GRANT}"

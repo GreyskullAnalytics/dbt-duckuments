@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-beta.6
+
+Package
+- `deploy_dive` marks the Dive `ready` (set `duckuments_dive_status` or `status: draft` to change that).
+- `deploy_dive` makes the Dive read the share (`duckuments_share`) instead of the database, so other people can open it without an "Unshared databases" warning. Without a share it reads the database, which only its owner can open.
+
 ## 0.2.0-beta.5
 
 Package
