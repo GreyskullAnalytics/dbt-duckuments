@@ -6,7 +6,7 @@
 **Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and gives you a MotherDuck Dive to browse them.** It is two things that work together:
 
 1. **A dbt package.** One command writes your project's models, sources, seeds, snapshots, exposures, columns, tests and lineage into plain tables.
-2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, metrics, semantic models and unit tests, a documentation coverage page, and a history of both coverage and your dbt runs.
+2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, a documentation coverage page, and a history of both coverage and your dbt runs.
 
 Many dbt projects and many environments can publish into **one** shared database, so a single Dive documents all of them. And because the documentation is just tables, you can query it with SQL.
 

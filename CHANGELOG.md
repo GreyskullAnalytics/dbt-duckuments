@@ -27,6 +27,7 @@ Dive
 - Project and environment dropdowns.
 - Overview page, project and database trees, search across names, descriptions, columns, tags and SQL.
 - History tab: documentation coverage over time, and (when run results are stored) recent runs with pass, fail and slowest nodes.
+- A Back button on node pages returns you to the tab or node you came from. Explore and Tree leave the semantic layer and unit tests out until you switch them on, and the page background fills the whole frame.
 - Pages for semantic models, metrics, saved queries and unit tests (a unit test shows its given and expected rows). They are kept out of the lineage graph until switched on.
 - Lineage takes dbt selectors (`+model`, `2+model+1`, `tag:`, `package:`, `resource_type:` and more), exclusions and resource type filters.
 - Model page: details, Markdown descriptions, freshness, tests with configuration, meta and config, source and compiled code.

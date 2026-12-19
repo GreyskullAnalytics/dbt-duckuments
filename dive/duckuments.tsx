@@ -49,6 +49,7 @@ const TYPE_COLOR: Record<string, string> = { model: SKY, source: YELLOW, seed: L
 const typeColor = (t: string) => TYPE_COLOR[t] ?? LINE;
 const TYPE_ORDER = ['source', 'seed', 'snapshot', 'model', 'analysis', 'exposure', 'semantic_model', 'metric', 'saved_query', 'unit_test'];
 const EXTRA_TYPES = ['semantic_model', 'metric', 'saved_query', 'unit_test']; // no columns, tests or code of their own
+const tname = (t: string, n = 1) => { const w = t.replace(/_/g, ' '); return n === 1 ? w : t === 'saved_query' ? 'saved queries' : `${w}s`; };
 const DEFAULT_HIDE = EXTRA_TYPES.join(','); // kept out of the lineage graph until switched on
 
 const label = { fontFamily: MONO, textTransform: 'uppercase' as const, letterSpacing: '0.04em', fontWeight: 400, color: INK };
@@ -74,6 +75,7 @@ type UI = {
 	view: View; setView: (v: View) => void; node: string; setNode: (s: string) => void;
 	depth: number; setDepth: (n: number) => void; sel: string; setSel: (s: string) => void; excl: string; setExcl: (s: string) => void;
 	hide: string; setHide: (s: string) => void;
+	back: string; setBack: (s: string) => void; go: (id: string) => void; // stack of places the details page can go back to: 'view' or 'detail|id', joined by '>'
 };
 
 const W = (pe: PE, a = '') => `${a}project_name = '${esc(pe.project)}' AND ${a}environment = '${esc(pe.env)}'`;
@@ -328,7 +330,7 @@ function Explore({ pe, rows, loading, open }: { pe: PE; rows: Row[]; loading: bo
 	const pkgs = ['all', ...Array.from(new Set(rows.map((r) => r.pkg).filter(Boolean))).sort()];
 	const tags = ['all', ...Array.from(new Set(rows.flatMap((r) => r.tags))).sort()];
 	const shown = rows
-		.filter((r) => (type === 'all' || r.type === type) && (pkg === 'all' || r.pkg === pkg) && (tag === 'all' || r.tags.includes(tag)) && (needle.length < 2 || hits[r.id]))
+		.filter((r) => (type === 'all' ? (needle.length >= 2 || !EXTRA_TYPES.includes(r.type)) : r.type === type) && (pkg === 'all' || r.pkg === pkg) && (tag === 'all' || r.tags.includes(tag)) && (needle.length < 2 || hits[r.id]))
 		.sort((a, b) => {
 			const av: any = sort.k === 'rows' ? a.rows ?? -1 : (a as any)[sort.k];
 			const bv: any = sort.k === 'rows' ? b.rows ?? -1 : (b as any)[sort.k];
@@ -348,10 +350,10 @@ function Explore({ pe, rows, loading, open }: { pe: PE; rows: Row[]; loading: bo
 					style={{ ...field, flex: '1 1 260px', maxWidth: 460 }} />
 				{pkgs.length > 2 && <select value={pkg} onChange={(e) => setPkg(e.target.value)} aria-label="Package" style={field}>{pkgs.map((p) => <option key={p} value={p}>{p === 'all' ? 'All packages' : p}</option>)}</select>}
 				{tags.length > 1 && <select value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Tag" style={field}>{tags.map((t) => <option key={t} value={t}>{t === 'all' ? 'All tags' : `tag: ${t}`}</option>)}</select>}
-				<span style={{ fontSize: 12, color: MUTED }}>{shown.length} of {rows.length}</span>
+				<span style={{ fontSize: 12, color: MUTED }}>{shown.length} of {type === 'all' && needle.length < 2 ? rows.filter((r) => !EXTRA_TYPES.includes(r.type)).length : rows.length}</span>
 			</div>
 			<div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
-				{types.map((t) => <button key={t} onClick={() => setType(t)} style={{ ...btn, background: type === t ? ACCENT : PAPER, color: type === t ? ON_ACCENT : INK }}>{t}</button>)}
+				{types.map((t) => <button key={t} onClick={() => setType(t)} style={{ ...btn, background: type === t ? ACCENT : PAPER, color: type === t ? ON_ACCENT : INK }}>{t === 'all' ? 'all' : tname(t)}</button>)}
 			</div>
 			{loading ? <Skel h={180} /> : (
 				<Table head={[head('Name', 'name'), head('Type', 'type'), 'Schema', 'Built as', head('Rows', 'rows'), head('Columns', 'cols'), head('Described', 'described'), head('Tests', 'tests'), ...(needle.length >= 2 ? ['Matched in'] : [])]}>
@@ -416,13 +418,16 @@ function Folder({ node, depth, open }: { node: TNode; depth: number; open: (id: 
 
 function Tree({ rows, loading, open }: { rows: Row[]; loading: boolean; open: (id: string) => void }) {
 	const [mode, setMode] = useDiveState<string>('tree', 'project');
+	const [all, setAll] = useDiveState<string>('treeall', '');
+	const vis = all === '1' ? rows : rows.filter((r) => !EXTRA_TYPES.includes(r.type));
 	const root = mode === 'database'
-		? buildTree(rows.filter((r) => r.db && r.rel && r.type !== 'exposure' && r.type !== 'analysis').map((r) => ({ path: [r.db, r.schema], row: r })))
-		: buildTree(rows.map((r) => ({ path: [r.pkg, ...r.file.split('/').slice(0, -1)], row: r })));
+		? buildTree(vis.filter((r) => r.db && r.rel && r.type !== 'exposure' && r.type !== 'analysis').map((r) => ({ path: [r.db, r.schema], row: r })))
+		: buildTree(vis.map((r) => ({ path: [r.pkg, ...r.file.split('/').slice(0, -1)], row: r })));
 	return (
 		<>
 			<div style={{ display: 'flex', gap: 6, marginBottom: 14, flexWrap: 'wrap' }}>
 				{[['project', 'Project'], ['database', 'Database']].map(([v, t]) => <button key={v} onClick={() => setMode(v)} style={{ ...btn, background: mode === v ? ACCENT : PAPER, color: mode === v ? ON_ACCENT : INK }}>{t}</button>)}
+				<button onClick={() => setAll(all ? '' : '1')} aria-pressed={!!all} style={{ ...btn, background: all ? ACCENT : PAPER, color: all ? ON_ACCENT : INK }}>Semantic layer and unit tests</button>
 				<span style={{ fontSize: 12, color: MUTED, alignSelf: 'center' }}>{mode === 'database' ? 'database › schema › relation' : 'package › folder › node'}</span>
 			</div>
 			{loading ? <Skel h={200} /> : Object.values(root.kids).sort((a, b) => a.name.localeCompare(b.name)).map((k) => <Folder key={k.name} node={k} depth={0} open={open} />)}
@@ -450,7 +455,7 @@ const quiet = ['enabled', 'alias', 'schema', 'database', 'tags', 'meta', 'docs',
 const meaningful = (v: any) => !(v == null || v === '' || v === false || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length));
 const show = (v: any) => (typeof v === 'object' ? JSON.stringify(v) : String(v));
 
-function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql }: { pe: PE; id: string; byId: Record<string, Row>; edges: Edge[]; open: (id: string) => void; showLineage: () => void; projectHasSql: boolean }) {
+function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql, backLabel, onBack }: { backLabel: string; onBack: () => void; pe: PE; id: string; byId: Record<string, Row>; edges: Edge[]; open: (id: string) => void; showLineage: () => void; projectHasSql: boolean }) {
 	const e = esc(id);
 	const nodeQ = useSQLQuery(`SELECT * FROM ${T('nodes')} WHERE ${W(pe)} AND unique_id = '${e}'`);
 	const colQ = useSQLQuery(`SELECT column_name, ordinal, data_type, description, has_description, is_declared, exists_in_database, tags_json, meta_json FROM ${T('columns')} WHERE ${W(pe)} AND unique_id = '${e}' ORDER BY coalesce(ordinal, 100000), column_name`);
@@ -479,6 +484,7 @@ function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql }: { pe:
 	const tab = codeTab === 'compiled' && compiled ? 'compiled' : 'source';
 	return (
 		<>
+			{backLabel && <button onClick={onBack} style={{ ...btn, marginBottom: 12 }}>← Back to {backLabel}</button>}
 			<div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'baseline', marginBottom: 4 }}>
 				<h2 style={{ fontSize: 'clamp(18px, 5vw, 22px)', fontFamily: MONO, fontWeight: 600 }}>{r.name}</h2>
 				<Badge type={r.type} />
@@ -630,13 +636,13 @@ function Lineage({ rows, edges, ui }: { rows: Row[]; edges: Edge[]; ui: UI }) {
 				{types.map((t) => (
 					<button key={t} aria-pressed={!hidden.has(t)} onClick={() => { const next = new Set(hidden); next.has(t) ? next.delete(t) : next.add(t); ui.setHide(Array.from(next).join(',')); }}
 						style={{ ...btn, padding: '3px 8px', fontSize: 11, opacity: hidden.has(t) ? 0.45 : 1, display: 'inline-flex', gap: 6, alignItems: 'center' }}>
-						<span style={{ width: 8, height: 8, background: typeColor(t), display: 'inline-block' }} />{t}
+						<span style={{ width: 8, height: 8, background: typeColor(t), display: 'inline-block' }} />{tname(t)}
 					</button>
 				))}
 				{focus && <>
 					<span style={{ ...label, fontSize: 11, color: MUTED, marginLeft: 8 }}>Focus: {byId[focus].name}</span>
 					{[1, 2, 3].map((h) => <button key={h} onClick={() => { ui.setDepth(h); ui.setSel(`${h}+${byId[focus].name}+${h}`); }} style={{ ...btn, padding: '3px 8px', fontSize: 11, background: ui.sel === `${h}+${byId[focus].name}+${h}` ? ACCENT : PAPER, color: ui.sel === `${h}+${byId[focus].name}+${h}` ? ON_ACCENT : INK }}>{h} level{h > 1 ? 's' : ''}</button>)}
-					<button onClick={() => ui.setView('detail')} style={{ ...btn, padding: '3px 8px', fontSize: 11 }}>Open details</button>
+					<button onClick={() => ui.go(ui.node)} style={{ ...btn, padding: '3px 8px', fontSize: 11 }}>Open details</button>
 				</>}
 			</div>
 			<p style={{ fontSize: 11, color: MUTED }}>Space unions, comma intersects. <code>+name</code> adds everything upstream, <code>name+</code> everything downstream, <code>1+name+2</code> limits the levels. Also <code>tag:</code>, <code>package:</code>, <code>path:</code>, <code>schema:</code>, <code>source:</code>, <code>config.materialized:</code>.</p>
@@ -691,7 +697,7 @@ function Lineage({ rows, edges, ui }: { rows: Row[]; edges: Edge[]; ui: UI }) {
 						const p = xy(id), r = byId[id], on = id === focus;
 						const name = r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name;
 						return (
-							<g key={id} transform={`translate(${p.x},${p.y})`} style={{ cursor: 'pointer' }} onClick={() => ui.setNode(id)} onDoubleClick={() => { ui.setNode(id); ui.setView('detail'); }}>
+							<g key={id} transform={`translate(${p.x},${p.y})`} style={{ cursor: 'pointer' }} onClick={() => ui.setNode(id)} onDoubleClick={() => ui.go(id)}>
 								<title>{r.name} ({r.type}). Click to focus, double-click to open.</title>
 								<rect width={BW} height={BH} fill={on ? ACCENT : PAPER} stroke={INK} strokeWidth={on ? 3 : 1.5} />
 								<rect width={6} height={BH} fill={typeColor(r.type)} />
@@ -722,7 +728,7 @@ function Overview({ pe, rows, loading }: { pe: PE; rows: Row[]; loading: boolean
 					{counts.map(([t, c]) => (
 						<div key={t}>
 							{loading ? <Skel h={40} w={60} /> : <p style={{ fontSize: 'clamp(28px, 8vw, 40px)', fontWeight: 700, lineHeight: 1 }}>{c}</p>}
-							<p style={{ ...label, fontSize: 11, color: MUTED, marginTop: 6, display: 'flex', gap: 6, alignItems: 'center' }}><span style={{ width: 8, height: 8, background: typeColor(t), display: 'inline-block' }} />{t}{c === 1 ? '' : 's'}</p>
+							<p style={{ ...label, fontSize: 11, color: MUTED, marginTop: 6, display: 'flex', gap: 6, alignItems: 'center' }}><span style={{ width: 8, height: 8, background: typeColor(t), display: 'inline-block' }} />{tname(t, c)}</p>
 						</div>
 					))}
 				</div>
@@ -855,7 +861,8 @@ function Trend({ series }: { series: { name: string; color: string; points: { t:
 	const W = 760, H = 190, m = { l: 40, r: 14, t: 10, b: 24 };
 	const all = series.flatMap((s) => s.points);
 	const t0 = Math.min(...all.map((p) => p.t.getTime())), t1 = Math.max(...all.map((p) => p.t.getTime()));
-	const x = (t: Date) => m.l + (t1 === t0 ? (W - m.l - m.r) / 2 : ((t.getTime() - t0) / (t1 - t0)) * (W - m.l - m.r));
+	const times = Array.from(new Set(all.map((p) => p.t.getTime()))).sort((a, b) => a - b); // one slot per publish, so uneven gaps do not bunch the points up
+	const x = (t: Date) => m.l + (times.length < 2 ? (W - m.l - m.r) / 2 : (times.indexOf(t.getTime()) / (times.length - 1)) * (W - m.l - m.r));
 	const y = (v: number) => m.t + (1 - v / 100) * (H - m.t - m.b);
 	return (
 		<>
@@ -990,7 +997,14 @@ function Workspace({ pe, ui }: { pe: PE; ui: UI }) {
 	const byId: Record<string, Row> = {};
 	rows.forEach((r) => (byId[r.id] = r));
 	const loading = list.isPending;
-	const open = (id: string) => { ui.setNode(id); ui.setView('detail'); };
+	const stack = ui.back.split('>').filter(Boolean);
+	const open = ui.go;
+	const top = stack[stack.length - 1] || '';
+	const backLabel = top.startsWith('detail|') ? (byId[top.slice(7)]?.name ?? '') : NAV.find((n) => n.v === top)?.text ?? '';
+	const onBack = () => {
+		ui.setBack(stack.slice(0, -1).join('>'));
+		if (top.startsWith('detail|')) ui.setNode(top.slice(7)); else ui.setView((top || 'models') as View);
+	};
 	const showLineage = () => {
 		const r = byId[ui.node];
 		if (r) { ui.setSel(`${ui.depth}+${r.name}+${ui.depth}`); if (ui.hide.split(',').includes(r.type)) ui.setHide(ui.hide.split(',').filter((x) => x !== r.type).join(',')); }
@@ -998,7 +1012,7 @@ function Workspace({ pe, ui }: { pe: PE; ui: UI }) {
 	};
 
 	if (list.isError) return <p role="alert" style={{ color: WARN, fontSize: 13 }}>Could not read the Duckuments tables. Check the database path in REQUIRED_DATABASES at the top of this Dive, and run <code>dbt run-operation duckuments.publish</code> in your dbt project. {String(list.error)}</p>;
-	if (ui.view === 'detail' && ui.node) return <Detail pe={pe} id={ui.node} byId={byId} edges={edges} open={open} showLineage={showLineage} projectHasSql={pe.sql} />;
+	if (ui.view === 'detail' && ui.node) return <Detail pe={pe} id={ui.node} byId={byId} edges={edges} open={open} showLineage={showLineage} projectHasSql={pe.sql} backLabel={backLabel} onBack={onBack} />;
 	if (ui.view === 'lineage') return loading || edgeQ.isPending ? <Skel h={240} /> : <Lineage rows={rows} edges={edges} ui={ui} />;
 	if (ui.view === 'coverage') return <Coverage rows={rows} loading={loading} open={open} />;
 	if (ui.view === 'history') return <History pe={pe} />;
@@ -1016,11 +1030,20 @@ export default function Duckuments() {
 	const [sel, setSel] = useDiveState<string>('sel', '');
 	const [excl, setExcl] = useDiveState<string>('excl', '');
 	const [hide, setHide] = useDiveState<string>('hide', DEFAULT_HIDE);
+	const [back, setBack] = useDiveState<string>('back', '');
 	const [project, setProject] = useDiveState<string>('project', '');
 	const [env, setEnv] = useDiveState<string>('env', '');
 	const [theme, setTheme] = useDiveState<string>('theme', typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	// paint the page behind the Dive in the same colour, so there is no white strip under short pages
-	useEffect(() => { const r = document.querySelector('[data-duckuments-root]'); if (r) document.body.style.background = getComputedStyle(r).backgroundColor; }, [theme]);
+	useEffect(() => {
+		const r = document.querySelector('[data-duckuments-root]') as HTMLElement | null;
+		if (!r) return;
+		const c = getComputedStyle(r).backgroundColor;
+		const h = document.documentElement, b = document.body;
+		h.style.background = c; b.style.background = c;
+		h.style.minHeight = '100%'; b.style.minHeight = '100%'; b.style.margin = '0';
+		for (let e = r.parentElement; e && e !== b; e = e.parentElement) { e.style.background = c; e.style.minHeight = '100vh'; }
+	}, [theme]);
 
 	const pq = useSQLQuery(`SELECT project_name, environment, strftime(published_at, '%Y-%m-%d %H:%M') AS published, dbt_version, adapter, target_name, command, includes_sql, duckuments_version, overview FROM ${T('project')} ORDER BY published_at DESC`);
 	const pes: PE[] = rowsOf(pq).map((r) => ({ project: S(r.project_name), env: S(r.environment), published: S(r.published), dbt: S(r.dbt_version), adapter: S(r.adapter), target: S(r.target_name), command: S(r.command), sql: r.includes_sql !== false, overview: S(r.overview), version: S(r.duckuments_version) }));
@@ -1031,7 +1054,8 @@ export default function Duckuments() {
 	const reset = () => { setNode(''); setSel(''); setExcl(''); setHide(''); };
 	const pickProject = (p: string) => { setProject(p); setEnv((pes.find((x) => x.project === p) || { env: '' }).env); reset(); if (view === 'detail') setView('overview'); };
 	const pickEnv = (e: string) => { setEnv(e); reset(); if (view === 'detail') setView('overview'); };
-	const ui: UI = { view, setView, node, setNode, depth, setDepth, sel, setSel, excl, setExcl, hide, setHide };
+	const go = (id: string) => { setBack([...back.split('>').filter(Boolean), view === 'detail' ? `detail|${node}` : view].slice(-20).join('>')); setNode(id); setView('detail'); };
+	const ui: UI = { view, setView, node, setNode, depth, setDepth, sel, setSel, excl, setExcl, hide, setHide, back, setBack, go };
 	const activeTab = view === 'detail' ? 'models' : view;
 
 	return (
@@ -1062,7 +1086,7 @@ export default function Duckuments() {
 				</p>
 				<nav style={{ display: 'flex', marginTop: 6, overflowX: 'auto' }}>
 					{NAV.map((n) => (
-						<button key={n.v} onClick={() => setView(n.v)}
+						<button key={n.v} onClick={() => { setBack(''); setView(n.v); }}
 							style={{ ...label, fontSize: 12, whiteSpace: 'nowrap', background: 'transparent', boxShadow: activeTab === n.v ? `inset 0 -3px 0 ${ACCENT}` : 'none', border: 'none', padding: '8px 14px', borderRadius: 0, cursor: 'pointer' }}>
 							{n.text}
 						</button>

@@ -25,7 +25,7 @@ The aim is to give you what `dbt docs serve` gives you. Where it cannot, this ta
 | Catalog stats (row counts) | Partly | Estimated or exact rows. No size on disk or last modified |
 | Contracts, access, groups, model versions | Partly | Shown as details. Constraints are not shown |
 | Macros pages | No | dbt does not expose macros to Jinja in a package |
-| Metrics, semantic models, saved queries | Yes | Pages with their definition. Hidden from the lineage graph by default |
+| Metrics, semantic models, saved queries | Yes | Optional extras, if your project has them. Pages with their definition, hidden from the lineage graph by default |
 | Unit tests | Yes | Pages with the given and expected rows |
 | Works without a database | No | The Dive reads MotherDuck |
 | **Several projects in one place** | **Yes** | Not possible with dbt docs |
