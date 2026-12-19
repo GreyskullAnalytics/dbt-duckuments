@@ -13,7 +13,7 @@ export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:your_database',
 const DB_ALIAS = 'dbt_docs'; // must match the alias above
 const SCHEMA = 'dbtdocs';
 
-const VERSION = '0.2.0-beta.12';
+const VERSION = '0.2.0-beta.12'; // the version check reads this; the header no longer shows it, so screenshots do not date
 const T = (t: string) => `"${DB_ALIAS}"."${SCHEMA}"."${t}"`;
 const N = (v: unknown): number => (v == null ? 0 : Number(v));
 const S = (v: unknown): string => (v == null ? '' : String(v));
@@ -1070,7 +1070,6 @@ export default function Duckuments() {
 						<div style={{ minWidth: 0 }}>
 							<div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
 								<h1 style={{ ...label, fontSize: 'clamp(20px, 5.5vw, 26px)', lineHeight: 1.1 }}>dbt-duckuments</h1>
-								<span style={{ ...label, fontSize: 11, color: MUTED, border: `1px solid ${INK}`, padding: '1px 6px' }}>v{VERSION}</span>
 							</div>
 							<p style={{ fontSize: 12, color: MUTED, marginTop: 2 }}>dbt docs, with a quack.</p>
 						</div>
