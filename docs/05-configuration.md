@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Configuration
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Configuration
 
 [Home](../README.md) > [Docs](00-index.md) > Configuration
 
@@ -19,7 +19,7 @@ Every setting is a dbt var, and every macro argument overrides its var.
 | `duckuments_owner` | | none | MotherDuck account that must be connected when publishing (see [teams](06-teams.md)) |
 | `duckuments_share` | | none | Team mode only (needs `duckuments_owner`): create a read-only share of the database with this name, if it does not exist. Safe to repeat |
 | `duckuments_share_role` | | none | With `duckuments_share`: grant read on the share to this MotherDuck role, for example `explorer` |
-| `duckuments_dive_title` | `title` | `Duckuments` | For `deploy_dive`: the Dive's title, also how it is found again to update it |
+| `duckuments_dive_title` | `title` | `dbt-duckuments` | For `deploy_dive`: the Dive's title, also how it is found again to update it |
 | `duckuments_dive_grant` | `grant` | `none` | For `deploy_dive`: `organization`, `none`, or a MotherDuck role that may open the Dive |
 | `duckuments_dive_path` | `path` | `dbt_packages/duckuments/dive/duckuments.tsx` | For `deploy_dive`: where the Dive source is, if you changed `packages-install-path` |
 | `duckuments_row_counts` | `row_counts` | `estimate` | `none`, `estimate` (from DuckDB's catalog, cheap) or `exact` (runs `count(*)` per table) |
@@ -67,12 +67,12 @@ vars:
 
 ## Personal or team
 
-- **Personal (the default on MotherDuck).** With nothing configured, `publish` writes to a database called `duckuments_<your-account>`, creating it if the connection allows. Only you own it. It is the quick way to try Duckuments or to work alone. `dbt run-operation duckuments.setup` shows where a publish would write, and changes nothing.
+- **Personal (the default on MotherDuck).** With nothing configured, `publish` writes to a database called `duckuments_<your-account>`, creating it if the connection allows. Only you own it. It is the quick way to try dbt-duckuments or to work alone. `dbt run-operation duckuments.setup` shows where a publish would write, and changes nothing.
 - **Team.** One shared database owned by a service account, published from CI. See below.
 - **Your Dive.** The Dive is a file with one database path in it, and a Dive cannot read dbt config. `scripts/scaffold.sh` asks personal or team, then writes `duckuments-dive.tsx` with the right path. Import it into MotherDuck yourself. In personal mode the Dive is yours alone; in team mode an admin imports it once and shares it.
-- On a plain DuckDB file there is no account, so Duckuments writes to the target's own database.
+- On a plain DuckDB file there is no account, so dbt-duckuments writes to the target's own database.
 
 ---
-Previous: [Publishing](04-publishing.md) | Next: [Using Duckuments across a team](06-teams.md)
+Previous: [Publishing](04-publishing.md) | Next: [Using dbt-duckuments across a team](06-teams.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

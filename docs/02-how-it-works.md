@@ -1,8 +1,8 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> How it works
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> How it works
 
 [Home](../README.md) > [Docs](00-index.md) > How it works
 
-Why Duckuments exists, and what a publish does.
+Why dbt-duckuments exists, and what a publish does.
 
 ## Why
 
@@ -12,14 +12,14 @@ Why Duckuments exists, and what a publish does.
 - you want the documentation next to the data, behind the same sign-in and sharing model as everything else in MotherDuck,
 - you want to query your own documentation with SQL ("which models have no tests?", "which columns are undocumented?").
 
-Duckuments turns the documentation into tables, so all of that becomes ordinary SQL, and the Dive is just one way to read them.
+dbt-duckuments turns the documentation into tables, so all of that becomes ordinary SQL, and the Dive is just one way to read them.
 
 ## How it works
 
 ```
 dbt project A ─┐
 dbt project B ─┼─ dbt run-operation duckuments.publish ─▶ ┌─────────────────────────────────────┐    ┌───────────────┐
-dbt project C ─┘   reads dbt's own `graph`                │ duckuments.dbtdocs.*                │ ─▶ │ Duckuments    │
+dbt project C ─┘   reads dbt's own `graph`                │ duckuments.dbtdocs.*                │ ─▶ │ dbt-duckuments    │
                    no manifest.json to load              │ nodes · columns · edges · tests     │    │ Dive          │
                                                          │ project · run_results               │    │ (project and  │
                                                          └─────────────────────────────────────┘    │ environment   │
@@ -34,4 +34,4 @@ Each publish **replaces only its own slice**, identified by `project_name` and `
 ---
 Previous: [Getting started](01-getting-started.md) | Next: [Requirements and compatibility](03-compatibility.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

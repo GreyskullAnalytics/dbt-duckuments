@@ -7,7 +7,7 @@ Status: the manifest validates, and `md-blueprints plan` reads it correctly agai
 ## Steps
 
 1. Use a Blueprints repository of your own (`md-blueprints init` creates one), or any repository you are happy to add a `motherduck.yml` to.
-2. From a checkout of Duckuments, run:
+2. From a checkout of dbt-duckuments, run:
 
    ```bash
    scripts/scaffold_blueprint.sh path/to/your-repo
@@ -29,4 +29,4 @@ Status: the manifest validates, and `md-blueprints plan` reads it correctly agai
 - Deploy strips the `export const REQUIRED_DATABASES` line from the source and mounts the database from the manifest instead, as the alias `dbt_docs`. Keep the alias.
 - The default grant is `organization: true`, so everyone in your organisation can open the Dive. Sharing a Dive does not share its data: they also need read access to the database (see [Sharing it](../../docs/07-dive.md#sharing-it)).
 - Pull requests deploy nothing by default (`deploy: false` on the preview target), so a branch only plans.
-- Update the Dive by running `scaffold_blueprint.sh` again from a newer Duckuments checkout and committing the change.
+- Update the Dive by running `scaffold_blueprint.sh` again from a newer dbt-duckuments checkout and committing the change.

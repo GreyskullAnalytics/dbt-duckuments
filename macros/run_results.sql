@@ -3,7 +3,7 @@
   Either call it from your own hook:
     on-run-end:
       - "{{ duckuments.store_run_results(results) }}"
-  (Duckuments installs no hook of its own.)
+  (dbt-duckuments installs no hook of its own.)
 #}
 {% macro store_run_results(results) %}
   {% if not execute or results | length == 0 %}{{ return('') }}{% endif %}

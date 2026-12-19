@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Requirements and compatibility
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Requirements and compatibility
 
 [Home](../README.md) > [Docs](00-index.md) > Requirements and compatibility
 
@@ -30,7 +30,7 @@ A dbt package cannot declare a Python dependency, so the dbt-duckdb requirement 
 
 ### Semantic layer and unit tests
 
-What dbt puts in its `graph` for a package to read differs by version, so Duckuments publishes what it is given:
+What dbt puts in its `graph` for a package to read differs by version, so dbt-duckuments publishes what it is given:
 
 | dbt | Semantic models, metrics, saved queries | Unit tests |
 |---|---|---|
@@ -45,16 +45,16 @@ CI checks each row on a small semantic model, metric, saved query and unit test 
 
 dbt 2.0 is a rewritten engine and is still a release candidate, so it is tested but reported separately: its CI job does not block merging. `dbt-duckdb` has no 2.0 line yet, so the 1.12 adapter is used. The package needed no changes.
 
-dbt 2.0 is stricter about *your project's* YAML, and that is a change you make in your project, not in Duckuments. The integration project hit two of them, and `scripts/dbt2_yaml.py` rewrites them for the 2.0 test run:
+dbt 2.0 is stricter about *your project's* YAML, and that is a change you make in your project, not in dbt-duckuments. The integration project hit two of them, and `scripts/dbt2_yaml.py` rewrites them for the 2.0 test run:
 
 - Generic test arguments such as `to:` and `field:` on a `relationships` test must sit under `arguments:`.
 - `loaded_at_field` and `freshness` on a source table must sit under `config:`.
 
 Besides the integration project, the package has been run (build, `docs generate`, `publish`) against the 2.0 build of dbt Labs' `jaffle-shop`, which needs dbt 2.0.
 
-Versions outside the table may work but are not tested. dbt Fusion, as a separate product, is not tested. Duckuments is a MotherDuck tool: it writes to DuckDB and MotherDuck only, and other warehouses are out of scope.
+Versions outside the table may work but are not tested. dbt Fusion, as a separate product, is not tested. dbt-duckuments is a MotherDuck tool: it writes to DuckDB and MotherDuck only, and other warehouses are out of scope.
 
 ---
 Previous: [How it works](02-how-it-works.md) | Next: [Publishing](04-publishing.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

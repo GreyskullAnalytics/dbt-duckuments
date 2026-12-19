@@ -1,6 +1,6 @@
 ---
 name: Idea or request
-about: Something Duckuments could do
+about: Something dbt-duckuments could do
 labels: enhancement
 ---
 

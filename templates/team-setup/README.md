@@ -2,7 +2,7 @@
 
 On MotherDuck only the account that **owns** a database can write to it, and shares are read-only even inside one
 organisation. If two colleagues each publish with their own token, each ends up with a separate `duckuments`
-database. Duckuments cannot prevent that by itself, so a team needs one owner.
+database. dbt-duckuments cannot prevent that by itself, so a team needs one owner.
 
 `dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'` writes `duckuments-publish.yml` into your repository for you.
 

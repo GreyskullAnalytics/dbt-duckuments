@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sets Duckuments up for a dbt project, personal or team, and writes a Dive file with the right database in it.
+# Sets dbt-duckuments up for a dbt project, personal or team, and writes a Dive file with the right database in it.
 #
 # usage: scripts/scaffold.sh [path-to-dbt-project]
 # Everything is asked interactively. To skip the questions, pre-set DUCKUMENTS_MODE (personal|team),

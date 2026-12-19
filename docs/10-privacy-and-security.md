@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Privacy and security
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Privacy and security
 
 [Home](../README.md) > [Docs](00-index.md) > Privacy and security
 
@@ -14,4 +14,4 @@ What is stored, and who can see it.
 ---
 Previous: [How it compares with dbt docs](09-compared-with-dbt-docs.md) | Next: [Upgrading](11-upgrading.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

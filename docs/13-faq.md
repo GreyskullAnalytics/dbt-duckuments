@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> FAQ
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> FAQ
 
 [Home](../README.md) > [Docs](00-index.md) > FAQ
 
@@ -29,4 +29,4 @@ It is a duck, and it is documentation. We did not try very hard.
 ---
 Previous: [Troubleshooting](12-troubleshooting.md) | Next: [Limitations and roadmap](14-limitations-and-roadmap.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

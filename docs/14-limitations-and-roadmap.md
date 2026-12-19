@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Limitations and roadmap
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Limitations and roadmap
 
 [Home](../README.md) > [Docs](00-index.md) > Limitations and roadmap
 
@@ -7,10 +7,10 @@ What it cannot do yet, and what might come.
 
 Known limits:
 
-- Dives can only read MotherDuck, so the documentation has to be there. Duckuments writes to DuckDB and MotherDuck only.
+- Dives can only read MotherDuck, so the documentation has to be there. dbt-duckuments writes to DuckDB and MotherDuck only.
 - No macros page, because dbt does not expose macros to a package.
 - Large projects: the lineage graph draws up to 150 nodes at a time. Use a selector.
-- Compiled SQL and run history need an `on-run-end` of your own. Duckuments installs no hook.
+- Compiled SQL and run history need an `on-run-end` of your own. dbt-duckuments installs no hook.
 - Selector support is a subset of dbt's.
 - Only tested against the dbt and dbt-duckdb versions listed in [Requirements and compatibility](03-compatibility.md).
 
@@ -22,4 +22,4 @@ Ideas for later:
 ---
 Previous: [FAQ](13-faq.md) | Next: [Deploying the Dive with Blueprints](15-blueprints.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

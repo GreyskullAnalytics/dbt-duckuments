@@ -1,11 +1,11 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Using Duckuments across a team
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Using dbt-duckuments across a team
 
-[Home](../README.md) > [Docs](00-index.md) > Using Duckuments across a team
+[Home](../README.md) > [Docs](00-index.md) > Using dbt-duckuments across a team
 
 One owner, one share, one Dive.
 
 
-On MotherDuck only the account that **owns** a database can write to it, and shares are read-only even inside one organisation. If colleagues each publish with their own token, each ends up with their own `duckuments` database, and the Dive shows only one person's projects. Duckuments cannot prevent that on its own, so a team needs one owner:
+On MotherDuck only the account that **owns** a database can write to it, and shares are read-only even inside one organisation. If colleagues each publish with their own token, each ends up with their own `duckuments` database, and the Dive shows only one person's projects. dbt-duckuments cannot prevent that on its own, so a team needs one owner:
 
 1. An admin creates a **service account**. Its first publish creates the `duckuments` database and the read-only share, so nobody has to run setup SQL by hand (ownership cannot be transferred later, which is why the service account must be the one to create it).
 2. Every project publishes from **CI** with that account's token, not from laptops.
@@ -51,4 +51,4 @@ This pipeline has not yet been run against a real MotherDuck organisation.
 ---
 Previous: [Configuration](05-configuration.md) | Next: [The Dive](07-dive.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

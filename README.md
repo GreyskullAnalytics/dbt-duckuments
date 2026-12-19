@@ -1,18 +1,18 @@
-<p align="center"><img src="assets/wordmark.png" width="420" alt="Duckuments: dbt docs, with a quack"/></p>
+<p align="center"><img src="assets/wordmark.png" width="420" alt="dbt-duckuments: dbt docs, with a quack"/></p>
 
 > **A free, MotherDuck-native documentation tool for dbt by [Greyskull Analytics](https://www.greyskullanalytics.com)**  
 > *Data Solutions that make businesses better*
 
-**Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and gives you a MotherDuck Dive to browse them.** It is two things that work together:
+**dbt-duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and gives you a MotherDuck Dive to browse them.** It is two things that work together:
 
 1. **A dbt package.** One command writes your project's models, sources, seeds, snapshots, exposures, columns, tests and lineage into plain tables.
 2. **A MotherDuck Dive.** A single-file app that reads those tables and gives you something close to `dbt docs serve`: search, trees, model pages, lineage with dbt selectors, a documentation coverage page, and a history of both coverage and your dbt runs.
 
 Many dbt projects and many environments can publish into **one** shared database, so a single Dive documents all of them. And because the documentation is just tables, you can query it with SQL.
 
-> **Beta.** Duckuments is still in development, so names, table layouts and settings may change between versions. Check the [CHANGELOG](CHANGELOG.md) before you update.
+> **Beta.** dbt-duckuments is still in development, so names, table layouts and settings may change between versions. Check the [CHANGELOG](CHANGELOG.md) before you update.
 
-<p align="center"><a href="docs/07-dive.md"><img src="assets/screenshot-lineage.png" width="760" alt="The Duckuments Dive showing a lineage graph"/></a></p>
+<p align="center"><a href="docs/07-dive.md"><img src="assets/screenshot-lineage.png" width="760" alt="The dbt-duckuments Dive showing a lineage graph"/></a></p>
 
 ---
 
@@ -26,7 +26,7 @@ A shared setup takes four steps, and CI does the rest: it creates the database, 
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.3
+       revision: v0.2.0-beta.4
    ```
 
 3. **Write the workflow into your repository.** Make sure `.github/workflows` exists, then run (with the service account's username as `owner`):
@@ -38,7 +38,7 @@ A shared setup takes four steps, and CI does the rest: it creates the database, 
    If your token is stored on a GitHub environment, add `github_environment: <name>` to the arguments.
 4. **Commit and push to `main`.** The workflow publishes your project, creates the `duckuments` database and share on the first run, and creates or updates the Dive. Open it from MotherDuck and pick your project.
 
-Details, other projects and the manual route: [Using Duckuments across a team](docs/06-teams.md).
+Details, other projects and the manual route: [Using dbt-duckuments across a team](docs/06-teams.md).
 
 ### Just trying it on your own?
 
@@ -77,9 +77,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `integration_tests/` holds a s
 
 ---
 
-## Support Duckuments
+## Support dbt-duckuments
 
-Duckuments is free and always will be. If it saves you time, Greyskull Analytics would really appreciate your support. It helps keep tools like this coming.
+dbt-duckuments is free and always will be. If it saves you time, Greyskull Analytics would really appreciate your support. It helps keep tools like this coming.
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-%23FF694A?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/greyskullanalytics)
 
@@ -99,10 +99,10 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 <a href="https://www.greyskullanalytics.com"><img src="assets/greyskull-analytics-logo.svg" width="260" alt="Greyskull Analytics"/></a>
 
-[Greyskull Analytics](https://www.greyskullanalytics.com) builds data solutions that make businesses better. Duckuments is a free tool shared with the data community.
+[Greyskull Analytics](https://www.greyskullanalytics.com) builds data solutions that make businesses better. dbt-duckuments is a free tool shared with the data community.
 
 *By the Power of Greyskull!*
 
 ---
 
-<sub>Duckuments was built in collaboration with AI (Claude by Anthropic).</sub>
+<sub>dbt-duckuments was built in collaboration with AI (Claude by Anthropic).</sub>

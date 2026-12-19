@@ -2,9 +2,9 @@
 
 ## Reporting a problem
 
-Email [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com) with "Duckuments security" in the subject. Please do not open a public issue for a vulnerability. You will get a reply within a few working days.
+Email [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com) with "dbt-duckuments security" in the subject. Please do not open a public issue for a vulnerability. You will get a reply within a few working days.
 
-## What Duckuments touches
+## What dbt-duckuments touches
 
 - The package reads dbt's in-memory `graph` and writes tables to the DuckDB or MotherDuck database you point it at. It makes no network calls of its own.
 - Descriptions, column names, file paths and, by default, SQL are copied into that database. Set `include_sql: false` to leave SQL out. See [Privacy and security](docs/10-privacy-and-security.md).
@@ -13,4 +13,4 @@ Email [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com) wi
 
 ## Supported versions
 
-Duckuments is in beta. Only the latest release gets fixes.
+dbt-duckuments is in beta. Only the latest release gets fixes.

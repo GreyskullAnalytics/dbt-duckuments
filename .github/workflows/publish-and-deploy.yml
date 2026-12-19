@@ -1,17 +1,17 @@
-# Reusable workflow: publish a dbt project to Duckuments on MotherDuck and deploy the Dive, from the repository that calls it.
+# Reusable workflow: publish a dbt project to dbt-duckuments on MotherDuck and deploy the Dive, from the repository that calls it.
 # Call it from your dbt repository with a few lines (see templates/team-setup/duckuments-publish.yml).
 #
 # What it does, as the MotherDuck account whose token you pass in:
 #   1. installs dbt-duckdb and your packages (including duckuments)
 #   2. publishes your project; the first run creates the database and its read-only share
 #   3. creates or updates the Dive (duckuments.deploy_dive, from the copy that came with the package)
-name: Publish to Duckuments and deploy the Dive
+name: Publish to dbt-duckuments and deploy the Dive
 
 on:
   workflow_call:
     inputs:
       database:
-        description: MotherDuck database the Duckuments tables live in (created on the first run)
+        description: MotherDuck database the dbt-duckuments tables live in (created on the first run)
         type: string
         required: true
       owner:

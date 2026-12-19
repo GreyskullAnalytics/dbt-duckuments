@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Troubleshooting
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Troubleshooting
 
 [Home](../README.md) > [Docs](00-index.md) > Troubleshooting
 
@@ -6,9 +6,9 @@ Fix common problems.
 
 
 **`duckuments writes to DuckDB or MotherDuck ... target is type ...`**
-Your target is another warehouse. Duckuments only writes to DuckDB and MotherDuck. Add a `duckdb` output to `profiles.yml` and run with `--target <that output>`.
+Your target is another warehouse. dbt-duckuments only writes to DuckDB and MotherDuck. Add a `duckdb` output to `profiles.yml` and run with `--target <that output>`.
 
-**The Dive says it could not read the Duckuments tables.**
+**The Dive says it could not read the dbt-duckuments tables.**
 Check that `path` in `REQUIRED_DATABASES` is the database you published to, that `SCHEMA` matches `duckuments_schema`, and that you have run `publish` at least once.
 
 **The Dive shows "Nothing published yet".**
@@ -29,4 +29,4 @@ Installed packages are included. Use the package filter on the Explore tab, or `
 ---
 Previous: [Upgrading](11-upgrading.md) | Next: [FAQ](13-faq.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
