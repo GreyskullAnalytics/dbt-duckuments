@@ -8,7 +8,7 @@
     owner         username of the MotherDuck account that owns it, normally a service account
     repo_root     the repository root, relative to where dbt runs   (default ".")
     project_dir   the dbt project folder, relative to the repository root   (default ".")
-    ref           the dbt-duckuments version the workflow calls: a tag such as v0.2.0-beta.9, or a branch   (default "main")
+    ref           the dbt-duckuments version the workflow calls: a tag such as v0.2.0-beta.10, or a branch   (default "main")
     trigger       when it runs: "push" (every push to main) or "release" (when a GitHub release is published). You can always start it by hand   (default "push")
     add_package   add dbt-duckuments to the project in CI only (at the version in ref), for a project that cannot list it in its own packages.yml, for example one whose packages.yml is bundled elsewhere   (default false)
     target_database  the database your models are built in, for example analytics_prod, so published models and column types come from it   (default none: the account's default database)
