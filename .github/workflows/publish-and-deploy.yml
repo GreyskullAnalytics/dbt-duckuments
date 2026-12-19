@@ -47,11 +47,11 @@ on:
         type: string
         default: ""
       target-database:
-        description: "The database your models are built in, for example prod_300_oriel. It becomes the dbt target's database, so published models and column types come from there rather than the service account's default database."
+        description: "The database your models are built in, for example analytics_prod. It becomes the dbt target's database, so published models and column types come from there rather than the service account's default database."
         type: string
         default: ""
       dbt-vars:
-        description: "Extra dbt vars for the project, as the inside of a YAML mapping, for example cleansed_database: prod_200_cleansed. Use them for the vars your project needs to point at production."
+        description: "Extra dbt vars for the project, as the inside of a YAML mapping, for example source_database: raw_prod. Use them for the vars your project needs to point at production."
         type: string
         default: ""
       package-revision:

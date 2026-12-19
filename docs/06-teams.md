@@ -13,6 +13,8 @@ On MotherDuck only the account that **owns** a database can write to it, and sha
 4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) marked ready, and granted to the organisation. It reads the share, not the database, because only the owner can open the database itself.
 5. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
 
+A share updates automatically, but not instantly: what colleagues see can trail a publish by a few minutes. If the Dive looks out of date straight after a run, reload it a little later.
+
 ## Set it up
 
 You need a MotherDuck service account and a GitHub repository with your dbt project.
@@ -36,7 +38,7 @@ Options for `setup_ci`:
 | --- | --- |
 | `trigger: release` | you want it to run only when a GitHub release is published, not on every push to `main`. You can always start it by hand too |
 | `add_package: true` | the project cannot list dbt-duckuments in its own `packages.yml` (for example it is bundled into something else). CI adds the package for the run only, at the version in `ref`, and nothing is committed |
-| `target_database: <db>` and `dbt_vars: '<name>: <value>'` | your project builds into a database or reads from places chosen by a profile or vars. The pipeline uses its own connection, so tell it which database your models are in (for example `prod_300_oriel`) and set the vars that point at production (for example `cleansed_database: prod_200_cleansed`). Without them the published models and sources can come from the wrong database |
+| `target_database: <db>` and `dbt_vars: '<name>: <value>'` | your project builds into a database or reads from places chosen by a profile or vars. The pipeline uses its own connection, so tell it which database your models are in (for example `analytics_prod`) and set the vars that point at production (for example `source_database: raw_prod`). Without them the published models and sources can come from the wrong database |
 | `github_environment: <name>` | the token is an environment secret. The branch must be allowed by that environment's rules |
 | `project_dir` and `repo_root` | your dbt project is in a subfolder of the repository |
 | `ref` | you want to pin the reusable workflow to a tag instead of `main` |
