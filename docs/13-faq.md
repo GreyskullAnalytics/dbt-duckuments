@@ -11,6 +11,9 @@ The tables work in any DuckDB, and you can query them there. The Dive needs Moth
 **Does it replace dbt docs?**
 It covers most of what dbt docs shows, and adds multi-project and SQL access. See [the comparison](09-compared-with-dbt-docs.md). Keep dbt docs if you need macro pages.
 
+**Do I need a service account?**
+Only to share it. On your own, publish with your own account into your own database. For a team, one service account should own the database and publish from CI, because on MotherDuck only the owner can write to a database. See [Using dbt-duckuments across a team](06-teams.md).
+
 **Does publishing slow my runs down?**
 A publish runs a handful of queries plus batched inserts. On the test projects (under 20 nodes) it takes well under a second, and the cost grows with node count, so measure it on yours. `duckuments_row_counts: exact` is the setting most likely to be slow, because it counts every table.
 

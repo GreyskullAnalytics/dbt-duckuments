@@ -12,6 +12,8 @@ Known limits:
 - Large projects: the lineage graph draws up to 150 nodes at a time. Use a selector.
 - Compiled SQL and run history need an `on-run-end` of your own. dbt-duckuments installs no hook.
 - Selector support is a subset of dbt's.
+- The team pipeline has been run end to end on one MotherDuck organisation. DuckLake as the destination is untested.
+- A share trails a publish by a few minutes.
 - Only tested against the dbt and dbt-duckdb versions listed in [Requirements and compatibility](03-compatibility.md).
 
 Ideas for later:

@@ -46,9 +46,9 @@ Options for `setup_ci`:
 
 Each further dbt project in your organisation repeats steps 3 to 5 with the same `database` and `owner`. They publish into the same database, each in its own slice, and the same Dive shows all of them.
 
-## By hand instead
+## Doing parts by hand
 
-`templates/team-setup/` holds the admin SQL, a profile snippet and a workflow you can copy, and `scripts/scaffold.sh [dbt-project]` copies them into a project. Read `templates/team-setup/README.md` first.
+You can create the database, share and Dive yourself instead of letting the pipeline do it. The SQL is in [Sharing it](07-dive.md#sharing-it). Whatever you do, one account must own the database, and `duckuments_owner` stops anyone else publishing.
 
 The pipeline has been run end to end once, on one MotherDuck organisation. It is still a beta, so tell us what you find.
 

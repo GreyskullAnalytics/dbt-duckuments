@@ -70,7 +70,7 @@ vars:
 
 - **Personal (the default on MotherDuck).** With nothing configured, `publish` writes to a database called `duckuments_<your-account>`, creating it if the connection allows. Only you own it. It is the quick way to try dbt-duckuments or to work alone. `dbt run-operation duckuments.setup` shows where a publish would write, and changes nothing.
 - **Team.** One shared database owned by a service account, published from CI. See below.
-- **Your Dive.** The Dive is a file with one database path in it, and a Dive cannot read dbt config. `scripts/scaffold.sh` asks personal or team, then writes `duckuments-dive.tsx` with the right path. Import it into MotherDuck yourself. In personal mode the Dive is yours alone; in team mode an admin imports it once and shares it.
+- **Your Dive.** The Dive is a file with one database path in it, and a Dive cannot read dbt config. `dbt run-operation duckuments.deploy_dive` creates it in MotherDuck from the copy in the package, with the right path filled in (see [The Dive](07-dive.md)). In personal mode the Dive is yours alone; in team mode the pipeline deploys it and shares it.
 - On a plain DuckDB file there is no account, so dbt-duckuments writes to the target's own database.
 
 ---

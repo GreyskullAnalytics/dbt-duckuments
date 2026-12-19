@@ -14,7 +14,7 @@
       {% set who = run_query('select current_user') %}
       {% set me = who.columns[0].values()[0] %}
       {% if me != expected %}
-        {% do exceptions.raise_compiler_error("duckuments: this connection is the account '" ~ me ~ "', but duckuments_owner is '" ~ expected ~ "'. Publish with the shared service account's token so every project writes to one database. See templates/team-setup/README.md.") %}
+        {% do exceptions.raise_compiler_error("duckuments: this connection is the account '" ~ me ~ "', but duckuments_owner is '" ~ expected ~ "'. Publish with the shared service account's token so every project writes to one database. See docs/06-teams.md in the dbt-duckuments repository.") %}
       {% endif %}
     {% endif %}
     {% if (target.path or '').startswith('md:') %}
