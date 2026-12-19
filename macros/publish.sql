@@ -218,7 +218,7 @@
   {% do duckuments.duckuments__insert(fq ~ '.project', duckuments.duckuments__names(T['project']), [
       '(' ~ [q(pname), q(env), q(dbt_version), q(target.name), q(target.type), q(invocation_id), q(flags.WHICH),
              'cast(' ~ q(run_started_at.strftime('%Y-%m-%d %H:%M:%S')) ~ ' as timestamp)', duckuments.duckuments__b(with_sql),
-             q('0.2.0-beta.2'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
+             q('0.2.0-beta.3'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
 
   {% if var('duckuments_keep_history', true) %}
     {% do duckuments.duckuments__record_history(fq, pname, env) %}

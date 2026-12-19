@@ -8,7 +8,8 @@
     owner         username of the MotherDuck account that owns it, normally a service account
     repo_root     the repository root, relative to where dbt runs   (default ".")
     project_dir   the dbt project folder, relative to the repository root   (default ".")
-    ref           the Duckuments version the workflow calls: a tag such as v0.2.0-beta.2, or a branch   (default "main")
+    ref           the Duckuments version the workflow calls: a tag such as v0.2.0-beta.3, or a branch   (default "main")
+    trigger       when it runs: "push" (every push to main) or "release" (when a GitHub release is published). You can always start it by hand   (default "push")
     github_environment  the GitHub environment that holds MOTHERDUCK_TOKEN, if the secret is not a repository secret   (default none)
     overwrite     replace the file if it already exists   (default false)
     package_path  where this package is installed   (default dbt_packages/duckuments)
@@ -16,10 +17,13 @@
   It writes <repo_root>/.github/workflows/duckuments-publish.yml. The folder .github/workflows must exist.
   Then add a MOTHERDUCK_TOKEN secret (repository or environment): a read/write token for the account named as owner. It never runs by itself.
 #}
-{% macro setup_ci(database, owner, repo_root='.', project_dir='.', ref='main', github_environment='', overwrite=false, package_path='dbt_packages/duckuments') %}
+{% macro setup_ci(database, owner, repo_root='.', project_dir='.', ref='main', trigger='push', github_environment='', overwrite=false, package_path='dbt_packages/duckuments') %}
   {% if not execute %}{{ return('') }}{% endif %}
   {% if not database or not owner %}
     {% do exceptions.raise_compiler_error("duckuments.setup_ci needs a database and an owner, for example --args '{database: duckuments, owner: duckuments_svc}'.") %}
+  {% endif %}
+  {% if trigger not in ['push', 'release'] %}
+    {% do exceptions.raise_compiler_error("duckuments.setup_ci: trigger must be 'push' or 'release', not '" ~ trigger ~ "'.") %}
   {% endif %}
   {% set q = duckuments.duckuments__q %}
   {% set dest = repo_root ~ '/.github/workflows/duckuments-publish.yml' %}
@@ -34,7 +38,10 @@
   {% if src.rows | length == 0 %}
     {% do exceptions.raise_compiler_error("duckuments: could not read " ~ tpl_path ~ ". Run it from the dbt project folder after dbt deps, or set package_path.") %}
   {% endif %}
-  {% set text = src.columns[0].values()[0] | replace('__DB__', database) | replace('__OWNER__', owner) | replace('__REF__', ref) | replace('__PROJECT_DIR__', project_dir) | replace('__GH_ENV__', github_environment) %}
+  {% set text = src.columns[0].values()[0] | replace('\r\n', '\n') | replace('__DB__', database) | replace('__OWNER__', owner) | replace('__REF__', ref) | replace('__PROJECT_DIR__', project_dir) | replace('__GH_ENV__', github_environment) %}
+  {% if trigger == 'release' %}
+    {% set text = text | replace('  push:\n    branches: [main]', '  release:\n    types: [published]') | replace('On every push to main it publishes', 'When a release is published (or run by hand) it publishes') %}
+  {% endif %}
 
   {# DuckDB writes the text as it is: no quoting, and the one newline it adds ends the file #}
   {% do run_query("copy (select rtrim(" ~ q(text) ~ ", chr(10)) as c) to " ~ q(dest) ~ " (format csv, header false, quote '', escape '', delimiter '\x01')") %}
