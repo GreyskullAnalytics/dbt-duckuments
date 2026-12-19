@@ -55,6 +55,19 @@ Just trying it, with nothing shared. You publish from your own machine into your
 
 Only you can see this copy. When colleagues want it too, move to the team setup above.
 
+## Let an AI agent set it up
+
+If you work with a coding agent (Claude Code, Codex, Cursor and so on), point it at [`AGENTS.md`](../AGENTS.md) in this repository. It is a short runbook: which questions to ask you (service account, GitHub environment, production database), the commands to run, and what to check afterwards. It also tells the agent never to handle your token and to ask before sharing or pushing anything. You still add the `MOTHERDUCK_TOKEN` secret yourself.
+
+## Teach AI agents your tables (optional)
+
+dbt-duckuments also ships a MotherDuck **Guide**: a short document that tells AI agents (through MotherDuck's MCP server) what each table means, how they join and what to filter on, so questions like "which models have no tests?" get the right answer first time. To publish it:
+
+- **From the pipeline:** add `deploy_guide: true` to the `setup_ci` arguments (or `deploy-guide: true` in the workflow). It is readable by your organisation by default.
+- **By hand:** `dbt run-operation duckuments.deploy_guide` (private to you), or add `--args '{access: organization}'`.
+
+Agents still need the share attached to query the tables. More in the [table reference](08-table-reference.md#guide-for-ai-agents).
+
 ## Installing the package
 
 **From git (works today).** Pin a release tag:

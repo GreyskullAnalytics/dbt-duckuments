@@ -66,6 +66,10 @@ on:
         description: "A dbt-duckuments tag or branch to add to the project in CI only (nothing is committed). Use it when the project cannot list the package in its own packages.yml. Leave empty if packages.yml already has it."
         type: string
         default: ""
+      overview:
+        description: "Markdown for the Overview page of the Dive (the duckuments_overview var). Empty means the Dive shows its own summary only."
+        type: string
+        default: ""
       dbt-requirement:
         description: pip requirement for dbt-duckdb (brings a matching dbt-core)
         type: string
@@ -96,6 +100,7 @@ jobs:
       ENVIRONMENT: ${{ inputs.environment }}
       TARGET_DB: ${{ inputs.target-database }}
       DBT_VARS: ${{ inputs.dbt-vars }}
+      OVERVIEW: ${{ inputs.overview }}
       GUIDE_ACCESS: ${{ inputs.guide-access }}
       DIVE_GRANT: ${{ inputs.dive-grant != '' && inputs.dive-grant || inputs.share-role }}
     defaults:
@@ -130,6 +135,8 @@ jobs:
           vars="{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_environment: $ENVIRONMENT"
           [ -n "$SHARE_ROLE" ] && vars="$vars, duckuments_share_role: $SHARE_ROLE"
           [ -n "$DBT_VARS" ] && vars="$vars, $DBT_VARS"
+          # a JSON string is a valid YAML string, so any Markdown survives the trip through --vars
+          [ -n "$OVERVIEW" ] && vars="$vars, duckuments_overview: $(printf '%s' "$OVERVIEW" | jq -Rs .)"
           dbt run-operation duckuments.publish --profiles-dir "$RUNNER_TEMP/duckuments-profile" --vars "$vars}"
       - name: Create or update the Dive
         if: inputs.deploy-dive

@@ -43,6 +43,8 @@ vars:
   duckuments_row_counts: none
 ```
 
+In the CI pipeline, pass the same Markdown as the workflow input `overview` instead (it is sent to `publish` as `duckuments_overview`), so the project's own files stay untouched.
+
 ## Many projects, many environments
 
 Point every project at the same database and they all appear in one Dive:
