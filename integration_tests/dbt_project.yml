@@ -1,0 +1,9 @@
+name: duckuments_integration
+version: "0.1.0"
+config-version: 2
+profile: duckuments_integration
+model-paths: ["models"]
+seed-paths: ["seeds"]
+models:
+  duckuments_integration:
+    +materialized: table

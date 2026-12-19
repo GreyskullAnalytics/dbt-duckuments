@@ -1,0 +1,30 @@
+# Copy to .github/workflows/duckuments-publish.yml in each dbt repo.
+# Secret needed: MOTHERDUCK_TOKEN_DUCKUMENTS = a read/write token for the duckuments SERVICE ACCOUNT.
+name: Publish dbt docs to Duckuments
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: duckuments-publish     # one publish at a time
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN_DUCKUMENTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install dbt-core dbt-duckdb
+      - run: dbt deps
+      - name: Publish this project to the shared Duckuments database
+        run: >
+          dbt run-operation duckuments.publish --target docs
+          --vars '{duckuments_database: __DB__, duckuments_owner: __OWNER__, duckuments_environment: prod}'
