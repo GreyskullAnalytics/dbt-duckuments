@@ -6,7 +6,7 @@ import * as d3 from 'd3';
 // Duckuments: your dbt projects, as a MotherDuck Dive.
 //
 // SETUP: change the `path` in REQUIRED_DATABASES below to the database your dbt projects publish
-// to (for example 'md:docs_hub'). Keep the alias, which the queries use. SCHEMA is the schema the
+// to (for example 'md:duckuments'). Keep the alias, which the queries use. SCHEMA is the schema the
 // duckuments dbt package writes to (var duckuments_schema, default "duckuments").
 // ---------------------------------------------------------------------------------------------
 export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:your_database', alias: 'dbt_docs' }];

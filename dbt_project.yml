@@ -6,7 +6,7 @@ macro-paths: ["macros"]
 
 # All optional. Override from your own dbt_project.yml, for example:
 #   vars:
-#     duckuments_database: docs_hub        # shared database that every project writes to (default: target database)
+#     duckuments_database: duckuments        # shared database that every project writes to (default: target database)
 #     duckuments_schema: duckuments        # schema inside that database
 #     duckuments_environment: prod         # label for this publish (default: target name)
 #     duckuments_include_sql: true         # false strips raw and compiled SQL

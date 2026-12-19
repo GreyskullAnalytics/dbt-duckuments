@@ -18,12 +18,12 @@ From nothing to your first documented project.
 
    ```bash
    dbt build
-   dbt run-operation duckuments.publish --args '{database: docs_hub}'
+   dbt run-operation duckuments.publish --args '{database: duckuments}'
    ```
 
-   `docs_hub` is any database your target can write to, for example a MotherDuck database. Leave `database` out to write to the target database.
+   `duckuments` is any database your target can write to, for example a MotherDuck database. Leave `database` out to write to the target database.
 
-3. In MotherDuck, create a Dive from [`dive/duckuments.tsx`](../dive/duckuments.tsx). In the `REQUIRED_DATABASES` line at the top, set `path` to your database (for example `md:docs_hub`).
+3. In MotherDuck, create a Dive from [`dive/duckuments.tsx`](../dive/duckuments.tsx). In the `REQUIRED_DATABASES` line at the top, set `path` to your database (for example `md:duckuments`).
 
 4. Open the Dive and pick your project from the dropdown.
 

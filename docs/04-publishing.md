@@ -9,7 +9,7 @@ The publish command, CI, and what each dbt command captures.
 
 ```bash
 dbt run-operation duckuments.publish
-dbt run-operation duckuments.publish --args '{database: docs_hub, environment: prod, include_sql: false}'
+dbt run-operation duckuments.publish --args '{database: duckuments, environment: prod, include_sql: false}'
 ```
 
 This is the most explicit option and works on every supported dbt version. Publishing is always an explicit command. Duckuments installs no hooks, so it never writes anything unless you run it.
@@ -35,7 +35,7 @@ A typical production job publishes after the build:
 - run: pip install dbt-core dbt-duckdb
 - run: dbt deps
 - run: dbt build --target prod
-- run: dbt run-operation duckuments.publish --target prod --args '{database: docs_hub, environment: prod}'
+- run: dbt run-operation duckuments.publish --target prod --args '{database: duckuments, environment: prod}'
   env:
     MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
 ```

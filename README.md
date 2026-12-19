@@ -30,10 +30,10 @@ Many dbt projects and many environments can publish into **one** shared database
 
    ```bash
    dbt build
-   dbt run-operation duckuments.publish --args '{database: docs_hub}'
+   dbt run-operation duckuments.publish --args '{database: duckuments}'
    ```
 
-3. In MotherDuck, create a Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx), with `path` in the `REQUIRED_DATABASES` line set to your database (for example `md:docs_hub`).
+3. In MotherDuck, create a Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx), with `path` in the `REQUIRED_DATABASES` line set to your database (for example `md:duckuments`).
 
 4. Open the Dive and pick your project from the dropdown.
 
@@ -69,7 +69,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `integration_tests/` holds a s
 
 Duckuments is free and always will be. If it saves you time, Greyskull Analytics would really appreciate your support. It helps keep tools like this coming.
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-%23F1497A?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/greyskullanalytics)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-%23FF694A?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/greyskullanalytics)
 
 ---
 

@@ -11,7 +11,7 @@ Set it up, take a tour, use selectors, share it.
 2. Change the `path` in this line to your database. Keep the alias:
 
    ```ts
-   export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:docs_hub', alias: 'dbt_docs' }];
+   export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:duckuments', alias: 'dbt_docs' }];
    ```
 3. If you changed `duckuments_schema`, change `SCHEMA` below it to match.
 4. Save it as a Dive in MotherDuck.
@@ -87,8 +87,8 @@ Sharing a Dive does **not** share the data it reads. To let teammates use the Di
 2. Share the database it reads, for example:
 
    ```sql
-   CREATE SHARE docs_share FROM docs_hub (ACCESS RESTRICTED, VISIBILITY DISCOVERABLE, UPDATE AUTOMATIC);
-   GRANT READ ON SHARE docs_share TO ROLE explorer;
+   CREATE SHARE duckuments_share FROM duckuments (ACCESS RESTRICTED, VISIBILITY DISCOVERABLE, UPDATE AUTOMATIC);
+   GRANT READ ON SHARE duckuments_share TO ROLE explorer;
    ```
 
    Only the share's owner can run the `GRANT`. MotherDuck also has a `share_dive_data` tool that shares the databases a Dive queries with the Dive's viewers. See MotherDuck's [Dives guide](https://motherduck.com/docs/key-tasks/dives/) and [CREATE SHARE](https://motherduck.com/docs/sql-reference/motherduck-sql-reference/create-share/) pages for current options.

@@ -24,7 +24,7 @@ Example, in `dbt_project.yml`:
 
 ```yaml
 vars:
-  duckuments_database: docs_hub
+  duckuments_database: duckuments
   duckuments_environment: "{{ target.name }}"
   duckuments_overview: |
     # Sales analytics
@@ -39,12 +39,12 @@ Point every project at the same database and they all appear in one Dive:
 ```yaml
 # project A and project B both set
 vars:
-  duckuments_database: docs_hub
+  duckuments_database: duckuments
 ```
 
 - `project_name` separates projects, `environment` separates dev from prod. The Dive shows a dropdown for each.
 - Publishing project A never touches project B's rows.
-- Writing to a database that is not your target works because the macro uses fully qualified names. With a file-based DuckDB target, attach the shared database in `profiles.yml` (tested with a DuckDB file, and with an `md:` target publishing into a second MotherDuck database. On MotherDuck a connection to `md:project_db` can only see that database, so attach the other one, for example `- path: "md:docs_hub"` with `alias: docs_hub`, or publish fails with `Catalog "docs_hub" does not exist`):
+- Writing to a database that is not your target works because the macro uses fully qualified names. With a file-based DuckDB target, attach the shared database in `profiles.yml` (tested with a DuckDB file, and with an `md:` target publishing into a second MotherDuck database. On MotherDuck a connection to `md:project_db` can only see that database, so attach the other one, for example `- path: "md:duckuments"` with `alias: duckuments`, or publish fails with `Catalog "duckuments" does not exist`):
 
   ```yaml
   my_project:
@@ -54,7 +54,7 @@ vars:
         path: dev.duckdb
         attach:
           - path: shared_docs.duckdb
-            alias: docs_hub
+            alias: duckuments
   ```
 
 - Staging tables are named per invocation, so two publishes do not clash on them. A DuckDB file still allows only one writer at a time.

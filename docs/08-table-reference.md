@@ -77,14 +77,14 @@ Appended, never replaced: `invocation_id`, `run_at`, `unique_id`, `status`, `exe
 ```sql
 -- Models with no tests
 select n.project_name, n.name
-from docs_hub.duckuments.nodes n
-left join docs_hub.duckuments.tests t
+from duckuments.duckuments.nodes n
+left join duckuments.duckuments.tests t
   on t.node_id = n.unique_id and t.project_name = n.project_name and t.environment = n.environment
 where n.resource_type = 'model' and t.node_id is null;
 
 -- Undocumented columns, worst offenders first
 select project_name, unique_id, count(*) as undocumented
-from docs_hub.duckuments.columns
+from duckuments.duckuments.columns
 where not has_description
 group by all
 order by undocumented desc

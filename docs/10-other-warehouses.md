@@ -17,7 +17,7 @@ my_project:
       # ...
     docs:
       type: duckdb
-      path: "md:docs_hub"
+      path: "md:duckuments"
 ```
 
 ```bash

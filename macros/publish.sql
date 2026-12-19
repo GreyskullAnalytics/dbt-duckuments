@@ -3,7 +3,7 @@
 
   Usage:
     dbt run-operation duckuments.publish
-    dbt run-operation duckuments.publish --args '{database: docs_hub, include_sql: false}'
+    dbt run-operation duckuments.publish --args '{database: duckuments, include_sql: false}'
 
   Reads dbt's own `graph` (no manifest.json or catalog.json to load) and writes nodes, columns, edges,
   tests and project tables. Every row carries project_name and environment, so many projects can write
