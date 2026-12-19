@@ -14,6 +14,12 @@ Check that `path` in `REQUIRED_DATABASES` is the database you published to, that
 **MotherDuck warns "Unshared databases" when opening the Dive.**
 The Dive reads the database instead of a share, so only its owner can open it properly. The Dive and its share must reach the same people: grant both to the same role (the CI workflow uses `share-role`, `explorer` by default, for both). Run `deploy_dive` with `duckuments_share` set (the CI workflow does this), and check the share is granted to the role your colleagues have (`SHOW GRANTS ON SHARE <name>`).
 
+**MotherDuck shows an "Unshared databases" dialog for `dbt_docs`.**
+Seen when a Dive owned by a service account reads a share. Choose **Proceed anyway**; if the Dive then loads, nothing is wrong. If it shows "Could not read the dbt-duckuments tables" instead, check the share grants as described below.
+
+**I cannot see the database in my navigation pane.**
+Shares are not attached for you. Attach it once with `ATTACH 'md:_share/<name>/<uuid>' AS duckuments;` (the URL is in `md_information_schema.shared_with_me`). See [Querying the tables yourself](07-dive.md#sharing-it).
+
 **The CI workflow does not run, or waits for approval.**
 If the token is an environment secret, the environment's rules must allow the branch or tag the run uses. A release uses the release tag.
 

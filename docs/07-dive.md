@@ -118,6 +118,18 @@ Sharing a Dive does **not** share the data it reads. To let teammates use the Di
 
    Only the share's owner can run the `GRANT`. MotherDuck also has a `share_dive_data` tool that shares the databases a Dive queries with the Dive's viewers. See MotherDuck's [Dives guide](https://motherduck.com/docs/key-tasks/dives/) and [CREATE SHARE](https://motherduck.com/docs/sql-reference/motherduck-sql-reference/create-share/) pages for current options.
 
+**What colleagues see the first time.** MotherDuck may show an "Unshared databases" dialog for `dbt_docs` when someone opens a Dive that is owned by a service account and reads a share. Choose **Proceed anyway**: the Dive loads and reads the share. If it then shows "Could not read the dbt-duckuments tables", the grants are wrong, see [Troubleshooting](12-troubleshooting.md).
+
+**Querying the tables yourself.** The Dive attaches the share for its own use, so the database does not appear in your navigation pane. To query it with SQL (see the [table reference](08-table-reference.md)), attach the share once. Find its URL, then attach it:
+
+```sql
+SELECT name, url FROM md_information_schema.shared_with_me;
+ATTACH 'md:_share/duckuments_share/<uuid>' AS duckuments;
+SELECT * FROM duckuments.dbtdocs.nodes LIMIT 10;
+```
+
+In the MotherDuck app it is also listed under Settings, Data, Shares, in "Shared with me". The attachment is saved in your workspace, so you do this once. The share is read-only.
+
 ---
 Previous: [Using dbt-duckuments across a team](06-teams.md) | Next: [Table reference](08-table-reference.md)
 
