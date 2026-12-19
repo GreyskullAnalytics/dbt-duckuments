@@ -6,7 +6,7 @@
 set -u
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 base="${TMPDIR:-/tmp}/duckuments-matrix"
-pairs=("1.6:3.11" "1.7:3.11" "1.8:3.11" "1.9:3.12" "1.10:3.12" "1.11:3.12" "1.12:3.12" "2.0:3.12")
+pairs=("1.6:3.11" "1.7:3.11" "1.8:3.11" "1.9:3.12" "1.10:3.12" "1.11:3.12" "1.12:3.12" "2.0:3.12" "full:3.12")   # 2.0 = dbt OSS (package dbt-oss); full = the full dbt (package dbt, formerly Fusion)
 want=("$@")
 
 run_one() {
@@ -14,16 +14,18 @@ run_one() {
   rm -rf "$root"; mkdir -p "$root"
   cp -r "$repo" "$root/pkg"
   rm -rf "$root/pkg/integration_tests/"{target,dbt_packages,logs,package-lock.yml} "$root/pkg/dive" "$root/pkg/assets" "$root/pkg/.git" "$root/pkg/jaffle-shop"
-  (cd "$root" && uv venv -q --python "$py" venv && if [ "$v" = 2.0 ]; then   # release candidate: pre-releases allowed, adapter has no 2.0 line yet
-      VIRTUAL_ENV="$PWD/venv" uv pip install -q --prerelease=allow "dbt-core==2.0.*" "dbt-duckdb>=1.12"
+  (cd "$root" && uv venv -q --python "$py" venv && if [ "$v" = 2.0 ]; then   # dbt OSS (the released dbt Core v2): DuckDB is built in, no dbt-duckdb (the duckdb module is only for check_published.py)
+      VIRTUAL_ENV="$PWD/venv" uv pip install -q "dbt-oss==2.0.*" duckdb
+    elif [ "$v" = full ]; then   # the full dbt (was Fusion), DuckDB built in too
+      VIRTUAL_ENV="$PWD/venv" uv pip install -q "dbt==2.*" duckdb
     else
       VIRTUAL_ENV="$PWD/venv" uv pip install -q "dbt-core==$v.*" "dbt-duckdb==$v.*"
     fi) >"$root/inst.log" 2>&1 \
     || { echo "$v FAIL (install, see $root/inst.log)"; return; }
   cd "$root/pkg/integration_tests"
-  case "$v" in 1.6|1.7) sed -i 's/data_tests:/tests:/' models/schema.yml ;; 2.0) python "$root/pkg/scripts/dbt2_yaml.py" models/schema.yml ;; esac   # older dbt calls them "tests"
+  case "$v" in 1.6|1.7) sed -i 's/data_tests:/tests:/' models/schema.yml ;; 2.0|full) python "$root/pkg/scripts/dbt2_yaml.py" models/schema.yml ;; esac   # older dbt calls them "tests"
   # semantic layer files need dbt 1.8+. What reaches the graph differs: unit tests are only in it from 1.12, 2.0 ignores the legacy semantic YAML.
-  sem=""; case "$v" in 1.6|1.7) ;; 1.8|1.9|1.10|1.11) sem="--layer=semantic_model,metric,saved_query" ;; 2.0) sem="--layer=unit_test" ;; *) sem="--layer=semantic_model,metric,saved_query,unit_test" ;; esac
+  sem=""; case "$v" in 1.6|1.7) ;; 1.8|1.9|1.10|1.11) sem="--layer=semantic_model,metric,saved_query" ;; 2.0|full) sem="--layer=unit_test" ;; *) sem="--layer=semantic_model,metric,saved_query,unit_test" ;; esac
   [ -n "$sem" ] && cp semantic/* models/
   export DBT_SEND_ANONYMOUS_USAGE_STATS=false DUCKUMENTS_DB="$root/t.duckdb" DUCKUMENTS_SHARED="$root/shared.duckdb" PATH="$root/venv/$([ -d "$root/venv/Scripts" ] && echo Scripts || echo bin):$PATH"
   local fail=""

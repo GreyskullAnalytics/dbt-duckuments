@@ -21,8 +21,9 @@ jobs:
           - { dbt: "1.10", python: "3.12", layer: "semantic_model,metric,saved_query" }
           - { dbt: "1.11", python: "3.12", layer: "semantic_model,metric,saved_query" }
           - { dbt: "1.12", python: "3.12", layer: "semantic_model,metric,saved_query,unit_test" }
-          # release candidate: reported, but does not block merging
+          # dbt OSS (2.0) and the full dbt: reported, but do not block merging
           - { dbt: "2.0", python: "3.12", experimental: true, layer: "unit_test" }
+          - { dbt: "full", python: "3.12", experimental: true, layer: "unit_test" }
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
       DUCKUMENTS_DB: ${{ github.workspace }}/ci.duckdb
@@ -32,10 +33,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
-      - name: Install dbt-core and dbt-duckdb
+      - name: Install dbt and the DuckDB adapter
         run: |
           if [ "${{ matrix.dbt }}" = "2.0" ]; then
-            pip install --pre "dbt-core==2.0.*" "dbt-duckdb>=1.12"
+            pip install "dbt-oss==2.0.*" duckdb   # dbt OSS: DuckDB is built in (the duckdb module is for check_published.py)
+          elif [ "${{ matrix.dbt }}" = "full" ]; then
+            pip install "dbt==2.*" duckdb   # the full dbt, formerly Fusion: DuckDB is built in
           else
             pip install "dbt-core==${{ matrix.dbt }}.*" "dbt-duckdb==${{ matrix.dbt }}.*"
           fi
@@ -44,7 +47,7 @@ jobs:
         working-directory: integration_tests
         run: sed -i 's/data_tests:/tests:/' models/schema.yml
       - name: dbt 2.0 wants test arguments and source freshness in new places
-        if: matrix.dbt == '2.0'
+        if: matrix.dbt == '2.0' || matrix.dbt == 'full'
         run: python scripts/dbt2_yaml.py integration_tests/models/schema.yml
       - name: Add the semantic layer and unit test files (dbt 1.8 and later)
         if: matrix.layer != ''

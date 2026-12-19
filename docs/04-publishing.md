@@ -32,7 +32,7 @@ For a team, the quickest route is `dbt run-operation duckuments.setup_ci`, which
 
 ```yaml
 # .github/workflows/dbt.yml (excerpt)
-- run: pip install "dbt-duckdb>=1.9,<2"   # brings a matching dbt-core; raise the cap once you have tried dbt 2.0
+- run: pip install "dbt-duckdb>=1.9,<2"   # dbt v1 with the DuckDB adapter. dbt OSS and the full dbt also work, see compatibility
 - run: dbt deps
 - run: dbt build --target prod
 - run: dbt run-operation duckuments.publish --target prod --args '{database: duckuments, environment: prod}'

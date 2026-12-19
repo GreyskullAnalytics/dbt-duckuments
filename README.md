@@ -57,7 +57,7 @@ Then create the Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx) with `pat
 | --- | --- |
 | [Getting started](docs/01-getting-started.md) | Install the package, publish, open the Dive |
 | [How it works](docs/02-how-it-works.md) | Why it exists and what a publish does |
-| [Requirements and compatibility](docs/03-compatibility.md) | Tested dbt versions, including 2.0 |
+| [Requirements and compatibility](docs/03-compatibility.md) | Tested dbt versions: dbt v1, dbt OSS and the full dbt |
 | [Publishing](docs/04-publishing.md) | The command, CI, compiled SQL |
 | [Configuration](docs/05-configuration.md) | Every setting, many projects, personal or team |
 | [Using it across a team](docs/06-teams.md) | One owner, one share, one Dive |
@@ -74,7 +74,7 @@ Then create the Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx) with `pat
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `integration_tests/` holds a small dbt project, `scripts/check_published.py` checks what it publishes, and CI runs both across dbt 1.6 to 1.12 and the 2.0 release candidate.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `integration_tests/` holds a small dbt project, `scripts/check_published.py` checks what it publishes, and CI runs both across dbt v1 (1.6 to 1.12), dbt OSS 2.0 and the full dbt 2.0.
 
 ---
 

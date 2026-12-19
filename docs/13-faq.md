@@ -18,7 +18,7 @@ Only to share it. On your own, publish with your own account into your own datab
 A publish runs a handful of queries plus batched inserts. On the test projects (under 20 nodes) it takes well under a second, and the cost grows with node count, so measure it on yours. `duckuments_row_counts: exact` is the setting most likely to be slow, because it counts every table.
 
 **Does it work with DuckLake?**
-Not tested yet. The tables it writes are plain DuckDB tables, so a DuckLake database should work as the destination, but treat that as unverified. Estimated row counts may be empty for DuckLake tables; `exact` counts them.
+Two different things. Documenting a project whose models live in DuckLake works: column types and row estimates came through when a real project built into DuckLake databases on MotherDuck was published. Using DuckLake as the *destination*, that is, pointing `database` at a DuckLake database so the dbt-duckuments tables themselves live there, is not tested. dbt-duckuments only uses plain tables, inserts, updates, deletes and `alter table ... add column`, with no indexes or constraints, so it should work, but treat it as unverified. By default it writes to a normal DuckDB or MotherDuck database.
 
 **What happens when I delete a model?**
 The next publish of that project and environment removes it. Nothing else changes.
