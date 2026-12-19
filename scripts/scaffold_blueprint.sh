@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the Duckuments Dive blueprint into a MotherDuck Blueprints repository.
+# Copies the dbt-duckuments Dive blueprint into a MotherDuck Blueprints repository.
 # usage: scripts/scaffold_blueprint.sh path/to/your-blueprints-repo
 # Adds dives/duckuments/ (blueprint.yml plus the Dive as src/dive.tsx). If the target has no motherduck.yml or deploy
 # workflow yet, the ones from templates/dive-blueprint/ are copied too. Nothing is overwritten.

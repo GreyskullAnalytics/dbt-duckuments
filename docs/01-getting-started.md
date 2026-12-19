@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Getting started
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Getting started
 
 [Home](../README.md) > [Docs](00-index.md) > Getting started
 
@@ -14,7 +14,7 @@ One service account owns the database, CI publishes, and everyone else reads. Yo
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.3
+       revision: v0.2.0-beta.4
    ```
 
 3. **Write the workflow into your repository.** The `.github/workflows` folder must exist. Then run:
@@ -23,7 +23,7 @@ One service account owns the database, CI publishes, and everyone else reads. Yo
    dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
    ```
 
-   `owner` is the service account's username. Add `github_environment: <name>` if the token lives on a GitHub environment. If your dbt project is in a subfolder, see [Using Duckuments across a team](06-teams.md).
+   `owner` is the service account's username. Add `github_environment: <name>` if the token lives on a GitHub environment. If your dbt project is in a subfolder, see [Using dbt-duckuments across a team](06-teams.md).
 4. **Commit and push to `main`.** The workflow installs dbt and publishes your project (it does not run your models). On the first run it creates the `duckuments` database and a read-only share, then creates the Dive and shares it with your organisation. After that, every push updates them.
 5. **Open the Dive** from MotherDuck and pick your project from the dropdown.
 
@@ -54,7 +54,7 @@ Only you can see this copy. When colleagues want it too, move to the team setup 
 ```yaml
 packages:
   - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-    revision: v0.2.0-beta.3           # a release tag; pin one, do not track main
+    revision: v0.2.0-beta.4           # a release tag; pin one, do not track main
 ```
 
 **From the dbt package hub** (once the package is listed there):
@@ -62,7 +62,7 @@ packages:
 ```yaml
 packages:
   - package: GreyskullAnalytics/duckuments
-    version: [">=0.2.0-beta.3", "<0.3.0"]
+    version: [">=0.2.0-beta.4", "<0.3.0"]
     install-prerelease: true   # needed while the only releases are betas
 ```
 
@@ -76,4 +76,4 @@ packages:
 ---
 Previous: [Docs index](00-index.md) | Next: [How it works](02-how-it-works.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

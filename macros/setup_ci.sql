@@ -4,11 +4,11 @@
     dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
 
   Arguments:
-    database      the shared MotherDuck database the Duckuments tables live in (created on the first run)
+    database      the shared MotherDuck database the dbt-duckuments tables live in (created on the first run)
     owner         username of the MotherDuck account that owns it, normally a service account
     repo_root     the repository root, relative to where dbt runs   (default ".")
     project_dir   the dbt project folder, relative to the repository root   (default ".")
-    ref           the Duckuments version the workflow calls: a tag such as v0.2.0-beta.3, or a branch   (default "main")
+    ref           the dbt-duckuments version the workflow calls: a tag such as v0.2.0-beta.4, or a branch   (default "main")
     trigger       when it runs: "push" (every push to main) or "release" (when a GitHub release is published). You can always start it by hand   (default "push")
     github_environment  the GitHub environment that holds MOTHERDUCK_TOKEN, if the secret is not a repository secret   (default none)
     overwrite     replace the file if it already exists   (default false)

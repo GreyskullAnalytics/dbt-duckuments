@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> The Dive
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> The Dive
 
 [Home](../README.md) > [Docs](00-index.md) > The Dive
 
@@ -32,7 +32,7 @@ The Dive only ever reads. It does not write to your database.
 
 ![A model page](../assets/screenshot-model.png)
 
-The screenshots below show dbt Labs' [jaffle-shop](https://github.com/dbt-labs/jaffle-shop), published with Duckuments.
+The screenshots below show dbt Labs' [jaffle-shop](https://github.com/dbt-labs/jaffle-shop), published with dbt-duckuments.
 
 **Overview**
 
@@ -119,6 +119,6 @@ Sharing a Dive does **not** share the data it reads. To let teammates use the Di
    Only the share's owner can run the `GRANT`. MotherDuck also has a `share_dive_data` tool that shares the databases a Dive queries with the Dive's viewers. See MotherDuck's [Dives guide](https://motherduck.com/docs/key-tasks/dives/) and [CREATE SHARE](https://motherduck.com/docs/sql-reference/motherduck-sql-reference/create-share/) pages for current options.
 
 ---
-Previous: [Using Duckuments across a team](06-teams.md) | Next: [Table reference](08-table-reference.md)
+Previous: [Using dbt-duckuments across a team](06-teams.md) | Next: [Table reference](08-table-reference.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

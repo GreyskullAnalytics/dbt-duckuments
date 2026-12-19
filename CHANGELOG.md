@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-beta.4
+
+Package and Dive
+- The product is now called dbt-duckuments, in the docs, the logo and the Dive. The dbt package name (`duckuments`), its macros, its settings and the default database name are unchanged, so `dbt run-operation duckuments.publish` still works.
+- The default Dive title for `deploy_dive` is now `dbt-duckuments`. A Dive you deployed earlier under the title `Duckuments` is not found again, so delete it, or pass `title: Duckuments`.
+
 ## 0.2.0-beta.3
 
 Package

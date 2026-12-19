@@ -3,7 +3,7 @@ import { useDiveState, useSQLQuery } from '@motherduck/react-sql-query';
 import * as d3 from 'd3';
 
 // ---------------------------------------------------------------------------------------------
-// Duckuments: your dbt projects, as a MotherDuck Dive.
+// dbt-duckuments: your dbt projects, as a MotherDuck Dive.
 //
 // SETUP: change the `path` in REQUIRED_DATABASES below to the database your dbt projects publish
 // to (for example 'md:duckuments'). Keep the alias, which the queries use. SCHEMA is the schema the
@@ -13,7 +13,7 @@ export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:your_database',
 const DB_ALIAS = 'dbt_docs'; // must match the alias above
 const SCHEMA = 'dbtdocs';
 
-const VERSION = '0.2.0-beta.3';
+const VERSION = '0.2.0-beta.4';
 const T = (t: string) => `"${DB_ALIAS}"."${SCHEMA}"."${t}"`;
 const N = (v: unknown): number => (v == null ? 0 : Number(v));
 const S = (v: unknown): string => (v == null ? '' : String(v));
@@ -83,7 +83,7 @@ const fmtRows = (n: number | null) => (n == null ? '—' : n >= 1e9 ? `${(n / 1e
 
 function Logo({ size }: { size: number }) {
 	return (
-		<svg viewBox="0 0 128 128" width={size} height={size} role="img" aria-label="Duckuments logo" style={{ flex: 'none' }}>
+		<svg viewBox="0 0 128 128" width={size} height={size} role="img" aria-label="dbt-duckuments logo" style={{ flex: 'none' }}>
 			<rect width="128" height="128" rx="26" fill={ACCENT} />
 			<circle cx="60" cy="40" r="19" fill={YELLOW} stroke="#383838" strokeWidth="3" />
 			<path d="M44 34 L25 40 Q22 42 25 44 L44 48 Z" fill={ORANGE} stroke="#383838" strokeWidth="3" strokeLinejoin="round" />
@@ -737,7 +737,7 @@ function Overview({ pe, rows, loading }: { pe: PE; rows: Row[]; loading: boolean
 				<KV items={[
 					['Project', pe.project], ['Environment', pe.env], ['dbt version', pe.dbt], ['Adapter', pe.adapter], ['Target', pe.target],
 					['Published', pe.published ? `${pe.published} UTC` : ''], ['Command', pe.command], ['SQL', pe.sql ? 'included' : 'hidden'],
-					['Packages', pkgs.join(', ')], ['Schemas', schemas.join(', ')], ['Duckuments', pe.version],
+					['Packages', pkgs.join(', ')], ['Schemas', schemas.join(', ')], ['dbt-duckuments', pe.version],
 				]} />
 			</Section>
 		</>
@@ -1011,7 +1011,7 @@ function Workspace({ pe, ui }: { pe: PE; ui: UI }) {
 		ui.setView('lineage');
 	};
 
-	if (list.isError) return <p role="alert" style={{ color: WARN, fontSize: 13 }}>Could not read the Duckuments tables. Check the database path in REQUIRED_DATABASES at the top of this Dive, and run <code>dbt run-operation duckuments.publish</code> in your dbt project. {String(list.error)}</p>;
+	if (list.isError) return <p role="alert" style={{ color: WARN, fontSize: 13 }}>Could not read the dbt-duckuments tables. Check the database path in REQUIRED_DATABASES at the top of this Dive, and run <code>dbt run-operation duckuments.publish</code> in your dbt project. {String(list.error)}</p>;
 	if (ui.view === 'detail' && ui.node) return <Detail pe={pe} id={ui.node} byId={byId} edges={edges} open={open} showLineage={showLineage} projectHasSql={pe.sql} backLabel={backLabel} onBack={onBack} />;
 	if (ui.view === 'lineage') return loading || edgeQ.isPending ? <Skel h={240} /> : <Lineage rows={rows} edges={edges} ui={ui} />;
 	if (ui.view === 'coverage') return <Coverage rows={rows} loading={loading} open={open} />;
@@ -1067,7 +1067,7 @@ export default function Duckuments() {
 						<Logo size={44} />
 						<div style={{ minWidth: 0 }}>
 							<div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-								<h1 style={{ ...label, fontSize: 'clamp(20px, 5.5vw, 26px)', lineHeight: 1.1 }}>Duckuments</h1>
+								<h1 style={{ ...label, fontSize: 'clamp(20px, 5.5vw, 26px)', lineHeight: 1.1 }}>dbt-duckuments</h1>
 								<span style={{ ...label, fontSize: 11, color: MUTED, border: `1px solid ${INK}`, padding: '1px 6px' }}>v{VERSION}</span>
 							</div>
 							<p style={{ fontSize: 12, color: MUTED, marginTop: 2 }}>dbt docs, with a quack.</p>
@@ -1095,7 +1095,7 @@ export default function Duckuments() {
 			</header>
 			<div style={{ padding: PAD }}>
 				{pq.isError ? (
-					<p role="alert" style={{ color: WARN, fontSize: 13 }}>Could not read the Duckuments tables. Check the database path in REQUIRED_DATABASES at the top of this Dive, and run <code>dbt run-operation duckuments.publish</code> in your dbt project. {String(pq.error)}</p>
+					<p role="alert" style={{ color: WARN, fontSize: 13 }}>Could not read the dbt-duckuments tables. Check the database path in REQUIRED_DATABASES at the top of this Dive, and run <code>dbt run-operation duckuments.publish</code> in your dbt project. {String(pq.error)}</p>
 				) : pe ? <Workspace key={`${pe.project}|${pe.env}`} pe={pe} ui={ui} /> : pq.isPending ? <Skel h={200} /> : <p style={{ fontSize: 13, color: MUTED }}>Nothing published yet. Run <code>dbt run-operation duckuments.publish</code> in a dbt project that has the duckuments package installed.</p>}
 			</div>
 		</div>

@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Publishing
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Publishing
 
 [Home](../README.md) > [Docs](00-index.md) > Publishing
 
@@ -12,7 +12,7 @@ dbt run-operation duckuments.publish
 dbt run-operation duckuments.publish --args '{database: duckuments, environment: prod, include_sql: false}'
 ```
 
-This is the most explicit option and works on every supported dbt version. Publishing is always an explicit command. Duckuments installs no hooks, so it never writes anything unless you run it.
+This is the most explicit option and works on every supported dbt version. Publishing is always an explicit command. dbt-duckuments installs no hooks, so it never writes anything unless you run it.
 
 ### Advanced: compiled SQL and run history
 
@@ -24,7 +24,7 @@ on-run-end:
   - "{% if flags.WHICH in ['build', 'run'] %}{{ duckuments.publish(results=results) }}{% endif %}"
 ```
 
-`duckuments.store_run_results(results)` can be called the same way to append each node's status and timing to `run_results`. Duckuments does not do either for you: dbt cannot add a subcommand such as `dbt duckuments publish`, and an automatic hook would publish on commands people did not mean it to.
+`duckuments.store_run_results(results)` can be called the same way to append each node's status and timing to `run_results`. dbt-duckuments does not do either for you: dbt cannot add a subcommand such as `dbt duckuments publish`, and an automatic hook would publish on commands people did not mean it to.
 
 ### In CI
 
@@ -52,4 +52,4 @@ Compiled SQL is **kept** between publishes: when a node's checksum has not chang
 ---
 Previous: [Requirements and compatibility](03-compatibility.md) | Next: [Configuration](05-configuration.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

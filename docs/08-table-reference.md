@@ -1,8 +1,8 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Table reference
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> Table reference
 
 [Home](../README.md) > [Docs](00-index.md) > Table reference
 
-Every table and column Duckuments writes, and handy queries.
+Every table and column dbt-duckuments writes, and handy queries.
 
 
 All tables live in `<database>.<schema>` (default schema `dbtdocs`). The first two columns of every table are `project_name` and `environment`, and they are always the key to filter by.
@@ -105,4 +105,4 @@ limit 20;
 ---
 Previous: [The Dive](07-dive.md) | Next: [How it compares with dbt docs](09-compared-with-dbt-docs.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

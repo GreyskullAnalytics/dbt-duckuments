@@ -1,4 +1,4 @@
-# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> How it compares with dbt docs
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="dbt-duckuments logo"/> How it compares with dbt docs
 
 [Home](../README.md) > [Docs](00-index.md) > How it compares with dbt docs
 
@@ -7,7 +7,7 @@ Feature by feature, including what is missing.
 
 The aim is to give you what `dbt docs serve` gives you. Where it cannot, this table says so.
 
-| dbt docs feature | Duckuments | Notes |
+| dbt docs feature | dbt-duckuments | Notes |
 |---|---|---|
 | Project overview page | Partly | Set the `duckuments_overview` var. dbt does not let a package read the `__overview__` docs block |
 | Project tree and database tree | Yes | **Tree** tab |
@@ -37,4 +37,4 @@ The aim is to give you what `dbt docs serve` gives you. Where it cannot, this ta
 ---
 Previous: [Table reference](08-table-reference.md) | Next: [Privacy and security](10-privacy-and-security.md)
 
-<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
+<sub>dbt-duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

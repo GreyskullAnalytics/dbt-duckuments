@@ -1,5 +1,5 @@
 {#
-  Creates or updates the Duckuments Dive in MotherDuck, using MotherDuck's Dive SQL functions.
+  Creates or updates the dbt-duckuments Dive in MotherDuck, using MotherDuck's Dive SQL functions.
   The Dive source ships inside this package (dive/duckuments.tsx), so there is nothing to import by hand.
 
     dbt run-operation duckuments.deploy_dive
@@ -7,7 +7,7 @@
 
   Arguments (and the vars that set them):
     database  the database the Dive reads          (var duckuments_database, default as for publish)
-    title     the Dive's title, also how it is found again on the next run   (var duckuments_dive_title, default Duckuments)
+    title     the Dive's title, also how it is found again on the next run   (var duckuments_dive_title, default dbt-duckuments)
     grant     organization | none | a role name    (var duckuments_dive_grant, default none: only you can open it)
     path      where the Dive source is             (var duckuments_dive_path, default dbt_packages/duckuments/dive/duckuments.tsx,
               relative to where dbt runs; change it if you set a different packages-install-path)
@@ -24,7 +24,7 @@
   {% set q = duckuments.duckuments__q %}
   {% set db = duckuments.duckuments__resolve(database)['database'] %}
   {% do duckuments.duckuments__check_owner(db) %}
-  {% set dive_title = title or var('duckuments_dive_title', 'Duckuments') %}
+  {% set dive_title = title or var('duckuments_dive_title', 'dbt-duckuments') %}
   {% set who = grant if grant is not none else var('duckuments_dive_grant', 'none') %}
   {% set src_path = path or var('duckuments_dive_path', 'dbt_packages/duckuments/dive/duckuments.tsx') %}
 
