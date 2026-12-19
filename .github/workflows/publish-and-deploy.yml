@@ -46,6 +46,14 @@ on:
         description: "Who can open the Dive: organization, none, or a MotherDuck role name. Empty means the same role as share-role, so the Dive and its share reach the same people (MotherDuck warns about unshared databases when they differ)."
         type: string
         default: ""
+      deploy-guide:
+        description: "Also create or update the MotherDuck Guide that teaches AI agents what the tables mean (duckuments.deploy_guide). Off by default."
+        type: boolean
+        default: false
+      guide-access:
+        description: "Who can read the Guide: organization or user (only the account that owns it). Used only with deploy-guide."
+        type: string
+        default: organization
       target-database:
         description: "The database your models are built in, for example analytics_prod. It becomes the dbt target's database, so published models and column types come from there rather than the service account's default database."
         type: string
@@ -88,6 +96,7 @@ jobs:
       ENVIRONMENT: ${{ inputs.environment }}
       TARGET_DB: ${{ inputs.target-database }}
       DBT_VARS: ${{ inputs.dbt-vars }}
+      GUIDE_ACCESS: ${{ inputs.guide-access }}
       DIVE_GRANT: ${{ inputs.dive-grant != '' && inputs.dive-grant || inputs.share-role }}
     defaults:
       run:
@@ -127,3 +136,8 @@ jobs:
         run: >
           dbt run-operation duckuments.deploy_dive --profiles-dir "$RUNNER_TEMP/duckuments-profile"
           --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_dive_grant: $DIVE_GRANT${DBT_VARS:+, $DBT_VARS}}"
+      - name: Create or update the Guide
+        if: inputs.deploy-guide
+        run: >
+          dbt run-operation duckuments.deploy_guide --profiles-dir "$RUNNER_TEMP/duckuments-profile"
+          --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_guide_access: $GUIDE_ACCESS${DBT_VARS:+, $DBT_VARS}}"

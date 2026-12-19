@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-beta.11
+
+Package
+- New `deploy_guide` macro: creates or updates a MotherDuck Guide (`guides/duckuments.md`) that teaches AI agents what the tables mean, how they join and the traps to avoid. Optional: the reusable workflow takes `deploy-guide` and `guide-access`, and `setup_ci` takes `deploy_guide`.
+- `AGENTS.md`: setup instructions for an AI coding agent working in your dbt repository.
+- `scripts/check_guide.py` (run in CI) fails if a table or column in `macros/tables.sql` is missing from the Guide.
+
 ## 0.2.0-beta.10
 
 Housekeeping

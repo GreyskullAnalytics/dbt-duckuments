@@ -26,7 +26,7 @@ A shared setup takes four steps, and CI does the rest: it creates the database, 
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.10
+       revision: v0.2.0-beta.11
    ```
 
 3. **Write the workflow into your repository.** Make sure `.github/workflows` exists, then run (with the service account's username as `owner`):
@@ -69,6 +69,7 @@ Then create the Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx) with `pat
 | [Troubleshooting](docs/12-troubleshooting.md) | Fix common problems |
 | [FAQ](docs/13-faq.md) | Short answers |
 | [Limitations and roadmap](docs/14-limitations-and-roadmap.md) | What is missing, what might come |
+| [Guide for AI agents](docs/08-table-reference.md#guide-for-ai-agents) | Optional: teach agents the tables. Agents setting this up for you can read [AGENTS.md](AGENTS.md) |
 | [Deploying the Dive with Blueprints](docs/15-blueprints.md) | Optional: deploy the Dive from Git |
 
 ## Contributing

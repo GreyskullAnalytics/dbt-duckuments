@@ -14,7 +14,7 @@ One service account owns the database, CI publishes, and everyone else reads. Yo
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.10
+       revision: v0.2.0-beta.11
    ```
 
 3. **Write the workflow into your repository.** The `.github/workflows` folder must exist. Then run:
@@ -29,6 +29,7 @@ One service account owns the database, CI publishes, and everyone else reads. Yo
    - `trigger: release` to run only when you publish a GitHub release, instead of on every push to `main`.
    - `project_dir: <folder>` if your dbt project is in a subfolder.
    - `add_package: true` if the project cannot list dbt-duckuments in its own `packages.yml`.
+   - `deploy_guide: true` to also publish a MotherDuck Guide that teaches AI agents the tables (optional).
 
    All of them are explained in [Using dbt-duckuments across a team](06-teams.md).
 4. **Commit and push** (and, if you chose `trigger: release`, publish a release; you can also start it by hand from the Actions tab). The workflow installs dbt and publishes your project (it does not run your models). On the first run it creates the `duckuments` database and a read-only share, then creates the Dive, marks it ready, and shares it with your organisation. After that, every run updates them.
@@ -61,7 +62,7 @@ Only you can see this copy. When colleagues want it too, move to the team setup 
 ```yaml
 packages:
   - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-    revision: v0.2.0-beta.10           # a release tag; pin one, do not track main
+    revision: v0.2.0-beta.11           # a release tag; pin one, do not track main
 ```
 
 **From the dbt package hub** (once the package is listed there):
@@ -69,7 +70,7 @@ packages:
 ```yaml
 packages:
   - package: GreyskullAnalytics/duckuments
-    version: [">=0.2.0-beta.10", "<0.3.0"]
+    version: [">=0.2.0-beta.11", "<0.3.0"]
     install-prerelease: true   # needed while the only releases are betas
 ```
 

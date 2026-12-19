@@ -21,5 +21,6 @@ jobs:
       target-database: "__TARGET_DB__"   # the database your models are built in (for example analytics_prod); empty uses the account's default database
       dbt-vars: "__DBT_VARS__"   # project vars that point at production (for example source_database: raw_prod)
       package-revision: "__PKG_REV__"   # adds dbt-duckuments in CI only; leave empty if your packages.yml already lists it
+      deploy-guide: __DEPLOY_GUIDE__   # true also publishes a MotherDuck Guide that tells AI agents what the tables mean
       github-environment: "__GH_ENV__"   # the GitHub environment that holds MOTHERDUCK_TOKEN; leave empty if it is a repository secret
     secrets: inherit
