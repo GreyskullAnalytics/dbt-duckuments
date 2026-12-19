@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta.12
+
+Dive
+- The lineage graph shows each node's schema under its name (and in the hover text).
+
 ## 0.2.0-beta.11
 
 Package
