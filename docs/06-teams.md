@@ -34,6 +34,7 @@ Options for `setup_ci`:
 
 | Argument | Use it when |
 | --- | --- |
+| `trigger: release` | you want it to run only when a GitHub release is published, not on every push to `main`. You can always start it by hand too |
 | `github_environment: <name>` | the token is an environment secret. The branch must be allowed by that environment's rules |
 | `project_dir` and `repo_root` | your dbt project is in a subfolder of the repository |
 | `ref` | you want to pin the reusable workflow to a tag instead of `main` |

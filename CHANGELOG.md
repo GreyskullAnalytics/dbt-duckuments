@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta.3
+
+Package
+- `setup_ci` takes `trigger: release` to run the workflow only when a GitHub release is published, instead of on every push to `main`.
+
 ## 0.2.0-beta.2
 
 Set up a team pipeline from the package.
