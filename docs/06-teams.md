@@ -13,6 +13,8 @@ On MotherDuck only the account that **owns** a database can write to it, and sha
 4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) marked ready, and granted to the organisation. It reads the share, not the database, because only the owner can open the database itself.
 5. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
 
+A share updates automatically, but not instantly: what colleagues see can trail a publish by a few minutes. If the Dive looks out of date straight after a run, reload it a little later.
+
 ## Set it up
 
 You need a MotherDuck service account and a GitHub repository with your dbt project.
