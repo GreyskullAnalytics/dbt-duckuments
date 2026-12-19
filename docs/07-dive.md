@@ -13,7 +13,7 @@ Set it up, take a tour, use selectors, share it.
 dbt run-operation duckuments.deploy_dive --args '{database: duckuments, grant: organization}'
 ```
 
-It creates the Dive from the copy that ships in the package (or updates it, if it is already there), points it at your database, and, with `grant: organization`, lets everyone in your organisation open it. Leave `grant` out to keep it to yourself. Re-run it after a package upgrade to get the newer Dive. Sharing a Dive does not share its data, so people also need read access to the database (`duckuments_share` in [Teams](06-teams.md) creates that).
+It creates the Dive from the copy that ships in the package (or updates it, if it is already there) and marks it `ready` (`status: draft` leaves it as a draft). With `duckuments_share` set it points the Dive at that share, which is what lets other people open it; otherwise it reads the database itself, which only its owner can open. With `grant: organization`, everyone in your organisation can open it. Leave `grant` out to keep it to yourself. Re-run it after a package upgrade to get the newer Dive. Sharing a Dive does not share its data, so people also need read access to the database (`duckuments_share` in [Teams](06-teams.md) creates that).
 
 **By hand instead:**
 
@@ -109,7 +109,7 @@ The exclude box takes the same syntax. The `@` operator, `state:`, `result:` and
 Sharing a Dive does **not** share the data it reads. To let teammates use the Dive you need both:
 
 1. Share the Dive from the Share dialog in MotherDuck.
-2. Share the database it reads, for example:
+2. Share the database it reads, for example (the pipeline and `deploy_dive` do this for you, and point the Dive at the share):
 
    ```sql
    CREATE SHARE duckuments_share FROM duckuments (ACCESS RESTRICTED, VISIBILITY DISCOVERABLE, UPDATE AUTOMATIC);

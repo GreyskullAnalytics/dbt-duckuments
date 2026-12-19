@@ -35,7 +35,7 @@ A shared setup takes four steps, and CI does the rest: it creates the database, 
    dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
    ```
 
-   If your token is stored on a GitHub environment, add `github_environment: <name>` to the arguments.
+   If your token is stored on a GitHub environment, add `github_environment: <name>` to the arguments. To publish only when you publish a GitHub release, instead of on every push, add `trigger: release`.
 4. **Commit and push to `main`.** The workflow publishes your project, creates the `duckuments` database and share on the first run, and creates or updates the Dive. Open it from MotherDuck and pick your project.
 
 Details, other projects and the manual route: [Using dbt-duckuments across a team](docs/06-teams.md).

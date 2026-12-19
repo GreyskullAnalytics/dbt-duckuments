@@ -23,8 +23,15 @@ One service account owns the database, CI publishes, and everyone else reads. Yo
    dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
    ```
 
-   `owner` is the service account's username. Add `github_environment: <name>` if the token lives on a GitHub environment. If your dbt project is in a subfolder, see [Using dbt-duckuments across a team](06-teams.md).
-4. **Commit and push to `main`.** The workflow installs dbt and publishes your project (it does not run your models). On the first run it creates the `duckuments` database and a read-only share, then creates the Dive and shares it with your organisation. After that, every push updates them.
+   `owner` is the service account's username. Useful options:
+
+   - `github_environment: <name>` if the token lives on a GitHub environment.
+   - `trigger: release` to run only when you publish a GitHub release, instead of on every push to `main`.
+   - `project_dir: <folder>` if your dbt project is in a subfolder.
+   - `add_package: true` if the project cannot list dbt-duckuments in its own `packages.yml`.
+
+   All of them are explained in [Using dbt-duckuments across a team](06-teams.md).
+4. **Commit and push** (and, if you chose `trigger: release`, publish a release; you can also start it by hand from the Actions tab). The workflow installs dbt and publishes your project (it does not run your models). On the first run it creates the `duckuments` database and a read-only share, then creates the Dive, marks it ready, and shares it with your organisation. After that, every run updates them.
 5. **Open the Dive** from MotherDuck and pick your project from the dropdown.
 
 The service account needs read access to the databases your models are built in, otherwise column types and row counts come back empty.

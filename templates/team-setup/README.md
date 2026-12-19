@@ -32,4 +32,4 @@ each into its own project and environment slice.
   counts come back empty (the structure, tests and lineage still publish).
 - Compiled SQL is not captured by this pipeline (see the main README, Advanced).
 - Keep the token in a CI secret. Do not put it in a file in the repo or paste it into chat.
-- This pipeline has not been run end to end against a real MotherDuck organisation yet.
+- This pipeline has been run end to end once, on one MotherDuck organisation. It is still a beta.
