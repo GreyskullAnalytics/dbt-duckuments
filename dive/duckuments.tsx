@@ -13,7 +13,7 @@ export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:your_database',
 const DB_ALIAS = 'dbt_docs'; // must match the alias above
 const SCHEMA = 'dbtdocs';
 
-const VERSION = '0.2.0-beta.11';
+const VERSION = '0.2.0-beta.12';
 const T = (t: string) => `"${DB_ALIAS}"."${SCHEMA}"."${t}"`;
 const N = (v: unknown): number => (v == null ? 0 : Number(v));
 const S = (v: unknown): string => (v == null ? '' : String(v));
@@ -603,7 +603,7 @@ function Detail({ pe, id, byId, edges, open, showLineage, projectHasSql, backLab
 }
 
 // ------------------------------------------------------------------------------------ lineage
-const BW = 176, BH = 34, GX = 64, GY = 14, MAXN = 150;
+const BW = 176, BH = 44, GX = 64, GY = 14, MAXN = 150;
 
 function Lineage({ rows, edges, ui }: { rows: Row[]; edges: Edge[]; ui: UI }) {
 	const byId: Record<string, Row> = {};
@@ -696,12 +696,14 @@ function Lineage({ rows, edges, ui }: { rows: Row[]; edges: Edge[]; ui: UI }) {
 					{ids.map((id) => {
 						const p = xy(id), r = byId[id], on = id === focus;
 						const name = r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name;
+						const schema = r.schema.length > 26 ? r.schema.slice(0, 25) + '…' : r.schema;
 						return (
 							<g key={id} transform={`translate(${p.x},${p.y})`} style={{ cursor: 'pointer' }} onClick={() => ui.setNode(id)} onDoubleClick={() => ui.go(id)}>
-								<title>{r.name} ({r.type}). Click to focus, double-click to open.</title>
+								<title>{r.name} ({r.type}{r.schema ? `, schema ${r.schema}` : ''}). Click to focus, double-click to open.</title>
 								<rect width={BW} height={BH} fill={on ? ACCENT : PAPER} stroke={INK} strokeWidth={on ? 3 : 1.5} />
 								<rect width={6} height={BH} fill={typeColor(r.type)} />
-								<text x={14} y={BH / 2 + 4} fontFamily={MONO} fontSize={12} fill={on ? ON_ACCENT : INK}>{name}</text>
+								<text x={14} y={schema ? 19 : BH / 2 + 4} fontFamily={MONO} fontSize={12} fill={on ? ON_ACCENT : INK}>{name}</text>
+								{schema && <text x={14} y={34} fontFamily={MONO} fontSize={10} fill={on ? ON_ACCENT : MUTED}>{schema}</text>}
 							</g>
 						);
 					})}

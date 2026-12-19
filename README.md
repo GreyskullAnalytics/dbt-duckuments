@@ -26,7 +26,7 @@ A shared setup takes four steps, and CI does the rest: it creates the database, 
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.11
+       revision: v0.2.0-beta.12
    ```
 
 3. **Write the workflow into your repository.** Make sure `.github/workflows` exists, then run (with the service account's username as `owner`):
