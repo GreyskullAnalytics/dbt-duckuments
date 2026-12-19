@@ -12,7 +12,7 @@ Your target is another warehouse. dbt-duckuments only writes to DuckDB and Mothe
 Check that `path` in `REQUIRED_DATABASES` is the database you published to, that `SCHEMA` matches `duckuments_schema`, and that you have run `publish` at least once.
 
 **MotherDuck warns "Unshared databases" when opening the Dive.**
-The Dive reads the database instead of a share, so only its owner can open it properly. Run `deploy_dive` with `duckuments_share` set (the CI workflow does this), and check the share is granted to the role your colleagues have (`SHOW GRANTS ON SHARE <name>`).
+The Dive reads the database instead of a share, so only its owner can open it properly. The Dive and its share must reach the same people: grant both to the same role (the CI workflow uses `share-role`, `explorer` by default, for both). Run `deploy_dive` with `duckuments_share` set (the CI workflow does this), and check the share is granted to the role your colleagues have (`SHOW GRANTS ON SHARE <name>`).
 
 **The CI workflow does not run, or waits for approval.**
 If the token is an environment secret, the environment's rules must allow the branch or tag the run uses. A release uses the release tag.

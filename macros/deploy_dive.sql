@@ -72,6 +72,8 @@
     {% do run_query("grant read on dive " ~ q(dive_id) ~ " to organization") %}
     {% do log('duckuments: everyone in the organisation can open it', info=true) %}
   {% elif who | lower != 'none' %}
+    {# a role grant replaces an earlier organisation-wide one, so the Dive and its share reach the same people #}
+    {% do run_query("revoke read on dive " ~ q(dive_id) ~ " from organization") %}
     {% do run_query("grant read on dive " ~ q(dive_id) ~ " to role " ~ adapter.quote(who)) %}
     {% do log('duckuments: the role ' ~ who ~ ' can open it', info=true) %}
   {% endif %}
