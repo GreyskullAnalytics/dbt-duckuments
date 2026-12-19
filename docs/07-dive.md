@@ -120,7 +120,7 @@ Sharing a Dive does **not** share the data it reads. To let teammates use the Di
 
 **What colleagues see the first time.** MotherDuck may show an "Unshared databases" dialog for `dbt_docs` when someone opens a Dive that is owned by a service account and reads a share. Choose **Proceed anyway**: the Dive loads and reads the share. If it then shows "Could not read the dbt-duckuments tables", the grants are wrong, see [Troubleshooting](12-troubleshooting.md).
 
-**Querying the tables yourself.** The Dive attaches the share for its own use, so the database does not appear in your navigation pane. To query it with SQL (see the [table reference](08-table-reference.md)), attach the share once. Find its URL, then attach it:
+**Querying the tables yourself.** The Dive attaches the share for its own use, so the database does not appear in your navigation pane. To query it with SQL (see the [table reference](08-table-reference.md)), attach the share once. Find its URL (the publish log prints the `ATTACH` command too), then attach it:
 
 ```sql
 SELECT name, url FROM md_information_schema.shared_with_me;
