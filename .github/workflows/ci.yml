@@ -9,6 +9,7 @@ jobs:
   integration:
     name: dbt ${{ matrix.dbt }} / Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,6 +21,8 @@ jobs:
           - { dbt: "1.10", python: "3.12" }
           - { dbt: "1.11", python: "3.12" }
           - { dbt: "1.12", python: "3.12" }
+          # release candidate: reported, but does not block merging
+          - { dbt: "2.0", python: "3.12", experimental: true }
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
       DUCKUMENTS_DB: ${{ github.workspace }}/ci.duckdb
@@ -30,11 +33,19 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install dbt-core and dbt-duckdb
-        run: pip install "dbt-core==${{ matrix.dbt }}.*" "dbt-duckdb==${{ matrix.dbt }}.*"
+        run: |
+          if [ "${{ matrix.dbt }}" = "2.0" ]; then
+            pip install --pre "dbt-core==2.0.*" "dbt-duckdb>=1.12"
+          else
+            pip install "dbt-core==${{ matrix.dbt }}.*" "dbt-duckdb==${{ matrix.dbt }}.*"
+          fi
       - name: dbt 1.6 and 1.7 call data tests "tests"
         if: matrix.dbt == '1.6' || matrix.dbt == '1.7'
         working-directory: integration_tests
         run: sed -i 's/data_tests:/tests:/' models/schema.yml
+      - name: dbt 2.0 wants test arguments and source freshness in new places
+        if: matrix.dbt == '2.0'
+        run: python scripts/dbt2_yaml.py integration_tests/models/schema.yml
       - name: Build the integration project and publish
         working-directory: integration_tests
         run: |

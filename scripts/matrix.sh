@@ -6,18 +6,22 @@
 set -u
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 base="${TMPDIR:-/tmp}/duckuments-matrix"
-pairs=("1.6:3.11" "1.7:3.11" "1.8:3.11" "1.9:3.12" "1.10:3.12" "1.11:3.12" "1.12:3.12")
+pairs=("1.6:3.11" "1.7:3.11" "1.8:3.11" "1.9:3.12" "1.10:3.12" "1.11:3.12" "1.12:3.12" "2.0:3.12")
 want=("$@")
 
 run_one() {
   local v="$1" py="$2" root="$base/core-$1"
   rm -rf "$root"; mkdir -p "$root"
   cp -r "$repo" "$root/pkg"
-  rm -rf "$root/pkg/integration_tests/"{target,dbt_packages,logs,package-lock.yml} "$root/pkg/dive" "$root/pkg/assets" "$root/pkg/.git"
-  (cd "$root" && uv venv -q --python "$py" venv && uv pip install -q --python venv/bin/python "dbt-core==$v.*" "dbt-duckdb==$v.*") >"$root/inst.log" 2>&1 \
+  rm -rf "$root/pkg/integration_tests/"{target,dbt_packages,logs,package-lock.yml} "$root/pkg/dive" "$root/pkg/assets" "$root/pkg/.git" "$root/pkg/jaffle-shop"
+  (cd "$root" && uv venv -q --python "$py" venv && if [ "$v" = 2.0 ]; then   # release candidate: pre-releases allowed, adapter has no 2.0 line yet
+      uv pip install -q --prerelease=allow --python venv/bin/python "dbt-core==2.0.*" "dbt-duckdb>=1.12"
+    else
+      uv pip install -q --python venv/bin/python "dbt-core==$v.*" "dbt-duckdb==$v.*"
+    fi) >"$root/inst.log" 2>&1 \
     || { echo "$v FAIL (install, see $root/inst.log)"; return; }
   cd "$root/pkg/integration_tests"
-  case "$v" in 1.6|1.7) sed -i 's/data_tests:/tests:/' models/schema.yml ;; esac   # older dbt calls them "tests"
+  case "$v" in 1.6|1.7) sed -i 's/data_tests:/tests:/' models/schema.yml ;; 2.0) python "$root/pkg/scripts/dbt2_yaml.py" models/schema.yml ;; esac   # older dbt calls them "tests"
   export DBT_SEND_ANONYMOUS_USAGE_STATS=false DUCKUMENTS_DB="$root/t.duckdb" DUCKUMENTS_SHARED="$root/shared.duckdb" PATH="$root/venv/bin:$PATH"
   local fail=""
   dbt deps >deps.log 2>&1                                                        || fail="$fail deps"

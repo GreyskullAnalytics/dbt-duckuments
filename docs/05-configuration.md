@@ -1,0 +1,72 @@
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Configuration
+
+[Home](../README.md) > [Docs](00-index.md) > Configuration
+
+Every setting, many projects in one database, personal or team.
+
+## Configuration reference
+
+Every setting is a dbt var, and every macro argument overrides its var.
+
+| Var | Argument | Default | What it does |
+|---|---|---|---|
+| `duckuments_database` | `database` | `duckuments_<account>` on MotherDuck, else the target database | Database the tables are written to. Point every project at the same one to share it |
+| `duckuments_schema` | `target_schema` | `duckuments` | Schema inside that database |
+| `duckuments_project_name` | `project` | dbt project name | Label shown in the Dive's project dropdown |
+| `duckuments_environment` | `environment` | target name | Label for this publish, for example `dev`, `prod` |
+| `duckuments_include_sql` | `include_sql` | `true` | `false` stores no raw or compiled SQL |
+| `duckuments_create_database` | | `true` | Personal mode only: create the personal database if it is missing |
+| `duckuments_owner` | | none | MotherDuck account that must be connected when publishing (see [teams](06-teams.md)) |
+| `duckuments_row_counts` | `row_counts` | `estimate` | `none`, `estimate` (from DuckDB's catalog, cheap) or `exact` (runs `count(*)` per table) |
+| `duckuments_overview` | | none | Markdown for the Dive's Overview page |
+
+Example, in `dbt_project.yml`:
+
+```yaml
+vars:
+  duckuments_database: docs_hub
+  duckuments_environment: "{{ target.name }}"
+  duckuments_overview: |
+    # Sales analytics
+    Owned by the data team. Start with `fct_orders`.
+  duckuments_row_counts: none
+```
+
+## Many projects, many environments
+
+Point every project at the same database and they all appear in one Dive:
+
+```yaml
+# project A and project B both set
+vars:
+  duckuments_database: docs_hub
+```
+
+- `project_name` separates projects, `environment` separates dev from prod. The Dive shows a dropdown for each.
+- Publishing project A never touches project B's rows.
+- Writing to a database that is not your target works because the macro uses fully qualified names. With a file-based DuckDB target, attach the shared database in `profiles.yml` (tested with a DuckDB file; an `md:` path uses the same mechanism but has not been tested here):
+
+  ```yaml
+  my_project:
+    outputs:
+      dev:
+        type: duckdb
+        path: dev.duckdb
+        attach:
+          - path: shared_docs.duckdb
+            alias: docs_hub
+  ```
+
+- Staging tables are named per invocation, so two publishes do not clash on them. A DuckDB file still allows only one writer at a time.
+
+## Personal or team
+
+- **Personal (the default on MotherDuck).** With nothing configured, `publish` writes to a database called `duckuments_<your-account>`, creating it if the connection allows. Only you own it. It is the quick way to try Duckuments or to work alone. `dbt run-operation duckuments.setup` shows where a publish would write, and changes nothing.
+- **Team.** One shared database owned by a service account, published from CI. See below.
+- **Your Dive.** The Dive is a file with one database path in it, and a Dive cannot read dbt config. `scripts/scaffold.sh` asks personal or team, then writes `duckuments-dive.tsx` with the right path. Import it into MotherDuck yourself. In personal mode the Dive is yours alone; in team mode an admin imports it once and shares it.
+- On a plain DuckDB file there is no account, so Duckuments writes to the target's own database.
+
+---
+Previous: [Publishing](04-publishing.md) | Next: [Using Duckuments across a team](06-teams.md)
+
+<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

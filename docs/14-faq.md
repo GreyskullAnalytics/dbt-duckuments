@@ -1,0 +1,32 @@
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> FAQ
+
+[Home](../README.md) > [Docs](00-index.md) > FAQ
+
+Short answers.
+
+
+**Can I use this without a MotherDuck account?**
+The tables work in any DuckDB, and you can query them there. The Dive needs MotherDuck.
+
+**Does it replace dbt docs?**
+It covers most of what dbt docs shows, and adds multi-project and SQL access. See [the comparison](09-compared-with-dbt-docs.md). Keep dbt docs if you need macro pages.
+
+**Does publishing slow my runs down?**
+A publish runs a handful of queries plus batched inserts. On the test projects (under 20 nodes) it takes well under a second, and the cost grows with node count, so measure it on yours. `duckuments_row_counts: exact` is the setting most likely to be slow, because it counts every table.
+
+**Does it work with DuckLake?**
+Not tested yet. The tables it writes are plain DuckDB tables, so a DuckLake database should work as the destination, but treat that as unverified. Estimated row counts may be empty for DuckLake tables; `exact` counts them.
+
+**What happens when I delete a model?**
+The next publish of that project and environment removes it. Nothing else changes.
+
+**Can I keep history of what the docs looked like?**
+Not yet. Only `run_results` keeps history. Each publish replaces the previous slice.
+
+**Why is the package called `duckuments`?**
+It is a duck, and it is documentation. We did not try very hard.
+
+---
+Previous: [Troubleshooting](13-troubleshooting.md) | Next: [Limitations and roadmap](15-limitations-and-roadmap.md)
+
+<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

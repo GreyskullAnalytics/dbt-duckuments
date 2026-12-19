@@ -2,7 +2,7 @@
 
 ## 0.2.0-beta.1
 
-Beta: tested on DuckDB with dbt 1.6 to 1.12; not yet exercised against MotherDuck in production. The table layout may change before 1.0.
+Beta: tested on DuckDB with dbt 1.6 to 1.12 and the dbt 2.0 release candidate (2.0.0rc15); not yet exercised against MotherDuck in production. The table layout may change before 1.0.
 
 Many projects, one database, and a Dive that reads a lot more of dbt.
 

@@ -1,0 +1,32 @@
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Troubleshooting
+
+[Home](../README.md) > [Docs](00-index.md) > Troubleshooting
+
+Fix common problems.
+
+
+**`duckuments writes to DuckDB or MotherDuck ... target is type ...`**
+Your target is another warehouse. See [Warehouses other than DuckDB](10-other-warehouses.md).
+
+**The Dive says it could not read the Duckuments tables.**
+Check that `path` in `REQUIRED_DATABASES` is the database you published to, that `SCHEMA` matches `duckuments_schema`, and that you have run `publish` at least once.
+
+**The Dive shows "Nothing published yet".**
+The `project` table is empty. Run `dbt run-operation duckuments.publish`.
+
+**Column types are empty or missing.**
+Types come from `duckdb_columns()` for the relation named in the node. If you publish before the models exist, or publish from a different database than the one dbt built in, there is nothing to read, and you get the declared types only. Build first.
+
+**Compiled SQL is empty.**
+`run-operation` does not compile. See [Advanced](04-publishing.md#advanced-compiled-sql-and-run-history).
+
+**`Could not set lock on file`.**
+DuckDB files allow one writer. Close the other process that has the file open, or publish to MotherDuck.
+
+**My model count is higher than I expected.**
+Installed packages are included. Use the package filter on the Explore tab, or `package:my_project` in the lineage selector.
+
+---
+Previous: [Upgrading](12-upgrading.md) | Next: [FAQ](14-faq.md)
+
+<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>

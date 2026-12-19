@@ -1,0 +1,30 @@
+# <img src="../assets/logo.svg" width="40" height="40" align="absmiddle" alt="Duckuments logo"/> Duckuments documentation
+
+[Home](../README.md) > Docs
+
+<p align="center"><a href="../README.md"><img src="../assets/wordmark.svg" width="360" alt="Duckuments: dbt docs, with a quack"/></a></p>
+
+Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and gives you a MotherDuck Dive to browse them. New here? Read [Getting started](01-getting-started.md), then [How it works](02-how-it-works.md).
+
+| Page | Read it to |
+| --- | --- |
+| [Getting started](01-getting-started.md) | From nothing to your first documented project. |
+| [How it works](02-how-it-works.md) | Why Duckuments exists, and what a publish does. |
+| [Requirements and compatibility](03-compatibility.md) | What you need, and which versions are tested. |
+| [Publishing](04-publishing.md) | The publish command, CI, and what each dbt command captures. |
+| [Configuration](05-configuration.md) | Every setting, many projects in one database, personal or team. |
+| [Using Duckuments across a team](06-teams.md) | One owner, one share, one Dive. |
+| [The Dive](07-dive.md) | Set it up, take a tour, use selectors, share it. |
+| [Table reference](08-table-reference.md) | Every table and column Duckuments writes, and handy queries. |
+| [How it compares with dbt docs](09-compared-with-dbt-docs.md) | Feature by feature, including what is missing. |
+| [Warehouses other than DuckDB](10-other-warehouses.md) | Publishing a Snowflake or BigQuery project. |
+| [Privacy and security](11-privacy-and-security.md) | What is stored, and who can see it. |
+| [Upgrading](12-upgrading.md) | Moving between versions. |
+| [Troubleshooting](13-troubleshooting.md) | Fix common problems. |
+| [FAQ](14-faq.md) | Short answers. |
+| [Limitations and roadmap](15-limitations-and-roadmap.md) | What it cannot do yet, and what might come. |
+
+---
+Next: [Getting started](01-getting-started.md)
+
+<sub>Duckuments is a free tool by [Greyskull Analytics](https://www.greyskullanalytics.com). Questions: [support@greyskullanalytics.com](mailto:support@greyskullanalytics.com).</sub>
