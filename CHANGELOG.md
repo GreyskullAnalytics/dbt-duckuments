@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-beta.2
+
+Set up a team pipeline from the package.
+
+Package
+- `dbt run-operation duckuments.deploy_dive` creates or updates the Dive in MotherDuck from the copy that ships in the package, with MotherDuck's Dive SQL functions, and can grant it to your organisation or a role. Like `publish`, it only runs when you run it.
+- `dbt run-operation duckuments.setup_ci` writes the workflow file into your repository, so setting up the pipeline is one command and one secret.
+- A reusable GitHub Actions workflow (`.github/workflows/publish-and-deploy.yml`) publishes, creates the database and share, and deploys the Dive, so a dbt repository needs one short workflow file.
+- Team mode creates the database and its read-only share on the first publish from the service account (the `duckuments_owner` check runs first), via `duckuments_share` and `duckuments_share_role`. No setup SQL needed.
+
 ## 0.2.0-beta.1
 
 Beta: tested on DuckDB with dbt 1.6 to 1.12 and the dbt 2.0 release candidate (2.0.0rc15); a publish to MotherDuck has been run, but the team pipeline has not. The table layout may change before 1.0.

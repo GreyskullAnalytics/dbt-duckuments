@@ -7,13 +7,45 @@ One owner, one share, one Dive.
 
 On MotherDuck only the account that **owns** a database can write to it, and shares are read-only even inside one organisation. If colleagues each publish with their own token, each ends up with their own `duckuments` database, and the Dive shows only one person's projects. Duckuments cannot prevent that on its own, so a team needs one owner:
 
-1. An admin creates a **service account** and, as that account, creates the `duckuments` database (ownership cannot be transferred later).
+1. An admin creates a **service account**. Its first publish creates the `duckuments` database and the read-only share, so nobody has to run setup SQL by hand (ownership cannot be transferred later, which is why the service account must be the one to create it).
 2. Every project publishes from **CI** with that account's token, not from laptops.
-3. Everyone else reads through a **share** granted to the organisation.
-4. The Dive is imported **once** and shared, together with that database.
+3. Everyone else reads through a **share** granted to the organisation (`duckuments_share` and `duckuments_share_role` create and grant it).
+4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) and granted to the organisation, next to that database's share.
 5. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
 
-A template covers all of this: `templates/team-setup/` holds the admin SQL, a profile snippet and a GitHub Actions workflow, and `scripts/scaffold.sh [dbt-project]` copies the workflow into a project. Read `templates/team-setup/README.md` first. This pipeline has not yet been run against a real MotherDuck organisation.
+## Set it up
+
+You need a MotherDuck service account and a GitHub repository with your dbt project.
+
+1. **Create the service account** in MotherDuck and copy its username and token.
+2. **Add the token to GitHub** as a secret called `MOTHERDUCK_TOKEN`, on the repository or on an environment.
+3. **Add the package** to `packages.yml` (pin a release tag) and run `dbt deps`.
+4. **Write the workflow:**
+
+   ```bash
+   mkdir -p .github/workflows
+   dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
+   ```
+
+   It writes `.github/workflows/duckuments-publish.yml`, a short file that calls the reusable workflow in this repository. It never overwrites an existing file unless you pass `overwrite: true`.
+5. **Commit and push to `main`.** From then on every push installs dbt, publishes, creates the database and share on the first run, and creates or updates the Dive.
+
+Options for `setup_ci`:
+
+| Argument | Use it when |
+| --- | --- |
+| `github_environment: <name>` | the token is an environment secret. The branch must be allowed by that environment's rules |
+| `project_dir` and `repo_root` | your dbt project is in a subfolder of the repository |
+| `ref` | you want to pin the reusable workflow to a tag instead of `main` |
+| `overwrite: true` | you want to regenerate the file |
+
+Each further dbt project in your organisation repeats steps 3 to 5 with the same `database` and `owner`. They publish into the same database, each in its own slice, and the same Dive shows all of them.
+
+## By hand instead
+
+`templates/team-setup/` holds the admin SQL, a profile snippet and a workflow you can copy, and `scripts/scaffold.sh [dbt-project]` copies them into a project. Read `templates/team-setup/README.md` first.
+
+This pipeline has not yet been run against a real MotherDuck organisation.
 
 ---
 Previous: [Configuration](05-configuration.md) | Next: [The Dive](07-dive.md)

@@ -16,28 +16,40 @@ Many dbt projects and many environments can publish into **one** shared database
 
 ---
 
-## Quick start
+## Quick start (recommended: publish from CI)
 
-1. Add the package to `packages.yml` and run `dbt deps`:
+A shared setup takes four steps, and CI does the rest: it creates the database, a read-only share and the Dive, then keeps them up to date on every push.
+
+1. **Get a service account token.** In MotherDuck, create a service account and copy its token. Add it to your GitHub repository as a secret called `MOTHERDUCK_TOKEN` (a repository or an environment secret both work).
+2. **Add the package** to `packages.yml` and run `dbt deps`:
 
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.1
+       revision: v0.2.0-beta.2
    ```
 
-2. Run your project as usual, then publish:
+3. **Write the workflow into your repository.** Make sure `.github/workflows` exists, then run (with the service account's username as `owner`):
 
    ```bash
-   dbt build
-   dbt run-operation duckuments.publish --args '{database: duckuments}'
+   dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
    ```
 
-3. In MotherDuck, create a Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx), with `path` in the `REQUIRED_DATABASES` line set to your database (for example `md:duckuments`).
+   If your token is stored on a GitHub environment, add `github_environment: <name>` to the arguments.
+4. **Commit and push to `main`.** The workflow publishes your project, creates the `duckuments` database and share on the first run, and creates or updates the Dive. Open it from MotherDuck and pick your project.
 
-4. Open the Dive and pick your project from the dropdown.
+Details, other projects and the manual route: [Using Duckuments across a team](docs/06-teams.md).
 
-More detail in [Getting started](docs/01-getting-started.md).
+### Just trying it on your own?
+
+Publish into a database of your own, with no CI and nothing shared:
+
+```bash
+dbt build
+dbt run-operation duckuments.publish
+```
+
+Then create the Dive from [`dive/duckuments.tsx`](dive/duckuments.tsx) with `path` in the `REQUIRED_DATABASES` line set to your database. More in [Getting started](docs/01-getting-started.md).
 
 ## The wiki
 

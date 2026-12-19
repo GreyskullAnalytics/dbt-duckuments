@@ -29,10 +29,21 @@
   {% set q = duckuments.duckuments__q %}
   {% set resolved = duckuments.duckuments__resolve(database) %}
   {% set db = resolved['database'] %}
-  {% if resolved['personal'] and (target.path or '').startswith('md:') and var('duckuments_create_database', true) and db != target.database %}
+  {% set on_md = (target.path or '').startswith('md:') %}
+  {# Personal mode, or team mode (duckuments_owner set), creates a missing database. In team mode the owner check runs first, so a
+     person who is not the service account can never create a stray copy. #}
+  {% if var('duckuments_owner', none) %}{% do duckuments.duckuments__check_owner(db) %}{% endif %}
+  {% if (resolved['personal'] or var('duckuments_owner', none)) and on_md and var('duckuments_create_database', true) and db != target.database %}
     {% do run_query('create database if not exists "' ~ db ~ '"') %}
   {% endif %}
   {% do duckuments.duckuments__check_owner(db) %}
+  {# Optional: share the database read-only with the organisation (var duckuments_share = the share's name). Safe to repeat. #}
+  {% if var('duckuments_share', none) and on_md and var('duckuments_owner', none) %}
+    {% do run_query('create share if not exists "' ~ var('duckuments_share') ~ '" from "' ~ db ~ '" (access restricted, visibility discoverable, update automatic)') %}
+    {% if var('duckuments_share_role', none) %}
+      {% do run_query('grant read on share "' ~ var('duckuments_share') ~ '" to role "' ~ var('duckuments_share_role') ~ '"') %}
+    {% endif %}
+  {% endif %}
   {% set pname = project or var('duckuments_project_name', project_name) %}
   {% set env = environment or var('duckuments_environment', target.name) %}
   {% set schema_name = target_schema or var('duckuments_schema', 'dbtdocs') %}
@@ -207,7 +218,7 @@
   {% do duckuments.duckuments__insert(fq ~ '.project', duckuments.duckuments__names(T['project']), [
       '(' ~ [q(pname), q(env), q(dbt_version), q(target.name), q(target.type), q(invocation_id), q(flags.WHICH),
              'cast(' ~ q(run_started_at.strftime('%Y-%m-%d %H:%M:%S')) ~ ' as timestamp)', duckuments.duckuments__b(with_sql),
-             q('0.2.0-beta.1'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
+             q('0.2.0-beta.2'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
 
   {% if var('duckuments_keep_history', true) %}
     {% do duckuments.duckuments__record_history(fq, pname, env) %}

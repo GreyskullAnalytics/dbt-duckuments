@@ -1,0 +1,106 @@
+# Reusable workflow: publish a dbt project to Duckuments on MotherDuck and deploy the Dive, from the repository that calls it.
+# Call it from your dbt repository with a few lines (see templates/team-setup/duckuments-publish.yml).
+#
+# What it does, as the MotherDuck account whose token you pass in:
+#   1. installs dbt-duckdb and your packages (including duckuments)
+#   2. publishes your project; the first run creates the database and its read-only share
+#   3. creates or updates the Dive (duckuments.deploy_dive, from the copy that came with the package)
+name: Publish to Duckuments and deploy the Dive
+
+on:
+  workflow_call:
+    inputs:
+      database:
+        description: MotherDuck database the Duckuments tables live in (created on the first run)
+        type: string
+        required: true
+      owner:
+        description: Username of the MotherDuck account that owns the database, normally a service account. A publish from any other account stops.
+        type: string
+        required: true
+      share:
+        description: Name of the read-only share of the database. Default is the database name plus _share.
+        type: string
+        default: ""
+      share-role:
+        description: MotherDuck role that gets read access to the share (empty means no grant)
+        type: string
+        default: explorer
+      environment:
+        description: Environment label shown in the Dive
+        type: string
+        default: prod
+      project-dir:
+        description: Folder with dbt_project.yml
+        type: string
+        default: "."
+      github-environment:
+        description: Name of the GitHub environment that holds MOTHERDUCK_TOKEN, if the secret is stored on an environment rather than the repository
+        type: string
+        default: ""
+      deploy-dive:
+        description: Create or update the Dive after publishing
+        type: boolean
+        default: true
+      dive-grant:
+        description: Who can open the Dive. organization, none, or a MotherDuck role name
+        type: string
+        default: organization
+      dbt-requirement:
+        description: pip requirement for dbt-duckdb (brings a matching dbt-core)
+        type: string
+        default: "dbt-duckdb>=1.9,<2"
+    secrets:
+      MOTHERDUCK_TOKEN:
+        description: "Read/write token of the account named in owner. Leave it out and use secrets inherit when the secret lives on a GitHub environment."
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duckuments-${{ inputs.database }}   # one publish at a time per database
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.github-environment }}   # empty means no environment
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+      DB: ${{ inputs.database }}
+      OWNER: ${{ inputs.owner }}
+      SHARE: ${{ inputs.share != '' && inputs.share || format('{0}_share', inputs.database) }}
+      SHARE_ROLE: ${{ inputs.share-role }}
+      ENVIRONMENT: ${{ inputs.environment }}
+      DIVE_GRANT: ${{ inputs.dive-grant }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.project-dir }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "${{ inputs.dbt-requirement }}"
+      - name: Profile for the MotherDuck connection
+        run: |
+          mkdir -p "$RUNNER_TEMP/duckuments-profile"
+          python - <<'PY'
+          import os, yaml
+          name = yaml.safe_load(open("dbt_project.yml"))["profile"]
+          profile = {name: {"target": "md", "outputs": {"md": {"type": "duckdb", "path": "md:", "threads": 2}}}}
+          yaml.safe_dump(profile, open(os.environ["RUNNER_TEMP"] + "/duckuments-profile/profiles.yml", "w"))
+          PY
+      - run: dbt deps --profiles-dir "$RUNNER_TEMP/duckuments-profile"
+      - name: Publish (creates the database and share if they do not exist)
+        run: |
+          vars="{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_environment: $ENVIRONMENT"
+          [ -n "$SHARE_ROLE" ] && vars="$vars, duckuments_share_role: $SHARE_ROLE"
+          dbt run-operation duckuments.publish --profiles-dir "$RUNNER_TEMP/duckuments-profile" --vars "$vars}"
+      - name: Create or update the Dive
+        if: inputs.deploy-dive
+        run: >
+          dbt run-operation duckuments.deploy_dive --profiles-dir "$RUNNER_TEMP/duckuments-profile"
+          --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_dive_grant: $DIVE_GRANT}"
