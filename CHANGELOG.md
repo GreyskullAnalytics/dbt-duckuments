@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta.5
+
+Package
+- `setup_ci` takes `add_package: true`, and the reusable workflow a `package-revision` input, to add dbt-duckuments to the project in CI only. For projects that cannot list it in their own `packages.yml`.
+
 ## 0.2.0-beta.4
 
 Package and Dive

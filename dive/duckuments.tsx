@@ -13,7 +13,7 @@ export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:your_database',
 const DB_ALIAS = 'dbt_docs'; // must match the alias above
 const SCHEMA = 'dbtdocs';
 
-const VERSION = '0.2.0-beta.4';
+const VERSION = '0.2.0-beta.5';
 const T = (t: string) => `"${DB_ALIAS}"."${SCHEMA}"."${t}"`;
 const N = (v: unknown): number => (v == null ? 0 : Number(v));
 const S = (v: unknown): string => (v == null ? '' : String(v));

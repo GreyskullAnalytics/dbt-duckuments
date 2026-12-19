@@ -46,6 +46,10 @@ on:
         description: Who can open the Dive. organization, none, or a MotherDuck role name
         type: string
         default: organization
+      package-revision:
+        description: "A dbt-duckuments tag or branch to add to the project in CI only (nothing is committed). Use it when the project cannot list the package in its own packages.yml. Leave empty if packages.yml already has it."
+        type: string
+        default: ""
       dbt-requirement:
         description: pip requirement for dbt-duckdb (brings a matching dbt-core)
         type: string
@@ -93,7 +97,15 @@ jobs:
           profile = {name: {"target": "md", "outputs": {"md": {"type": "duckdb", "path": "md:", "threads": 2}}}}
           yaml.safe_dump(profile, open(os.environ["RUNNER_TEMP"] + "/duckuments-profile/profiles.yml", "w"))
           PY
-      - run: dbt deps --profiles-dir "$RUNNER_TEMP/duckuments-profile"
+      - name: Install dbt packages
+        env:
+          PKG_REV: ${{ inputs.package-revision }}
+        run: |
+          if [ -n "$PKG_REV" ]; then
+            dbt deps --profiles-dir "$RUNNER_TEMP/duckuments-profile" --add-package "https://github.com/GreyskullAnalytics/dbt-duckuments.git@$PKG_REV" --source git
+          else
+            dbt deps --profiles-dir "$RUNNER_TEMP/duckuments-profile"
+          fi
       - name: Publish (creates the database and share if they do not exist)
         run: |
           vars="{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_environment: $ENVIRONMENT"
