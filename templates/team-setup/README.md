@@ -6,10 +6,10 @@ database. Duckuments cannot prevent that by itself, so a team needs one owner.
 
 ## The pattern
 
-1. **One service account owns the database.** An admin creates it and runs `admin_setup.sql` as that account.
+1. **One service account owns the database.** An admin creates the account. The first publish from CI creates the database and the share as that account (`duckuments_create_database`, `duckuments_share`). `admin_setup.sql` does the same by hand, if you would rather run it yourself.
 2. **Publishing happens in CI with that account's token**, never from laptops. `duckuments-publish.yml` does this.
-3. **Everyone else reads through a share.** The SQL grants it to the organisation's `explorer` role.
-4. **One Dive.** An admin imports `dive/duckuments.tsx` once, points `REQUIRED_DATABASES` at the shared database
+3. **Everyone else reads through a share.** It is granted to the organisation's `explorer` role (`duckuments_share_role`).
+4. **One Dive.** `duckuments-publish.yml` creates or updates it on every run (`duckuments.deploy_dive`). By hand instead: an admin imports `dive/duckuments.tsx` once, points `REQUIRED_DATABASES` at the shared database
    and shares it with the organisation. Sharing a Dive does not share its data, so the share in step 3 is needed too.
 5. **A guard.** Set `duckuments_owner` to the service account's username (the scaffold does this). A publish from any other
    account then stops with a clear message instead of creating a second copy.

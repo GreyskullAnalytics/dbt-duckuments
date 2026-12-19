@@ -27,7 +27,8 @@ case "$mode" in
     db="${DUCKUMENTS_DB:-$(ask 'Shared database name' duckuments)}"
     owner="${DUCKUMENTS_OWNER:-$(ask 'MotherDuck username of the service account that owns it' duckuments_svc)}"
     mkdir -p "$dest/.github/workflows"
-    sed -e "s/__OWNER__/$owner/" -e "s/__DB__/$db/" "$here/templates/team-setup/duckuments-publish.yml" > "$dest/.github/workflows/duckuments-publish.yml"
+    ref="${DUCKUMENTS_REF:-main}"   # a tag such as v0.2.0-beta.2 once a release contains the reusable workflow
+    sed -e "s/__OWNER__/$owner/" -e "s/__DB__/$db/" -e "s/__REF__/$ref/" "$here/templates/team-setup/duckuments-publish.yml" > "$dest/.github/workflows/duckuments-publish.yml"
     echo "Wrote $dest/.github/workflows/duckuments-publish.yml"
     ;;
   *) echo "Unknown mode: $mode (use personal or team)" >&2; exit 1 ;;

@@ -1,5 +1,9 @@
-# Copy to .github/workflows/duckuments-publish.yml in each dbt repo.
-# Secret needed: MOTHERDUCK_TOKEN_DUCKUMENTS = a read/write token for the duckuments SERVICE ACCOUNT.
+# Copy to .github/workflows/duckuments-publish.yml in your dbt repository. That is the whole setup.
+# On every push to main it publishes the project to Duckuments on MotherDuck and deploys the Dive. The first run creates the
+# database and its read-only share as the service account, so there is no separate setup step.
+#
+# Needed: a repository secret MOTHERDUCK_TOKEN, a read/write token for the SERVICE ACCOUNT named in `owner`.
+# The service account also needs read access to the databases your models are built in (share each one to it).
 name: Publish dbt docs to Duckuments
 
 on:
@@ -7,25 +11,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: duckuments-publish     # one publish at a time
-  cancel-in-progress: false
-
 jobs:
-  publish:
-    runs-on: ubuntu-latest
-    env:
-      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
-      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN_DUCKUMENTS }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      # pinned below 2.0 on purpose: dbt 2.0 is still a release candidate. Raise it when you have tried 2.0 on your project.
-      - run: pip install "dbt-duckdb>=1.9,<2"   # brings a matching dbt-core
-      - run: dbt deps
-      - name: Publish this project to the shared Duckuments database
-        run: >
-          dbt run-operation duckuments.publish --target docs
-          --vars '{duckuments_database: __DB__, duckuments_owner: __OWNER__, duckuments_environment: prod}'
+  duckuments:
+    uses: GreyskullAnalytics/dbt-duckuments/.github/workflows/publish-and-deploy.yml@__REF__
+    with:
+      database: __DB__
+      owner: __OWNER__
+    secrets:
+      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}

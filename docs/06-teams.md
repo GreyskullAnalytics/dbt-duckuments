@@ -7,13 +7,15 @@ One owner, one share, one Dive.
 
 On MotherDuck only the account that **owns** a database can write to it, and shares are read-only even inside one organisation. If colleagues each publish with their own token, each ends up with their own `duckuments` database, and the Dive shows only one person's projects. Duckuments cannot prevent that on its own, so a team needs one owner:
 
-1. An admin creates a **service account** and, as that account, creates the `duckuments` database (ownership cannot be transferred later).
+1. An admin creates a **service account**. Its first publish creates the `duckuments` database and the read-only share, so nobody has to run setup SQL by hand (ownership cannot be transferred later, which is why the service account must be the one to create it).
 2. Every project publishes from **CI** with that account's token, not from laptops.
-3. Everyone else reads through a **share** granted to the organisation.
-4. The Dive is imported **once** and shared, together with that database.
+3. Everyone else reads through a **share** granted to the organisation (`duckuments_share` and `duckuments_share_role` create and grant it).
+4. The Dive is created or updated by the same pipeline (`dbt run-operation duckuments.deploy_dive`, from the copy that ships in the package) and granted to the organisation, next to that database's share.
 5. Set `duckuments_owner` to the service account's username and a publish from any other account stops with a clear message. Publishing into a share is also refused.
 
-A template covers all of this: `templates/team-setup/` holds the admin SQL, a profile snippet and a GitHub Actions workflow, and `scripts/scaffold.sh [dbt-project]` copies the workflow into a project. Read `templates/team-setup/README.md` first. This pipeline has not yet been run against a real MotherDuck organisation.
+The shortest route is one workflow file in your dbt repository that calls the reusable workflow in this repository (`templates/team-setup/duckuments-publish.yml`): it installs dbt, publishes, creates the database and share on the first run, and deploys the Dive. You add the package, that file, and a `MOTHERDUCK_TOKEN` secret for the service account.
+
+The older, manual template also exists: `templates/team-setup/` holds the admin SQL, a profile snippet and a GitHub Actions workflow, and `scripts/scaffold.sh [dbt-project]` copies the workflow into a project. Read `templates/team-setup/README.md` first. This pipeline has not yet been run against a real MotherDuck organisation.
 
 ---
 Previous: [Configuration](05-configuration.md) | Next: [The Dive](07-dive.md)

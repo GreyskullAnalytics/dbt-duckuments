@@ -7,6 +7,16 @@ Set it up, take a tour, use selectors, share it.
 
 ### Setting it up
 
+**The quick way.** Run this from your dbt project, after `dbt deps`, with the same MotherDuck account that owns the database:
+
+```bash
+dbt run-operation duckuments.deploy_dive --args '{database: duckuments, grant: organization}'
+```
+
+It creates the Dive from the copy that ships in the package (or updates it, if it is already there), points it at your database, and, with `grant: organization`, lets everyone in your organisation open it. Leave `grant` out to keep it to yourself. Re-run it after a package upgrade to get the newer Dive. Sharing a Dive does not share its data, so people also need read access to the database (`duckuments_share` in [Teams](06-teams.md) creates that).
+
+**By hand instead:**
+
 1. Open [`dive/duckuments.tsx`](../dive/duckuments.tsx).
 2. Change the `path` in this line to your database. Keep the alias:
 

@@ -20,6 +20,9 @@ Package
 - `templates/dive-blueprint/` and `scripts/scaffold_blueprint.sh` deploy the Dive with MotherDuck Blueprints. Optional; validated, and planned against a real account, but not deployed from GitHub Actions yet.
 - Personal mode: on MotherDuck, with no database configured, `publish` writes to `duckuments_<account>` (created if missing, switch off with `duckuments_create_database: false`). `duckuments.setup` shows the resolved mode and database without writing.
 - `scripts/scaffold.sh` asks personal or team and writes a Dive file with the right database path.
+- `dbt run-operation duckuments.deploy_dive` creates or updates the Dive in MotherDuck from the copy that ships in the package, with MotherDuck's Dive SQL functions, and can grant it to your organisation or a role. Like `publish`, it only runs when you run it.
+- A reusable GitHub Actions workflow (`.github/workflows/publish-and-deploy.yml`) publishes, creates the database and share, and deploys the Dive, so a dbt repository needs one short workflow file.
+- Team mode creates the database and its read-only share on the first publish from the service account (the `duckuments_owner` check runs first), via `duckuments_share` and `duckuments_share_role`. No setup SQL needed.
 - Team setup: `templates/team-setup/` (admin SQL, profile, GitHub Actions workflow)  New `duckuments_owner` var, and publishing into a MotherDuck share is refused with an explanation.
 - `run_results` now carries `project_name` and `environment`.
 
