@@ -14,7 +14,7 @@
     package_path  where this package is installed   (default dbt_packages/duckuments)
 
   It writes <repo_root>/.github/workflows/duckuments-publish.yml. The folder .github/workflows must exist.
-  Then add a repository secret MOTHERDUCK_TOKEN: a read/write token for the account named as owner. It never runs by itself.
+  Then add a MOTHERDUCK_TOKEN secret (repository or environment): a read/write token for the account named as owner. It never runs by itself.
 #}
 {% macro setup_ci(database, owner, repo_root='.', project_dir='.', ref='main', github_environment='', overwrite=false, package_path='dbt_packages/duckuments') %}
   {% if not execute %}{{ return('') }}{% endif %}
@@ -39,5 +39,5 @@
   {# DuckDB writes the text as it is: no quoting, and the one newline it adds ends the file #}
   {% do run_query("copy (select rtrim(" ~ q(text) ~ ", chr(10)) as c) to " ~ q(dest) ~ " (format csv, header false, quote '', escape '', delimiter '\x01')") %}
   {% do log('duckuments: wrote ' ~ dest, info=true) %}
-  {% do log('duckuments: next, add a repository secret MOTHERDUCK_TOKEN (a read/write token for ' ~ owner ~ '), commit the file, and push.', info=true) %}
+  {% do log('duckuments: next, add a MOTHERDUCK_TOKEN secret (repository or environment) (a read/write token for ' ~ owner ~ '), commit the file, and push.', info=true) %}
 {% endmacro %}

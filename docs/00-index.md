@@ -8,7 +8,7 @@ Duckuments publishes your dbt projects into DuckDB or MotherDuck tables, and giv
 
 | Page | Read it to |
 | --- | --- |
-| [Getting started](01-getting-started.md) | From nothing to your first documented project. |
+| [Getting started](01-getting-started.md) | Set up a team pipeline, or try it on your own. |
 | [How it works](02-how-it-works.md) | Why Duckuments exists, and what a publish does. |
 | [Requirements and compatibility](03-compatibility.md) | What you need, and which versions are tested. |
 | [Publishing](04-publishing.md) | The publish command, CI, and what each dbt command captures. |
