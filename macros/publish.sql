@@ -39,9 +39,12 @@
   {% do duckuments.duckuments__check_owner(db) %}
   {# Optional: share the database read-only with the organisation (var duckuments_share = the share's name). Safe to repeat. #}
   {% if var('duckuments_share', none) and on_md and var('duckuments_owner', none) %}
-    {% do run_query('create share if not exists "' ~ var('duckuments_share') ~ '" from "' ~ db ~ '" (access restricted, visibility discoverable, update automatic)') %}
+    {% set made_share = run_query('create share if not exists "' ~ var('duckuments_share') ~ '" from "' ~ db ~ '" (access restricted, visibility discoverable, update automatic)') %}
     {% if var('duckuments_share_role', none) %}
       {% do run_query('grant read on share "' ~ var('duckuments_share') ~ '" to role "' ~ var('duckuments_share_role') ~ '"') %}
+    {% endif %}
+    {% if made_share.rows | length > 0 %}
+      {% do log("duckuments: to query it yourself, attach the share once: ATTACH '" ~ made_share.columns[0].values()[0] ~ "' AS duckuments;", info=true) %}
     {% endif %}
   {% endif %}
   {% set pname = project or var('duckuments_project_name', project_name) %}
@@ -218,7 +221,7 @@
   {% do duckuments.duckuments__insert(fq ~ '.project', duckuments.duckuments__names(T['project']), [
       '(' ~ [q(pname), q(env), q(dbt_version), q(target.name), q(target.type), q(invocation_id), q(flags.WHICH),
              'cast(' ~ q(run_started_at.strftime('%Y-%m-%d %H:%M:%S')) ~ ' as timestamp)', duckuments.duckuments__b(with_sql),
-             q('0.2.0-beta.7'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
+             q('0.2.0-beta.8'), q(var('duckuments_overview', none))] | join(', ') ~ ')']) %}
 
   {% if var('duckuments_keep_history', true) %}
     {% do duckuments.duckuments__record_history(fq, pname, env) %}

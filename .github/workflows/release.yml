@@ -1,4 +1,4 @@
-# Pushing a tag such as v0.2.0-beta.7 creates a GitHub release. Tags with a hyphen are marked as pre-releases.
+# Pushing a tag such as v0.2.0-beta.8 creates a GitHub release. Tags with a hyphen are marked as pre-releases.
 name: Release
 
 on:

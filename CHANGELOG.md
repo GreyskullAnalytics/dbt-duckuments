@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta.8
+
+Package
+- When `publish` creates or finds the share, it logs the `ATTACH` command for it, so people can query the tables themselves.
+
 ## 0.2.0-beta.7
 
 Package

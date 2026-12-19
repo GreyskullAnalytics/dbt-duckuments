@@ -14,7 +14,7 @@ One service account owns the database, CI publishes, and everyone else reads. Yo
    ```yaml
    packages:
      - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-       revision: v0.2.0-beta.7
+       revision: v0.2.0-beta.8
    ```
 
 3. **Write the workflow into your repository.** The `.github/workflows` folder must exist. Then run:
@@ -61,7 +61,7 @@ Only you can see this copy. When colleagues want it too, move to the team setup 
 ```yaml
 packages:
   - git: "https://github.com/GreyskullAnalytics/dbt-duckuments.git"
-    revision: v0.2.0-beta.7           # a release tag; pin one, do not track main
+    revision: v0.2.0-beta.8           # a release tag; pin one, do not track main
 ```
 
 **From the dbt package hub** (once the package is listed there):
@@ -69,7 +69,7 @@ packages:
 ```yaml
 packages:
   - package: GreyskullAnalytics/duckuments
-    version: [">=0.2.0-beta.7", "<0.3.0"]
+    version: [">=0.2.0-beta.8", "<0.3.0"]
     install-prerelease: true   # needed while the only releases are betas
 ```
 
