@@ -12,7 +12,7 @@
   {% set env = var('duckuments_environment', target.name) %}
   {% set db = var('duckuments_database', target.database) %}
   {% set T = duckuments.duckuments__tables() %}
-  {% set fq = duckuments.duckuments__ensure_tables(db, var('duckuments_schema', 'duckuments')) %}
+  {% set fq = duckuments.duckuments__ensure_tables(db, var('duckuments_schema', 'dbtdocs')) %}
   {% set rows = [] %}
   {% for r in results %}
     {% do rows.append('(' ~ [

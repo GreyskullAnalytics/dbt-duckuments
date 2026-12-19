@@ -20,7 +20,7 @@ dbt run-operation duckuments.publish --args '{database: shared}'
 python ../scripts/check_published.py test.duckdb shared.duckdb
 ```
 
-CI runs the same steps for dbt 1.6 to 1.12. If you change a macro, run it against at least the oldest and newest version.
+CI runs the same steps for dbt 1.6 to 1.12, plus the 2.0 release candidate. If you change a macro, run it against at least the oldest and newest version.
 
 ## Changing the tables
 

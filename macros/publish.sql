@@ -3,7 +3,7 @@
 
   Usage:
     dbt run-operation duckuments.publish
-    dbt run-operation duckuments.publish --args '{database: docs_hub, include_sql: false}'
+    dbt run-operation duckuments.publish --args '{database: duckuments, include_sql: false}'
 
   Reads dbt's own `graph` (no manifest.json or catalog.json to load) and writes nodes, columns, edges,
   tests and project tables. Every row carries project_name and environment, so many projects can write
@@ -12,7 +12,7 @@
 
   Arguments (all optional; each has a matching var, see dbt_project.yml):
     database       database to write to                (var duckuments_database; default: a personal duckuments_<account> database on MotherDuck, else the target database)
-    target_schema  schema to write to                  (var duckuments_schema, default: duckuments)
+    target_schema  schema to write to                  (var duckuments_schema, default: dbtdocs)
     project        project label                       (var duckuments_project_name, default: dbt project name)
     environment    environment label                   (var duckuments_environment, default: target name)
     include_sql    false strips raw and compiled SQL   (var duckuments_include_sql, default: true)
@@ -35,7 +35,7 @@
   {% do duckuments.duckuments__check_owner(db) %}
   {% set pname = project or var('duckuments_project_name', project_name) %}
   {% set env = environment or var('duckuments_environment', target.name) %}
-  {% set schema_name = target_schema or var('duckuments_schema', 'duckuments') %}
+  {% set schema_name = target_schema or var('duckuments_schema', 'dbtdocs') %}
   {% set with_sql = include_sql if include_sql is not none else var('duckuments_include_sql', true) %}
   {% set count_mode = row_counts or var('duckuments_row_counts', 'estimate') %}
   {% set sfx = invocation_id | replace('-', '_') %}
@@ -131,7 +131,7 @@
   {% endif %}
 
   {% for tname in ['nodes', 'columns', 'edges', 'tests', 'project'] %}
-    {% do run_query('delete from ' ~ fq ~ '.' ~ tname ~ ' where (' ~ key ~ ') or project_name is null or environment is null') %}
+    {% do run_query('delete from ' ~ fq ~ '.' ~ tname ~ ' where (' ~ key ~ ')') %}
   {% endfor %}
 
   {% do duckuments.duckuments__insert(fq ~ '.nodes', n_cols, node_rows) %}

@@ -34,7 +34,7 @@
     {% set owner = var('duckuments_owner', none) %}
     {% do log('duckuments setup', info=true) %}
     {% do log('  mode:      ' ~ r['mode'] ~ (' (private to you unless you share it; a team should use team mode)' if r['personal'] else ''), info=true) %}
-    {% do log('  database:  ' ~ r['database'] ~ '   schema: ' ~ var('duckuments_schema', 'duckuments'), info=true) %}
+    {% do log('  database:  ' ~ r['database'] ~ '   schema: ' ~ var('duckuments_schema', 'dbtdocs'), info=true) %}
     {% do log('  account:   ' ~ r['user'], info=true) %}
     {% if owner %}
       {% do log('  owner:     ' ~ owner ~ (' (matches)' if owner == r['user'] else '  <-- DOES NOT MATCH, publish will stop'), info=true) %}

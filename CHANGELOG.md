@@ -2,13 +2,13 @@
 
 ## 0.2.0-beta.1
 
-Beta: tested on DuckDB with dbt 1.6 to 1.12; not yet exercised against MotherDuck in production. The table layout may change before 1.0.
+Beta: tested on DuckDB with dbt 1.6 to 1.12 and the dbt 2.0 release candidate (2.0.0rc15); not yet exercised against MotherDuck in production. The table layout may change before 1.0.
 
 Many projects, one database, and a Dive that reads a lot more of dbt.
 
 Package
 - Every table now carries `project_name` and `environment`, so any number of dbt projects (and environments) can publish to one shared database. Each publish replaces only its own slice.
-- Tables are created if missing, and missing columns are added on upgrade. Tables from 0.1.0 are migrated in place.
+- Tables are created if missing, and missing columns are added on upgrade.
 - New `database` argument and `duckuments_database` var: write to a database other than the target.
 - Publishing stays a single explicit command, `dbt run-operation duckuments.publish`. There is deliberately no automatic hook, so nobody publishes by accident.
 - `publish` accepts an optional `results` argument (from your own `on-run-end`) to capture compiled SQL, and `store_run_results(results)` appends run history. Both are for advanced use and off unless you wire them up.
@@ -24,7 +24,3 @@ Dive
 - Overview page, project and database trees, search across names, descriptions, columns, tags and SQL.
 - Lineage takes dbt selectors (`+model`, `2+model+1`, `tag:`, `package:`, `resource_type:` and more), exclusions and resource type filters.
 - Model page: details, Markdown descriptions, freshness, tests with configuration, meta and config, source and compiled code.
-
-## 0.1.0
-
-First version: `publish` run-operation and a single-project Dive.
