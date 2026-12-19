@@ -19,7 +19,7 @@ You need a MotherDuck service account and a GitHub repository with your dbt proj
 
 1. **Create the service account** in MotherDuck and copy its username and token.
 2. **Add the token to GitHub** as a secret called `MOTHERDUCK_TOKEN`, on the repository or on an environment.
-3. **Add the package** to `packages.yml` (use `revision: main` until the next beta is tagged) and run `dbt deps`.
+3. **Add the package** to `packages.yml` (pin a release tag) and run `dbt deps`.
 4. **Write the workflow:**
 
    ```bash
