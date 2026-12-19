@@ -19,7 +19,7 @@ The shortest route needs only the package and one command. It writes a short wor
 dbt run-operation duckuments.setup_ci --args '{database: duckuments, owner: duckuments_svc}'
 ```
 
-Commit that file and add a `MOTHERDUCK_TOKEN` repository secret for the service account. From then on every push to `main` installs dbt, publishes, creates the database and share on the first run, and creates or updates the Dive. If your dbt project is in a subfolder, add `repo_root` and `project_dir` (see the macro's header in `macros/setup_ci.sql`). The `.github/workflows` folder must exist; the command never overwrites a file unless you pass `overwrite: true`.
+Commit that file and add a `MOTHERDUCK_TOKEN` secret for the service account. If you keep it on a GitHub environment rather than the repository, add `github_environment: <name>` to the command. From then on every push to `main` installs dbt, publishes, creates the database and share on the first run, and creates or updates the Dive. If your dbt project is in a subfolder, add `repo_root` and `project_dir` (see the macro's header in `macros/setup_ci.sql`). The `.github/workflows` folder must exist; the command never overwrites a file unless you pass `overwrite: true`.
 
 The older, manual template also exists: `templates/team-setup/` holds the admin SQL, a profile snippet and a GitHub Actions workflow, and `scripts/scaffold.sh [dbt-project]` copies the workflow into a project. Read `templates/team-setup/README.md` first. This pipeline has not yet been run against a real MotherDuck organisation.
 

@@ -34,6 +34,10 @@ on:
         description: Folder with dbt_project.yml
         type: string
         default: "."
+      github-environment:
+        description: Name of the GitHub environment that holds MOTHERDUCK_TOKEN, if the secret is stored on an environment rather than the repository
+        type: string
+        default: ""
       deploy-dive:
         description: Create or update the Dive after publishing
         type: boolean
@@ -48,8 +52,8 @@ on:
         default: "dbt-duckdb>=1.9,<2"
     secrets:
       MOTHERDUCK_TOKEN:
-        description: Read/write token of the account named in `owner`
-        required: true
+        description: "Read/write token of the account named in owner. Leave it out and use secrets inherit when the secret lives on a GitHub environment."
+        required: false
 
 permissions:
   contents: read
@@ -61,6 +65,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: ${{ inputs.github-environment }}   # empty means no environment
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
       MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}

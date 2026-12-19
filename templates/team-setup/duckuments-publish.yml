@@ -2,7 +2,7 @@
 # On every push to main it publishes the project to Duckuments on MotherDuck and deploys the Dive. The first run creates the
 # database and its read-only share as the service account, so there is no separate setup step.
 #
-# Needed: a repository secret MOTHERDUCK_TOKEN, a read/write token for the SERVICE ACCOUNT named in `owner`.
+# Needed: a secret MOTHERDUCK_TOKEN (repository level, or on the GitHub environment named below), a read/write token for the SERVICE ACCOUNT named in `owner`.
 # The service account also needs read access to the databases your models are built in (share each one to it).
 name: Publish dbt docs to Duckuments
 
@@ -18,5 +18,5 @@ jobs:
       database: __DB__
       owner: __OWNER__
       project-dir: __PROJECT_DIR__
-    secrets:
-      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+      github-environment: "__GH_ENV__"   # the GitHub environment that holds MOTHERDUCK_TOKEN; leave empty if it is a repository secret
+    secrets: inherit
