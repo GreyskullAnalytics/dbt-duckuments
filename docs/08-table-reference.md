@@ -7,6 +7,8 @@ Every table and column dbt-duckuments writes, and handy queries.
 
 All tables live in `<database>.<schema>` (default schema `dbtdocs`). The first two columns of every table are `project_name` and `environment`, and they are always the key to filter by.
 
+If the tables are in a share, attach it first so you can query it: see [Querying the tables yourself](07-dive.md#sharing-it).
+
 ### `nodes`
 
 One row per model, seed, snapshot, analysis, source, exposure, semantic model, metric, saved query and unit test. Semantic models, metrics, saved queries and unit tests have no relation, columns or SQL of their own; their definition is in `details_json`.
