@@ -36,6 +36,7 @@ Options for `setup_ci`:
 | --- | --- |
 | `trigger: release` | you want it to run only when a GitHub release is published, not on every push to `main`. You can always start it by hand too |
 | `add_package: true` | the project cannot list dbt-duckuments in its own `packages.yml` (for example it is bundled into something else). CI adds the package for the run only, at the version in `ref`, and nothing is committed |
+| `target_database: <db>` and `dbt_vars: '<name>: <value>'` | your project builds into a database or reads from places chosen by a profile or vars. The pipeline uses its own connection, so tell it which database your models are in (for example `prod_300_oriel`) and set the vars that point at production (for example `cleansed_database: prod_200_cleansed`). Without them the published models and sources can come from the wrong database |
 | `github_environment: <name>` | the token is an environment secret. The branch must be allowed by that environment's rules |
 | `project_dir` and `repo_root` | your dbt project is in a subfolder of the repository |
 | `ref` | you want to pin the reusable workflow to a tag instead of `main` |

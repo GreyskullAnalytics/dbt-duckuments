@@ -20,6 +20,9 @@ Seen when a Dive owned by a service account reads a share. Choose **Proceed anyw
 **I cannot see the database in my navigation pane.**
 Shares are not attached for you. Attach it once with `ATTACH 'md:_share/<name>/<uuid>' AS duckuments;` (the URL is in `md_information_schema.shared_with_me`). See [Querying the tables yourself](07-dive.md#sharing-it).
 
+**The lineage or databases shown are the wrong environment (for example dev instead of prod).**
+The pipeline builds its own profile, so it does not see your project's profile or environment variables. Set `target_database` and `dbt_vars` in `setup_ci` (inputs `target-database` and `dbt-vars` in the workflow) to the production database and the vars your project uses, then run it again.
+
 **The CI workflow does not run, or waits for approval.**
 If the token is an environment secret, the environment's rules must allow the branch or tag the run uses. A release uses the release tag.
 

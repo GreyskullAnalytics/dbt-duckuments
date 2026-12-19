@@ -46,6 +46,14 @@ on:
         description: "Who can open the Dive: organization, none, or a MotherDuck role name. Empty means the same role as share-role, so the Dive and its share reach the same people (MotherDuck warns about unshared databases when they differ)."
         type: string
         default: ""
+      target-database:
+        description: "The database your models are built in, for example prod_300_oriel. It becomes the dbt target's database, so published models and column types come from there rather than the service account's default database."
+        type: string
+        default: ""
+      dbt-vars:
+        description: "Extra dbt vars for the project, as the inside of a YAML mapping, for example cleansed_database: prod_200_cleansed. Use them for the vars your project needs to point at production."
+        type: string
+        default: ""
       package-revision:
         description: "A dbt-duckuments tag or branch to add to the project in CI only (nothing is committed). Use it when the project cannot list the package in its own packages.yml. Leave empty if packages.yml already has it."
         type: string
@@ -78,6 +86,8 @@ jobs:
       SHARE: ${{ inputs.share != '' && inputs.share || format('{0}_share', inputs.database) }}
       SHARE_ROLE: ${{ inputs.share-role }}
       ENVIRONMENT: ${{ inputs.environment }}
+      TARGET_DB: ${{ inputs.target-database }}
+      DBT_VARS: ${{ inputs.dbt-vars }}
       DIVE_GRANT: ${{ inputs.dive-grant != '' && inputs.dive-grant || inputs.share-role }}
     defaults:
       run:
@@ -94,7 +104,7 @@ jobs:
           python - <<'PY'
           import os, yaml
           name = yaml.safe_load(open("dbt_project.yml"))["profile"]
-          profile = {name: {"target": "md", "outputs": {"md": {"type": "duckdb", "path": "md:", "threads": 2}}}}
+          profile = {name: {"target": "md", "outputs": {"md": {"type": "duckdb", "path": "md:" + os.environ.get("TARGET_DB", ""), "threads": 2}}}}
           yaml.safe_dump(profile, open(os.environ["RUNNER_TEMP"] + "/duckuments-profile/profiles.yml", "w"))
           PY
       - name: Install dbt packages
@@ -110,9 +120,10 @@ jobs:
         run: |
           vars="{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_environment: $ENVIRONMENT"
           [ -n "$SHARE_ROLE" ] && vars="$vars, duckuments_share_role: $SHARE_ROLE"
+          [ -n "$DBT_VARS" ] && vars="$vars, $DBT_VARS"
           dbt run-operation duckuments.publish --profiles-dir "$RUNNER_TEMP/duckuments-profile" --vars "$vars}"
       - name: Create or update the Dive
         if: inputs.deploy-dive
         run: >
           dbt run-operation duckuments.deploy_dive --profiles-dir "$RUNNER_TEMP/duckuments-profile"
-          --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_dive_grant: $DIVE_GRANT}"
+          --vars "{duckuments_database: $DB, duckuments_owner: $OWNER, duckuments_share: $SHARE, duckuments_dive_grant: $DIVE_GRANT${DBT_VARS:+, $DBT_VARS}}"
