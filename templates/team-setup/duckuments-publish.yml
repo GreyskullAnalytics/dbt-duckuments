@@ -18,5 +18,6 @@ jobs:
       database: __DB__
       owner: __OWNER__
       project-dir: __PROJECT_DIR__
+      package-revision: "__PKG_REV__"   # adds dbt-duckuments in CI only; leave empty if your packages.yml already lists it
       github-environment: "__GH_ENV__"   # the GitHub environment that holds MOTHERDUCK_TOKEN; leave empty if it is a repository secret
     secrets: inherit
