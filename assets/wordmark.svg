@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -32 770 170" width="770" height="170" role="img" aria-label="Duckuments: dbt docs, with a quack">
+  <defs>
+    <!-- merges the outline into one smooth block, like a sticker (same trick as the Gander wordmark) -->
+    <filter id="blob" filterUnits="userSpaceOnUse" x="-16" y="-32" width="770" height="170" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.5"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.412  0 0 0 0 0.290  0 0 0 24 -9"/>
+    </filter>
+  </defs>
+  <g filter="url(#blob)" fill="#FF694A" stroke="#FF694A" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-width="33"><path d="M96 50 A21 21 0 1 1 138 50 A21 21 0 1 1 96 50 Z"/><path d="M138 -4 L138 71"/><path d="M159 29 L159 50 C159 79 201 79 201 50"/><path d="M201 29 L201 71"/><path d="M257.85 35.15 A21 21 0 1 0 257.85 64.85"/><path d="M285 -4 L285 71"/><path d="M307 29 L285 54"/><path d="M292 47 L308 71"/><path d="M 335.0 29 L 335.0 50 C 335.0 79 377.0 79 377.0 50"/><path d="M 377.0 29 L 377.0 71"/><path d="M 398.0 29 L 398.0 71"/><path d="M 398.0 50 C 398.0 20 440.0 20 440.0 50 L 440.0 71"/><path d="M 440.0 50 C 440.0 20 482.0 20 482.0 50 L 482.0 71"/><path d="M 503.0 50 H 545.0 A 21 21 0 1 0 534.5 68.2"/><path d="M 566.0 29 L 566.0 71"/><path d="M 566.0 50 C 566.0 20 608.0 20 608.0 50 L 608.0 71"/><path d="M 650.0 8 V 54 C 650.0 66 656.0 71 669.0 71"/><path d="M 633.0 29 H 667.0"/><path d="M 732.0 37 C 726.0 26 694.0 26 694.0 40 C 694.0 55 734.0 46 734.0 60 C 734.0 75 700.0 75 692.0 63"/></g>
+    <g transform="translate(-14.5 -20) scale(0.85)" stroke-width="20"><circle cx="64" cy="40" r="19"/><path d="M48 34 L29 40 Q26 42 29 44 L48 48 Z"/><path d="M28 50 H80 L100 70 V114 H28 Z"/></g>
+  </g>
+  <g fill="none" stroke="#F4EFEA" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M96 50 A21 21 0 1 1 138 50 A21 21 0 1 1 96 50 Z"/><path d="M138 -4 L138 71"/><path d="M159 29 L159 50 C159 79 201 79 201 50"/><path d="M201 29 L201 71"/><path d="M257.85 35.15 A21 21 0 1 0 257.85 64.85"/><path d="M285 -4 L285 71"/><path d="M307 29 L285 54"/><path d="M292 47 L308 71"/><path d="M 335.0 29 L 335.0 50 C 335.0 79 377.0 79 377.0 50"/><path d="M 377.0 29 L 377.0 71"/><path d="M 398.0 29 L 398.0 71"/><path d="M 398.0 50 C 398.0 20 440.0 20 440.0 50 L 440.0 71"/><path d="M 440.0 50 C 440.0 20 482.0 20 482.0 50 L 482.0 71"/><path d="M 503.0 50 H 545.0 A 21 21 0 1 0 534.5 68.2"/><path d="M 566.0 29 L 566.0 71"/><path d="M 566.0 50 C 566.0 20 608.0 20 608.0 50 L 608.0 71"/><path d="M 650.0 8 V 54 C 650.0 66 656.0 71 669.0 71"/><path d="M 633.0 29 H 667.0"/><path d="M 732.0 37 C 726.0 26 694.0 26 694.0 40 C 694.0 55 734.0 46 734.0 60 C 734.0 75 700.0 75 692.0 63"/></g>
+  <g transform="translate(-14.5 -20) scale(0.85)">
+<circle cx="64" cy="40" r="19" fill="#FFD84D" stroke="#383838" stroke-width="3"/>
+<path d="M48 34 L29 40 Q26 42 29 44 L48 48 Z" fill="#FF9538" stroke="#383838" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="68" cy="33" r="3.8" fill="#383838"/><circle cx="67" cy="32" r="1.3" fill="#F4EFEA"/>
+<path d="M28 50 H80 L100 70 V114 H28 Z" fill="#F4EFEA" stroke="#383838" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 50 V70 H100" fill="#d9d2ca" stroke="#383838" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 84 H88 M40 96 H88 M40 107 H66" stroke="#26B5A9" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="96" y="122" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#8a8496">dbt docs, with a quack</text>
+</svg>
