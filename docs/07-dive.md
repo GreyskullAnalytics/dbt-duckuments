@@ -10,10 +10,10 @@ Set it up, take a tour, use selectors, share it.
 **The quick way.** Run this from your dbt project, after `dbt deps`, with the same MotherDuck account that owns the database:
 
 ```bash
-dbt run-operation duckuments.deploy_dive --args '{database: duckuments, grant: organization}'
+dbt run-operation duckuments.deploy_dive --args '{database: duckuments, grant: explorer}'
 ```
 
-It creates the Dive from the copy that ships in the package (or updates it, if it is already there) and marks it `ready` (`status: draft` leaves it as a draft). With `duckuments_share` set it points the Dive at that share, which is what lets other people open it; otherwise it reads the database itself, which only its owner can open. With `grant: organization`, everyone in your organisation can open it. Leave `grant` out to keep it to yourself. Re-run it after a package upgrade to get the newer Dive. Sharing a Dive does not share its data, so people also need read access to the database (`duckuments_share` in [Teams](06-teams.md) creates that).
+It creates the Dive from the copy that ships in the package (or updates it, if it is already there) and marks it `ready` (`status: draft` leaves it as a draft). With `duckuments_share` set it points the Dive at that share, which is what lets other people open it; otherwise it reads the database itself, which only its owner can open. With `grant: explorer` (a role, ideally the one your share is granted to), everyone with that role can open it. `grant: organization` also works, but MotherDuck then warns "Unshared databases" unless the share is organisation-wide too. Leave `grant` out to keep it to yourself. Re-run it after a package upgrade to get the newer Dive. Sharing a Dive does not share its data, so people also need read access to the database (`duckuments_share` in [Teams](06-teams.md) creates that).
 
 **By hand instead:**
 

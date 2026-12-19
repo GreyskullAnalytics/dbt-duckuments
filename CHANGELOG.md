@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-beta.7
+
+Package
+- The reusable workflow grants the Dive to the same role as the share (`share-role`, default `explorer`) unless `dive-grant` says otherwise. MotherDuck warns "Unshared databases" when a Dive is granted to the whole organization but its share only to a role.
+- `deploy_dive` removes an earlier organisation-wide grant when it grants a role.
+
 ## 0.2.0-beta.6
 
 Package

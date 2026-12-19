@@ -43,9 +43,9 @@ on:
         type: boolean
         default: true
       dive-grant:
-        description: Who can open the Dive. organization, none, or a MotherDuck role name
+        description: "Who can open the Dive: organization, none, or a MotherDuck role name. Empty means the same role as share-role, so the Dive and its share reach the same people (MotherDuck warns about unshared databases when they differ)."
         type: string
-        default: organization
+        default: ""
       package-revision:
         description: "A dbt-duckuments tag or branch to add to the project in CI only (nothing is committed). Use it when the project cannot list the package in its own packages.yml. Leave empty if packages.yml already has it."
         type: string
@@ -78,7 +78,7 @@ jobs:
       SHARE: ${{ inputs.share != '' && inputs.share || format('{0}_share', inputs.database) }}
       SHARE_ROLE: ${{ inputs.share-role }}
       ENVIRONMENT: ${{ inputs.environment }}
-      DIVE_GRANT: ${{ inputs.dive-grant }}
+      DIVE_GRANT: ${{ inputs.dive-grant != '' && inputs.dive-grant || inputs.share-role }}
     defaults:
       run:
         working-directory: ${{ inputs.project-dir }}
