@@ -7,11 +7,11 @@ import * as d3 from 'd3';
 //
 // SETUP: change the `path` in REQUIRED_DATABASES below to the database your dbt projects publish
 // to (for example 'md:duckuments'). Keep the alias, which the queries use. SCHEMA is the schema the
-// duckuments dbt package writes to (var duckuments_schema, default "duckuments").
+// duckuments dbt package writes to (var duckuments_schema, default "dbtdocs").
 // ---------------------------------------------------------------------------------------------
 export const REQUIRED_DATABASES = [{ type: 'database', path: 'md:your_database', alias: 'dbt_docs' }];
 const DB_ALIAS = 'dbt_docs'; // must match the alias above
-const SCHEMA = 'duckuments';
+const SCHEMA = 'dbtdocs';
 
 const VERSION = '0.2.0-beta.1';
 const T = (t: string) => `"${DB_ALIAS}"."${SCHEMA}"."${t}"`;

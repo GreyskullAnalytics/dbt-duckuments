@@ -19,7 +19,7 @@ Duckuments turns the documentation into tables, so all of that becomes ordinary 
 ```
 dbt project A ─┐
 dbt project B ─┼─ dbt run-operation duckuments.publish ─▶ ┌─────────────────────────────────────┐    ┌───────────────┐
-dbt project C ─┘   reads dbt's own `graph`                │ duckuments.duckuments.*             │ ─▶ │ Duckuments    │
+dbt project C ─┘   reads dbt's own `graph`                │ duckuments.dbtdocs.*                │ ─▶ │ Duckuments    │
                    no manifest.json to load              │ nodes · columns · edges · tests     │    │ Dive          │
                                                          │ project · run_results               │    │ (project and  │
                                                          └─────────────────────────────────────┘    │ environment   │

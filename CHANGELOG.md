@@ -7,6 +7,8 @@ Beta: tested on DuckDB with dbt 1.6 to 1.12 and the dbt 2.0 release candidate (2
 Many projects, one database, and a Dive that reads a lot more of dbt.
 
 Package
+- Default schema is `dbtdocs` (was `duckuments`), so queries read `duckuments.dbtdocs.nodes` and a database called `duckuments` no longer has a schema of the same name. Set `duckuments_schema` to keep another name.
+- `require-dbt-version` is now `>=1.6.0,<3.0.0`. The old `<2.0.0` bound only let the 2.0 release candidates through because pre-releases sort below the final release.
 - Every table now carries `project_name` and `environment`, so any number of dbt projects (and environments) can publish to one shared database. Each publish replaces only its own slice.
 - Tables are created if missing, and missing columns are added on upgrade. Tables from 0.1.0 are migrated in place.
 - New `database` argument and `duckuments_database` var: write to a database other than the target.

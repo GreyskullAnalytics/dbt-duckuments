@@ -5,7 +5,7 @@
 Every table and column Duckuments writes, and handy queries.
 
 
-All tables live in `<database>.<schema>` (default schema `duckuments`). The first two columns of every table are `project_name` and `environment`, and they are always the key to filter by.
+All tables live in `<database>.<schema>` (default schema `dbtdocs`). The first two columns of every table are `project_name` and `environment`, and they are always the key to filter by.
 
 ### `nodes`
 
@@ -77,14 +77,14 @@ Appended, never replaced: `invocation_id`, `run_at`, `unique_id`, `status`, `exe
 ```sql
 -- Models with no tests
 select n.project_name, n.name
-from duckuments.duckuments.nodes n
-left join duckuments.duckuments.tests t
+from duckuments.dbtdocs.nodes n
+left join duckuments.dbtdocs.tests t
   on t.node_id = n.unique_id and t.project_name = n.project_name and t.environment = n.environment
 where n.resource_type = 'model' and t.node_id is null;
 
 -- Undocumented columns, worst offenders first
 select project_name, unique_id, count(*) as undocumented
-from duckuments.duckuments.columns
+from duckuments.dbtdocs.columns
 where not has_description
 group by all
 order by undocumented desc

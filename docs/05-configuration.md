@@ -11,7 +11,7 @@ Every setting is a dbt var, and every macro argument overrides its var.
 | Var | Argument | Default | What it does |
 |---|---|---|---|
 | `duckuments_database` | `database` | `duckuments_<account>` on MotherDuck, else the target database | Database the tables are written to. Point every project at the same one to share it |
-| `duckuments_schema` | `target_schema` | `duckuments` | Schema inside that database |
+| `duckuments_schema` | `target_schema` | `dbtdocs` | Schema inside that database |
 | `duckuments_project_name` | `project` | dbt project name | Label shown in the Dive's project dropdown |
 | `duckuments_environment` | `environment` | target name | Label for this publish, for example `dev`, `prod` |
 | `duckuments_include_sql` | `include_sql` | `true` | `false` stores no raw or compiled SQL |

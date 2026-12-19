@@ -1,19 +1,19 @@
 name: duckuments
 version: "0.2.0-beta.1"
 config-version: 2
-require-dbt-version: [">=1.6.0", "<2.0.0"]
+require-dbt-version: [">=1.6.0", "<3.0.0"]
 macro-paths: ["macros"]
 
 # All optional. Override from your own dbt_project.yml, for example:
 #   vars:
 #     duckuments_database: duckuments        # shared database that every project writes to (default: target database)
-#     duckuments_schema: duckuments        # schema inside that database
+#     duckuments_schema: dbtdocs           # schema inside that database
 #     duckuments_environment: prod         # label for this publish (default: target name)
 #     duckuments_include_sql: true         # false strips raw and compiled SQL
 #     duckuments_row_counts: estimate      # none | estimate | exact
 #     duckuments_owner: duckuments_svc      # MotherDuck account that must be connected when publishing
 #     duckuments_overview: "Markdown shown on the Overview page"
 vars:
-  duckuments_schema: duckuments
+  duckuments_schema: dbtdocs
   duckuments_include_sql: true
   duckuments_row_counts: estimate
