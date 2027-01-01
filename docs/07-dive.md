@@ -2,7 +2,7 @@
 
 [Home](../README.md) > [Docs](00-index.md) > The Dive
 
-Set it up, take a tour, use selectors, share it.
+Set it up, take a tour, use selectors, share it, remix it.
 
 
 ### Setting it up
@@ -129,6 +129,18 @@ SELECT * FROM duckuments.dbtdocs.nodes LIMIT 10;
 ```
 
 In the MotherDuck app it is also listed under Settings, Data, Shares, in "Shared with me". The attachment is saved in your workspace, so you do this once. The share is read-only.
+
+### Remix it with your own brand
+
+The Dive is yours to restyle. In MotherDuck, open its menu and choose **Remix this Dive…**, then describe what you want, for example:
+
+> Restyle this Dive with our brand guidelines: primary colour #0B3D91, accent #F2A900, Inter for headings and body, rounded corners, and our name in the header and footer instead of dbt-duckuments. Keep every query, tab and filter as it is.
+
+Paste your actual brand guidelines in if you have them. An agent saves the result as a new Dive and leaves the original alone. The same dialog can hand the prompt to Claude or ChatGPT instead. See MotherDuck's [Dives guide](https://motherduck.com/docs/key-tasks/dives/).
+
+- The remix starts private. Share it from its Share dialog. Viewers still need access to the data it reads (see [Sharing it](#sharing-it)).
+- Give it its own title. `deploy_dive` finds its Dive by title, so a remix with the same title, owned by the deploying account, could be overwritten.
+- A remix does not pick up package upgrades. After one, remix the new Dive with the same prompt.
 
 ---
 Previous: [Using dbt-duckuments across a team](06-teams.md) | Next: [Table reference](08-table-reference.md)
