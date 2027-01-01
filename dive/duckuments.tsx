@@ -89,8 +89,8 @@ function Logo({ size }: { size: number }) {
 			<circle cx="60" cy="40" r="19" fill={YELLOW} stroke="#383838" strokeWidth="3" />
 			<path d="M44 34 L25 40 Q22 42 25 44 L44 48 Z" fill={ORANGE} stroke="#383838" strokeWidth="3" strokeLinejoin="round" />
 			<circle cx="64" cy="33" r="3.8" fill="#383838" />
-			<circle cx="63" cy="32" r="1.3" fill="#F4EFEA" />
-			<path d="M28 50 H80 L100 70 V114 H28 Z" fill="#F4EFEA" stroke="#383838" strokeWidth="3" strokeLinejoin="round" />
+			<circle cx="63" cy="32" r="1.3" fill="#FFFFFF" />
+			<path d="M28 50 H80 L100 70 V114 H28 Z" fill="#FFFFFF" stroke="#383838" strokeWidth="3" strokeLinejoin="round" />
 			<path d="M80 50 V70 H100" fill="#d9d2ca" stroke="#383838" strokeWidth="3" strokeLinejoin="round" />
 			<path d="M40 84 H88 M40 96 H88 M40 107 H66" stroke={TEAL} strokeWidth="5" strokeLinecap="round" fill="none" />
 		</svg>
