@@ -1,0 +1,61 @@
+version: 2
+models:
+  - name: stg_orders
+    description: Orders with types tidied.
+    columns:
+      - name: order_id
+        description: Order key.
+        data_tests: [unique, not_null]
+  - name: stg_customers
+    description: Customers with types tidied.
+  - name: fct_orders
+    description: |
+      One row per order, with the customer's country.
+
+      - Grain: **order**
+      - Built from `stg_orders` and `stg_customers`
+
+      | Column | Meaning |
+      |---|---|
+      | amount | Order value in GBP |
+    config:
+      tags: [finance, core]
+      meta: {owner: analytics, tier: gold}
+    columns:
+      - name: order_id
+        description: Order key.
+        data_tests:
+          - unique
+          - relationships: {to: ref('stg_orders'), field: order_id}
+      - name: amount
+        description: Order value in GBP.
+  - name: dim_customer
+    description: One row per customer.
+    columns:
+      - name: customer_id
+        description: Customer key.
+        data_tests: [unique, not_null]
+exposures:
+  - name: sales_dashboard
+    type: dashboard
+    owner: {name: Data team, email: data@example.com}
+    maturity: high
+    url: https://example.com/dashboards/sales
+    description: Weekly sales dashboard.
+    depends_on: [ref('fct_orders'), ref('dim_customer')]
+sources:
+  - name: raw_data
+    schema: main
+    description: Raw order feed.
+    loader: csv upload
+    tables:
+      - name: orders
+        identifier: raw_orders
+        description: Orders as loaded.
+        loaded_at_field: ordered_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: order_id
+            description: Order key.

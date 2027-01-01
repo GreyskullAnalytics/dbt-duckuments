@@ -1,0 +1,26 @@
+# This file is written for you by `dbt run-operation duckuments.setup_ci` (or copy it to .github/workflows/ yourself). That is the whole setup.
+# On every push to main it publishes the project to dbt-duckuments on MotherDuck and deploys the Dive. The first run creates the
+# database and its read-only share as the service account, so there is no separate setup step.
+#
+# Needed: a secret MOTHERDUCK_TOKEN (repository level, or on the GitHub environment named below), a read/write token for the SERVICE ACCOUNT named in `owner`.
+# The service account also needs read access to the databases your models are built in (share each one to it).
+name: Publish dbt docs to dbt-duckuments
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  duckuments:
+    uses: GreyskullAnalytics/dbt-duckuments/.github/workflows/publish-and-deploy.yml@__REF__
+    with:
+      database: __DB__
+      owner: __OWNER__
+      project-dir: __PROJECT_DIR__
+      target-database: "__TARGET_DB__"   # the database your models are built in (for example analytics_prod); empty uses the account's default database
+      dbt-vars: "__DBT_VARS__"   # project vars that point at production (for example source_database: raw_prod)
+      package-revision: "__PKG_REV__"   # adds dbt-duckuments in CI only; leave empty if your packages.yml already lists it
+      deploy-guide: __DEPLOY_GUIDE__   # true also publishes a MotherDuck Guide that tells AI agents what the tables mean
+      github-environment: "__GH_ENV__"   # the GitHub environment that holds MOTHERDUCK_TOKEN; leave empty if it is a repository secret
+    secrets: inherit

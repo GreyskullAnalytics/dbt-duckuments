@@ -1,0 +1,11 @@
+*.duckdb
+*.duckdb.wal
+__pycache__/
+dbt_packages/
+logs/
+package-lock.yml
+target/
+
+# local development notes, never committed
+CLAUDE.md
+.claude/

@@ -1,0 +1,11 @@
+duckuments_integration:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DUCKUMENTS_DB', 'duckuments_test.duckdb') }}"
+      attach:
+        - path: "{{ env_var('DUCKUMENTS_SHARED', 'duckuments_shared.duckdb') }}"
+          alias: shared
+      threads: 2
+    # MotherDuck: set DUCKUMENTS_DB=md:your_database and a motherduck_token

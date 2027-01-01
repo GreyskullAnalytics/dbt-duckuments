@@ -1,0 +1,20 @@
+schemaVersion: 1
+requiredCliVersion: ">=0.4.0"
+repository:
+  name: my-motherduck-project   # your repository name
+
+include:
+  - dives/**/blueprint.yml
+
+targets:
+  preview:
+    mode: preview
+    default: true
+    deployment:
+      tokenEnvVar: MOTHERDUCK_TOKEN
+      identity: GitHub Actions service account
+  prod:
+    mode: production
+    deployment:
+      tokenEnvVar: MOTHERDUCK_TOKEN
+      identity: GitHub Actions service account
